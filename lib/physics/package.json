@@ -1,0 +1,36 @@
+{
+  "name": "s56phys",
+  "version": "0.2.0",
+  "description": "Small deterministic XPBD physics (capes, ropes, props, dough, spring chains, rigid bodies): a pure function of time + seed, scrubbable.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license": "MIT",
+  "author": "ChikinNuglet",
+  "private": true,
+  "dependencies": {},
+  "peerDependencies": {
+    "three": "^0.180.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node tests/bench.mjs",
+    "fingerprint": "node tests/cross.mjs"
+  }
+}

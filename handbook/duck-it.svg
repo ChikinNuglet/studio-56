@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" font-family="Helvetica, Arial, sans-serif">
+<defs><pattern id="pin" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#120a05" stroke-width="1.2"/></pattern>
+<clipPath id="c"><rect width="140" height="170"/></clipPath></defs>
+<rect width="1000" height="620" fill="#f6f1e7"/>
+<text x="30" y="44" font-size="26" font-weight="700" fill="#120a05">Duck it: build it from the shelf, run it whole, look</text>
+<text x="30" y="74" font-size="15" fill="#4a3f33">The starter wall shelf, built from shelf pieces: a pine cleat held to the wall, a pine board under it, two 8d nails</text>
+<text x="30" y="94" font-size="15" fill="#4a3f33">(their grip is the Wood Handbook formula). Same build in both rows; only the weight of books differs. Every shape is</text>
+<text x="30" y="114" font-size="15" fill="#4a3f33">where the physics put it at that moment, seen from the side. Nothing was tuned between the runs.</text>
+<text x="30" y="148" font-size="16" font-weight="700" fill="#120a05">101.7 kg of books, under the 127.1 kg the nails should hold: it held</text>
+<g transform="translate(40,160)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,63.9 105.3,63.9 105.3,58.5 34.7,58.5" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">0.00 s</text></g>
+<g transform="translate(196,160)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,64.0 105.3,64.0 105.3,58.6 34.7,58.6" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">1.00 s</text></g>
+<g transform="translate(352,160)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,64.1 105.3,64.1 105.3,58.7 34.7,58.7" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">1.50 s</text></g>
+<g transform="translate(508,160)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,64.1 105.3,64.1 105.3,58.7 34.7,58.7" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">1.75 s</text></g>
+<g transform="translate(664,160)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,64.2 105.3,64.2 105.3,58.8 34.7,58.8" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">2.00 s</text></g>
+<g transform="translate(820,160)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,64.2 105.3,64.2 105.3,58.8 34.7,58.8" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">3.00 s</text></g>
+<text x="30" y="378" font-size="16" font-weight="700" fill="#120a05">158.9 kg of books, over the 127.1 kg the nails should hold: the nails pulled out and it fell</text>
+<g transform="translate(40,390)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,63.9 105.3,63.9 105.3,58.5 34.7,58.5" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">0.00 s</text></g>
+<g transform="translate(196,390)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,64.1 105.3,64.1 105.3,58.7 34.7,58.7" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">1.00 s</text></g>
+<g transform="translate(352,390)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,64.2 34.7,64.2 105.3,64.2 105.3,58.8 105.3,58.8 34.7,58.8" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">1.50 s</text></g>
+<g transform="translate(508,390)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,65.0 34.7,65.0 105.3,65.0 105.3,59.6 105.3,59.6 34.7,59.6" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">1.75 s</text></g>
+<g transform="translate(664,390)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,96.5 34.7,96.5 105.3,96.5 105.3,91.1 105.3,91.1 34.7,91.1" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">2.00 s</text></g>
+<g transform="translate(820,390)"><rect width="140" height="170" fill="#fffdf8" stroke="#d9cfbf"/><g clip-path="url(#c)">
+<polygon points="34.7,2246.4 34.7,2246.4 105.3,2246.4 105.3,2241.0 105.3,2241.0 34.7,2241.0" fill="#a8743e" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="#e0b77c" stroke="#120a05" stroke-width="2"/>
+<polygon points="62.6,57.1 77.4,57.1 77.4,51.7 62.6,51.7" fill="url(#pin)" stroke="#120a05" stroke-width="2"/>
+</g><text x="8" y="162" font-size="13" fill="#4a3f33">3.00 s</text></g>
+<rect x="30" y="568" width="16" height="12" fill="#e0b77c" stroke="#120a05"/><rect x="30" y="568" width="16" height="12" fill="url(#pin)"/><text x="52" y="578" font-size="13" fill="#4a3f33">cleat (held to the wall by the hand pin)</text>
+<rect x="330" y="568" width="16" height="12" fill="#a8743e" stroke="#120a05"/><text x="352" y="578" font-size="13" fill="#4a3f33">board, with the books' weight in it (one rigid piece in the engine)</text>
+<text x="30" y="604" font-size="15" fill="#4a3f33">The picture tells you what you need: under the line nothing moves; over it the nails let go. Made by handbook/duck-it-picture.mjs.</text>
+</svg>

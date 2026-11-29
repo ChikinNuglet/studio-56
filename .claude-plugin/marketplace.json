@@ -1,0 +1,13 @@
+{
+  "name": "studio-56",
+  "owner": {
+    "name": "ChikinNuglet"
+  },
+  "plugins": [
+    {
+      "name": "studio-56",
+      "source": "./",
+      "description": "Studio 56: it builds things and tests them like the real world."
+    }
+  ]
+}

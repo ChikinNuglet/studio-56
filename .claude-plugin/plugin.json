@@ -1,0 +1,22 @@
+{
+  "name": "studio-56",
+  "displayName": "Studio 56",
+  "version": "0.1.0",
+  "description": "Studio 56: it builds things and tests them like the real world.",
+  "author": {
+    "name": "ChikinNuglet"
+  },
+  "homepage": "https://thursdaypotato.com/studio56/",
+  "repository": "https://github.com/ChikinNuglet/studio-56",
+  "license": "MIT",
+  "keywords": [
+    "simulation",
+    "physics",
+    "materials",
+    "procedural",
+    "worldbuilding",
+    "xpbd",
+    "mpm",
+    "game-dev"
+  ]
+}
