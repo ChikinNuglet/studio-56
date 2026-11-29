@@ -23,7 +23,6 @@ you check it against.
 
 ![Duck it, made in the studio](duck-it.png)
 
-The picture above was made in the studio, not drawn: `node handbook/duck-it-picture.mjs` (run from a project, it writes a fresh copy to
-`./studio56/handbook/`) builds the starter wall shelf from shelf
+The picture above was made in the studio, not drawn: the workshop's `handbook/duck-it-picture.mjs` builds the starter wall shelf from shelf
 pieces, runs it whole under two loads, and draws each piece where the physics put it. Under the Wood Handbook line it holds; over it
 the nails let go. Nothing was tuned between the two runs.

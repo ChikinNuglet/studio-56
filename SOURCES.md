@@ -4,12 +4,12 @@ Studio 56 is built from free material only. This page lists every outside thing 
 and what you may do with it. Outside data is the answer key: it is what builds are checked against, or a material's own looked-up
 property with its source. It is never pasted in as a finished thing.
 
-## Copied into the plugin (whole files)
+## Copied into the workshop (whole files; this blueprints edition carries none of them)
 
 | what | where in the plugin | source | rights |
 |---|---|---|---|
 | The synonym list (71,056 words) | `lib/words/` | Wordset Dictionary, Wordset, Inc. (github.com/wordset/wordset-dictionary) | Creative Commons Attribution-ShareAlike 4.0, with the Princeton WordNet 3.0 notice (`lib/words/LICENSE-WORDSET.txt`). Keep the licence with any copy. |
-| The bookshelf (24 books of real plans) | `lib/bookshelf/` | Project Gutenberg editions (numbers in `lib/bookshelf/README.md`) | Public domain in the USA (published 1838-1934, or a US government work). The full Project Gutenberg licence is inside each file and in `lib/bookshelf/LICENSE-GUTENBERG.txt` (13 copies had been saved without it; it was put back). This is the text edition: every word and plan, with each picture marked where it stood; the pictures are in the original books at Project Gutenberg. Outside the USA, check your own country's rules. |
+| The bookshelf (24 books of real plans) | `lib/bookshelf/` | Project Gutenberg editions (numbers in `lib/bookshelf/README.md`) | Public domain in the USA (published 1838-1934, or a US government work). The full Project Gutenberg licence is inside each file and in `lib/bookshelf/LICENSE-GUTENBERG.txt` (13 copies had been saved without it; it was put back). Teaching pictures only; photos and decorations were removed. Outside the USA, check your own country's rules. |
 | three.js | `lib/vendor/` | three.js authors (threejs.org) | MIT (`lib/vendor/LICENSE-THREE.txt`) |
 | Parts of the physics engine | `lib/physics/` | adapted from Matthias Müller, Ten Minute Physics | MIT (`lib/physics/NOTICE`) |
 
