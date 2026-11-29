@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // duck-it-picture.mjs: the picture on the "duck it" handbook page, made IN the studio (nothing drawn by hand, nothing generated).
 //   node <plugin>/handbook/duck-it-picture.mjs     -> ./studio56/handbook/duck-it.svg in YOUR project (never written into the plugin)
-//   (the plugin's own copy is made at build time with --ship)
+//   (the plugin ships only the PNG still of it, handbook/duck-it.png: the directory takes no SVG files)
 // It runs the starter wall shelf (shelf pieces only: pine from the material list, the engine's rigid props, two 8d nails whose grip is
 // the Wood Handbook formula) WHOLE, twice: loaded a little under the line the nails should hold, and a little over. Every shape in the
 // picture is drawn from where the physics put the pieces at that moment (side view, at 0, 1, 1.5, 1.75, 2 and 3 s). No knob is turned between runs:
