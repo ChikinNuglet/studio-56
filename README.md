@@ -1,5 +1,8 @@
 # Studio 56
 
+> "i kind of see the studio as a central science library for everyone that an ai can use"
+> — ChikinNuglet
+
 Studio 56: it builds things and tests them like the real world.
 
 A make-anything workshop for AI agents (and people). Free, local, Node (plus Python for the one box).
