@@ -1,0 +1,144 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "mull (the material test): a 1 m x 1 m sheet of bookbinding mull laid flat on a steel scale pan, weighed",
+  "words": "mull super crash scrim bookbinding mull book mull spine lining spine cloth book lining gauze cotton gauze starched gauze open weave cloth binders mull hinge cloth library binding fabric sheet square metre gsm grams per square metre fabric weight weigh weighing scale",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A square metre of mull (the thin, open, starched cotton gauze that lines a book's spine) is laid flat on a steel scale pan. The pan is a bench block standing on the concrete floor and reads every push on it every substep. Nothing else touches the sheet. Once it has settled, the pan's mean push over a short window, divided by g, is its weight. That weight should be the shelf's 50 g/m2 times 1 m2. This recipe does NOT drape the sheet over a rod and does NOT tear it. The recipe format cannot express either one honestly today (see the notes and untested).",
+  "size": {
+    "m": [
+      1,
+      0.0003,
+      1
+    ],
+    "is": "GUESS",
+    "src": "1 m x 1 m is OURS (the brief). The 0.3 mm thickness is a GUESS for a light open-weave gauze, not sourced. It does not enter the weight (cloth weighs gsm x face)"
+  },
+  "mass": {
+    "kg": 0.05,
+    "is": "SOURCED",
+    "src": "materials.mjs 'mull' row, 50 g/m2 (as 'The shelf today' prints it), x 1.0 m2"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "taken from the weigh kind's own trap (a part on a pan rattles at 600-1200 Hz, so weigh's minimum is 2400 Hz, FORMAT.md). NOT yet confirmed by this recipe's own sweep: the checker's --sweep --pull decides whether it holds"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default. No joints here"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a steel load-cell block standing on the floor, 50 mm wider than the sheet on every side (two faces exactly as wide as each other make a degenerate contact)",
+      "size": {
+        "mm": [
+          1100,
+          20,
+          1100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at 20 mm"
+      }
+    },
+    {
+      "name": "mull sheet",
+      "material": "mull",
+      "shape": "box",
+      "why": "one square metre of mull, laid flat. A cloth part weighs its g/m2 x its face (materials.mjs fabric form)",
+      "size": {
+        "mm": [
+          1000,
+          0.3,
+          1000
+        ],
+        "is": "GUESS",
+        "src": "1000 x 1000 is OURS (the brief's 1 m x 1 m). The 0.3 mm thickness is a GUESS, see size above"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.15,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face on the pan's top (20 mm), centred over the pan"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "mull sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the sheet starts on the pan, so there is no fall"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the read window: the mean push over the last 0.2 s"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row and arithmetic only",
+    "key": {
+      "g": 50,
+      "is": "SOURCED",
+      "src": "materials.mjs 'mull' 50 g/m2 x (1.000 m x 1.000 m) = 50.0 g. Push on the pan = 0.050 kg x 9.81 = 0.4905 N"
+    },
+    "how": "the sheet settles flat on the pan. The pan's mean push over the window, divided by g, is 50.0 g. Only the sheet touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine gives a cloth part exactly gsm x face as its mass, and the key is the same gsm x the same face. This checks that the sheet is built at that weight and that the scale, the settle and the floor carry it honestly at every step and frame rate (nothing else holds it, no sinking, nothing jitters). It does NOT check that real mull weighs 50 g/m2."
+  },
+  "untested": [
+    "DRAPE: not tested. A cloth part is one rigid box, so a sheet hung over a rod would hang as a stiff plate (or balance on its edge), not drape. The only hanging kind, 'hang', takes a beam rope along y with ties to a weight; it is not a sheet. Writing a 'drape' run would be faking it. A cloth sim in recipe.mjs is a GAP.",
+    "TEAR: not tested. The shelf has no mull strength: no BREAK row, no sourced strip or grab tensile strength (ASTM D5034 / D5035 style) for mull, and no touch.mjs mull|steel friction for a jaw. The sheet is also one rigid box that cannot break. A pull with an invented strength is forbidden. GAP: a sourced mull tensile row plus a breakable cloth part.",
+    "the sheet's thickness (0.3 mm GUESS) and the pan's flatness: the weight does not depend on them",
+    "starch and moisture: the 50 g/m2 is whatever the shelf row says, at whatever regain its source used (not re-read by me)",
+    "air: a 1 m2 sheet of 50 g would float and flutter if dropped in real air. It is laid on the pan at rest, and the engine has no air"
+  ]
+}

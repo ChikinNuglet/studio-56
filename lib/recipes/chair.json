@@ -1,0 +1,444 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "chair: a pegged stick chair (pine seat, four oak legs socketed into it, two oak back posts pegged between the seat and a pine crest rail), set level on the concrete floor with a 120 kg steel block on the seat",
+  "words": "chair chairs seat sit sitting sat dining chair kitchen chair side chair stick chair windsor chair pegged chair wooden chair wood chair back backrest back rest crest rail spindle back post leg legs socket socketed leg peg pegged dowel doweled tenon round tenon pine seat oak legs holds a person 120 kg load chair strength furniture",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.42,
+      0.9,
+      0.44
+    ],
+    "is": "OURS",
+    "src": "seat, 420 deep (x, front +x) by 440 wide (z); crest rail top 900 mm off the floor"
+  },
+  "mass": {
+    "kg": 5.927,
+    "is": "SOURCED",
+    "src": "materials.mjs densities (pine 571, oak 720 kg/m3) x each part's box or rod: seat, 4.2208 + four legs 0.8856 + two back posts 0.3181 + crest rail 0.5025 kg"
+  },
+  "says": "A stick chair built the old way, from pegs and sockets with no glue. A pine seat, 420 x 40 x 440 mm, grain side to side, has four blind holes 25 mm deep drilled up from its underside. Four round oak legs, 30 mm across and 435 mm long, stand in them straight down to the concrete floor; nothing else holds them. Two round oak back posts, 25 mm across and 450 mm long, stand in two blind holes 25 mm deep drilled down into the seat's back edge. A pine crest rail, 440 x 50 x 40 mm, sits on their tops through two blind holes 25 mm deep drilled up into it. Every hole is a press-fit dowel: the hole wall's friction holds it along, and EC5 embedment plus the peg's own bending hold it sideways. A 120.1 kg low, wide steel block (300 x 170 x 300 mm), the sitter, rests on the seat in front of the back posts. The sit test reads each leg's push on the floor while it holds, and checks that nothing else carries the chair, that no peg lets go, that no leg moves or buckles, and that the seat stays level.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep, the same at every frame rate; the pegged-stool minimum in FORMAT.md (tip-pegged-stool: 9600 Hz) is the nearest kept build"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT. This is a placeholder taken from the pegged stool's minimum. The first job of the run is node run.mjs recipes/chair.json --sweep --pull; replace this with the coarsest step that lands on the key, or raise it if 9600 does not hold"
+    },
+    "jointIters": {
+      "count": 384,
+      "is": "OURS",
+      "src": "FORMAT.md peg TRAP: a light peg (0.16-0.22 kg here) held at two points against a much heavier piece (a 120 kg block on a 4.2 kg seat) converges slowly; the peg-socket reference needs 384 passes"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor; the legs' feet stand on it"
+    }
+  },
+  "parts": [
+    {
+      "name": "seat",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "a solid pine seat, grain running side to side as on a Windsor seat; its leg and post holes run up and down, across the grain (pegSocket needs that)",
+      "size": {
+        "mm": [
+          420,
+          40,
+          440
+        ],
+        "is": "OURS",
+        "src": "420 deep, 440 wide: an ordinary dining-chair seat (RECALLED); 40 mm thick so a 25 mm blind hole leaves 15 mm of wood above or below it"
+      },
+      "at": {
+        "mm": [
+          0,
+          430,
+          0
+        ],
+        "is": "OURS",
+        "src": "seat top 450 mm off the floor, the usual 17-18 in seat height (RECALLED)"
+      }
+    },
+    {
+      "name": "front left leg",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "an oak leg, round, standing straight in its socket (parts start square to the world, so no splay); its top 25 mm is in a blind hole in the seat",
+      "size": {
+        "mm": [
+          30,
+          435,
+          30
+        ],
+        "is": "OURS",
+        "src": "30 mm, the fattest peg pegSocket takes (PEG_SOCKET.dMax, EC5 8.5.1.1(2), RECALLED); 410 mm under the seat + 25 mm in the hole"
+      },
+      "at": {
+        "mm": [
+          140,
+          217.5,
+          -170
+        ],
+        "is": "OURS",
+        "src": "foot on the floor (bottom y 0), top 25 mm up into the seat; 70 mm in from the front edge, 50 mm in from the side"
+      }
+    },
+    {
+      "name": "front right leg",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as the front left leg",
+      "size": {
+        "mm": [
+          30,
+          435,
+          30
+        ],
+        "is": "OURS",
+        "src": "as the front left leg"
+      },
+      "at": {
+        "mm": [
+          140,
+          217.5,
+          170
+        ],
+        "is": "OURS",
+        "src": "mirror of the front left leg"
+      }
+    },
+    {
+      "name": "back left leg",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as the front legs; its hole is 17.5 mm clear of the back post's hole beside it",
+      "size": {
+        "mm": [
+          30,
+          435,
+          30
+        ],
+        "is": "OURS",
+        "src": "as the front left leg"
+      },
+      "at": {
+        "mm": [
+          -140,
+          217.5,
+          -170
+        ],
+        "is": "OURS",
+        "src": "70 mm in from the back edge"
+      }
+    },
+    {
+      "name": "back right leg",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as the front legs",
+      "size": {
+        "mm": [
+          30,
+          435,
+          30
+        ],
+        "is": "OURS",
+        "src": "as the front left leg"
+      },
+      "at": {
+        "mm": [
+          -140,
+          217.5,
+          170
+        ],
+        "is": "OURS",
+        "src": "mirror of the back left leg"
+      }
+    },
+    {
+      "name": "left back post",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "an oak back post: a dowel in TWO holes, 25 mm down into the seat and 25 mm up into the crest rail, 400 mm of free span between the mouths (each hole gets its own pegSocket and the span is checked by pegSpan)",
+      "size": {
+        "mm": [
+          25,
+          450,
+          25
+        ],
+        "is": "OURS",
+        "src": "25 mm back post; 25 in the seat + 400 free + 25 in the rail"
+      },
+      "at": {
+        "mm": [
+          -185,
+          650,
+          -140
+        ],
+        "is": "OURS",
+        "src": "12.5 mm in from the seat's back edge; bottom y 425 (25 mm into the seat), top y 875 (25 mm into the rail)"
+      }
+    },
+    {
+      "name": "right back post",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as the left back post",
+      "size": {
+        "mm": [
+          25,
+          450,
+          25
+        ],
+        "is": "OURS",
+        "src": "as the left back post"
+      },
+      "at": {
+        "mm": [
+          -185,
+          650,
+          140
+        ],
+        "is": "OURS",
+        "src": "mirror of the left back post"
+      }
+    },
+    {
+      "name": "crest rail",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "the top rail of the back, grain along its length; the two post holes run up into it, across the grain",
+      "size": {
+        "mm": [
+          40,
+          50,
+          440
+        ],
+        "is": "OURS",
+        "src": "40 thick front to back, 50 tall, as wide as the seat; its top is the chair's 900 mm"
+      },
+      "at": {
+        "mm": [
+          -185,
+          875,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom y 850, top y 900, centred over the two posts"
+      }
+    },
+    {
+      "name": "sitter",
+      "material": "steel",
+      "shape": "box",
+      "why": "the 120 kg the chair must hold, as a low, wide steel block (FORMAT.md trap: a tall weight rocks), resting on the seat in front of the back posts (22.5 mm clear of them) and touching nothing else",
+      "size": {
+        "mm": [
+          300,
+          170,
+          300
+        ],
+        "is": "OURS",
+        "src": "7850 kg/m3 x 0.3 x 0.17 x 0.3 m = 120.105 kg: at least the 120 kg asked"
+      },
+      "at": {
+        "mm": [
+          0,
+          535,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the seat top (y 450), centred over the legs"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "peg",
+      "name": "front left leg socket",
+      "between": [
+        "seat",
+        "front left leg"
+      ],
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "a snug hand-driven dowel, a few hundredths of a mm over the bit; no glue, no wedge"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "front right leg socket",
+      "between": [
+        "seat",
+        "front right leg"
+      ],
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "as the front left socket"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "back left leg socket",
+      "between": [
+        "seat",
+        "back left leg"
+      ],
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "as the front left socket"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "back right leg socket",
+      "between": [
+        "seat",
+        "back right leg"
+      ],
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "as the front left socket"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "left post in seat",
+      "between": [
+        "seat",
+        "left back post"
+      ],
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "as the front left socket"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "left post in rail",
+      "between": [
+        "crest rail",
+        "left back post"
+      ],
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "as the front left socket"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "right post in seat",
+      "between": [
+        "seat",
+        "right back post"
+      ],
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "as the front left socket"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "right post in rail",
+      "between": [
+        "crest rail",
+        "right back post"
+      ],
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "as the front left socket"
+      }
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "sitter",
+    "seat": "seat",
+    "legs": [
+      "front left leg",
+      "front right leg",
+      "back left leg",
+      "back right leg"
+    ],
+    "build": [
+      "seat",
+      "front left leg",
+      "front right leg",
+      "back left leg",
+      "back right leg",
+      "left back post",
+      "right back post",
+      "crest rail"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the block is on the seat from step 0; half a second to settle onto the hole bottoms"
+    },
+    "hold": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "the legs are read over the last 0.2 s of it"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (chair), BEFORE any run of this recipe, by hand from the shelf densities",
+    "key": {
+      "N": 309.09,
+      "is": "SOURCED",
+      "src": "the mean push of one leg on the floor = (sitter + chair) g / 4. Sitter 7850 x 0.3 x 0.17 x 0.3 = 120.105 kg. Chair: seat, 571 x 0.42 x 0.04 x 0.44 = 4.22083; legs 4 x 720 x pi 0.015^2 x 0.435 = 0.88555; posts 2 x 720 x pi 0.0125^2 x 0.45 = 0.31809; rail 571 x 0.04 x 0.05 x 0.44 = 0.50248; chair 5.92695 kg. Total 126.03195 kg x 9.81 = 1236.373 N / 4 = 309.093 N (materials.mjs densities; g as world)"
+    },
+    "how": "the 120 kg block sits on the seat; each leg pushes on the floor with a quarter of everything; no peg slides out, crushes its hole bottom, lets go sideways or snaps; no leg moves 1 mm or passes its Euler load; the seat stays level",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside TOL_CAP 5%; sit's own event already needs the legs' sum within 2%"
+    },
+    "independent": false,
+    "notIndependent": "the key is the same densities the engine weighs the parts with, and sit's own event forces the legs' mean to equal the build's weight over four (FORMAT.md: the sit key is bookkeeping). What this run really tests is that the pegged chair carries 120 kg with nothing else holding it: no socket crushing (pine fc90 5.4 MPa x pi 30^2/4 = 3817 N of hole bottom against ~309 N a leg), no peg out, no buckle (oak E 12.5 GPa, K = 2, L 435 mm: about 6.4 kN against 309 N), the seat level"
+  },
+  "untested": [
+    "TIPPING BACK, the second test asked for, is NOT run: the tilt table (TESTKINDS_STATICS.TABLE) is 600 x 300 mm and a build must stand wholly on it. This chair's feet span 370 mm across (z) and it can only tip back along the table's tilt (x), so it does not fit. A chair narrow enough to fit is not a real chair. The hand key, written now for when the table is wider: combined centre of mass of the empty chair 25.6 mm behind the seat centre and 447.8 mm above the floor; back foot edge 155 mm behind centre; d = 129.4 mm, tip-back angle atan(129.4 / 447.8) = 16.12 deg",
+    "a real sitter: a person sits back, leans on the crest rail, rocks onto two legs and drops onto the seat. The back posts and rail carry only their own weight here, so the back's strength (a lean-back racking the posts in their seat holes) is not tested",
+    "the seat is one rigid box: its bending and splitting along the grain between the holes are not modelled",
+    "the legs stand plumb (parts start square to the world): real Windsor legs splay and rake, which changes both the stance and the socket loads",
+    "real stick chairs glue and wedge their sockets; here the pegs are dry press fits held by friction (the fit is a GUESS)",
+    "each part weighs its full box or rod, so the wood the holes take out of the seat and rail is counted twice (about 0.06 kg of pine)",
+    "dynamic loads (a sitter dropping onto the seat), creep and long-term loosening of dry joints"
+  ]
+}

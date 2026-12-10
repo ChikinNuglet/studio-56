@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "cast iron, the material test: a 100 mm cube of cast iron weighed on a steel scale pan",
+  "words": "cast iron castiron grey iron gray iron grey cast iron iron casting iron block iron cube cast iron weight cast iron density how heavy is cast iron skillet metal pan metal ingot pig iron foundry metal heavy metal block weigh weighing scale mass density material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the brief's 100 mm test cube (1 litre)"
+  },
+  "mass": {
+    "kg": 7.2,
+    "is": "SOURCED",
+    "src": "materials.mjs 'cast iron' density 7200 kg/m3 (shelf row, 'The shelf today') x 0.001 m3"
+  },
+  "says": "A 100 mm cube of cast iron (1 litre) is set down on a steel scale pan. The pan is a bench part standing on the concrete floor and works as a load cell: it reads every push on it, every substep. Nothing else touches the cube and nothing joins it to anything. When the cube is still, the weigh kind takes the mean push over a 0.2 s window and divides it by g. That reading should be the cube's mass, density x volume. This is the only part of the material brief the shelf can key today. Cast iron has no BREAK row and no E on the shelf, so bending and breaking a beam of it are not built (see untested and the notes).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded to the studio's 9.81"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "weigh's documented minimum (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it). NOT yet swept for THIS recipe. A 7.2 kg cube is 12.6x the pine reference's mass, so the full --sweep --pull must confirm it, or raise it, before this is kept"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan, a steel plate standing on the floor. The weigh kind reads every push on it as a load cell. It is wider than the cube on every side, so there are no flush equal faces (the trap with two faces of the same width)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "cast iron cube",
+      "material": "cast iron",
+      "shape": "box",
+      "why": "the test piece: 1 litre of cast iron, resting on the pan at step 0 (faces touching, no overlap)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the brief's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, bottom on the pan top (y 20)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "cast iron cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the cube settles on the pan"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "Dec 2026, the builder, BEFORE the first run, by hand from the shelf row",
+    "key": {
+      "g": 7200,
+      "is": "SOURCED",
+      "src": "m = rho x V = 7200 kg/m3 (materials.mjs 'cast iron', shelf row) x (0.100 m)^3 = 7.200 kg = 7200 g; its weight 7.2 x 9.81 = 70.632 N on the pan"
+    },
+    "how": "the cube settles on the pan, every push on the pan is read each substep, and the mean over the last 0.2 s divided by g is its mass in grams",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "the pine reference weighed to 0.000%. 1% leaves room for a heavier cube's settle, and it is well under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the same materials.mjs density the key uses. This checks that the pan reads the whole weight (no sink, no rattle, nothing else on the pan, the floor guard counted), not that 7200 kg/m3 is cast iron's true density. Real grey cast iron is about 6950-7350 kg/m3 depending on its graphite (RECALLED, not re-read), so the shelf row sits inside that range"
+  },
+  "untested": [
+    "BENDING: a 1 m cast iron beam's sag needs an E, and the shelf has none for cast iron (materials.mjs lists no E, breaking.mjs has no 'cast iron' row). Not built. A GAP, not a pass",
+    "BREAKING: cast iron is brittle (grey iron snaps with no yield), so a 'break' test would read its modulus of rupture. The shelf has no ft / MOR for it. Not built. A GAP",
+    "CRUSHING: no fc row for cast iron. Not built",
+    "which cast iron: grey, ductile (nodular), white and malleable iron differ a lot in strength and stiffness. The shelf's one row does not say which, and the weigh test cannot tell them apart",
+    "porosity, shrinkage cavities and sand inclusions in a real casting: the cube is a perfect solid",
+    "cast iron on steel friction: touch.mjs may have no exact pair row (a fallback is used). Weighing does not depend on it, since the cube only presses straight down",
+    "rust, temperature (20 C only), thermal expansion"
+  ]
+}

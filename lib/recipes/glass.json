@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "glass (the material test): a 1 m soda-lime glass bar, 50 x 19 mm, laid flat over two supports 900 mm apart and pushed down at midspan to read its stiffness",
+  "words": "glass sheet glass plate glass float glass window glass soda-lime glass soda lime glass glass bar glass strip glass shelf glass plank pane stiffness Young's modulus modulus of elasticity elastic modulus bend bending bends bent sag sagging deflection deflect flex flexing three point bend 3 point bend material test brittle clear",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.019,
+      0.05
+    ],
+    "is": "OURS",
+    "src": "a 1 m bar cut from 19 mm float glass (a standard float thickness, RECALLED), 50 mm wide: a cut-down glass shelf"
+  },
+  "mass": {
+    "kg": 2.375,
+    "is": "OURS",
+    "src": "materials.mjs glass 2500 kg/m3 x 1.0 x 0.019 x 0.05 m3 = 2.375 kg (worked by hand from the shelf row)"
+  },
+  "says": "A soda-lime glass bar (1000 x 19 x 50 mm, lying on its 50 mm face) rests on the bend kind's three-point rig: a 4 mm steel knife on a block at one end, a free steel rocker link on a block at the other, 900 mm apart, nothing else holding it. The bar is cut into 10 pieces of 100 mm welded by glass's own E and section (breaking.mjs beamRigid), so a weld sits at midspan and each support is under the middle of a piece. A testing machine's crosshead, standing on the floor, pushes the top of its middle down at 5 mm/s. The kind reads the sag at 100 N, fitted over every substep from 50 to 150 N, with the supports carrying all of the push and nothing broken. At 150 N the glass sees about 12 MPa, a quarter of the shelf's 45 MPa, so it bends and does not break.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 19200,
+      "is": "GUESS",
+      "src": "NOT swept by me (the builder, glass): this is carried over from pine-beam.json's sweep (the welds of a 10 to 12 piece chain only agree inside a substep at 19200 Hz or finer). The glass chain should be easier: per piece, bending stiffness over turning inertia gives omega ~10,000 rad/s here against ~26,000 for the pine 2x4, so 9600 Hz may also hold. The sweep must show it; if 19200 fails, this recipe fails and says so"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    }
+  },
+  "parts": [
+    {
+      "name": "glass bar",
+      "material": "glass",
+      "shape": "box",
+      "why": "the material under test: soda-lime float glass, isotropic (no grain), lying flat so it bends about its 19 mm depth",
+      "beam": {
+        "segments": {
+          "count": 10,
+          "is": "OURS",
+          "src": "100 mm pieces: a weld at midspan (x 0, where the moment peaks), and the supports at x -450 / +450 under the MIDDLE of the end pieces (a support right under a weld catches two corners: pine-beam.json, Dec 2)"
+        },
+        "along": "x"
+      },
+      "size": {
+        "mm": [
+          1000,
+          19,
+          50
+        ],
+        "is": "OURS",
+        "src": "1 m long (the brief's 1 m beam); 19 mm thick, a standard float glass thickness (RECALLED); 50 mm wide, narrower than the rig's 80 mm supports so no two faces sit flush at the same width (the FORMAT trap)"
+      },
+      "at": {
+        "mm": [
+          0,
+          119.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom at 110 mm, the top of pine-beam.json's knife and rocker link, centred over the 900 mm span. If the bend kind places its rig elsewhere, the loader says where and this moves"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "bend",
+    "on": "glass bar",
+    "span": {
+      "mm": 900,
+      "is": "OURS",
+      "src": "50 mm of overhang past each support, which lands each support mid-piece"
+    },
+    "load": {
+      "N": 100,
+      "is": "OURS",
+      "src": "small against the glass: at 1.5 x 100 N the midspan stress is M/Z = (150 x 0.9 / 4) / (0.05 x 0.019^2 / 6) = 11.2 MPa, plus 0.8 MPa from its own weight, against the shelf's ft 45 MPa"
+    },
+    "speed": {
+      "mm/s": 5,
+      "is": "OURS",
+      "src": "slow against the bar's first mode, f1 = (pi / 2 L^2) sqrt(EI / m') = 1.939 x sqrt(2057.7 / 2.375) = 57 Hz; the 64 Hz flat bar read -5.7% at 50 mm/s and +0.2% at 5 mm/s (FORMAT traps)"
+    },
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle on the knife and the rocker"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame and load cell, as pine-beam.json"
+    },
+    "until": {
+      "s": 2.5,
+      "is": "OURS",
+      "src": "150 N needs about 1.1 mm of sag plus 0.015 mm of cell, so about 0.25 s of push at 5 mm/s; the rest is room"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (glass material test), BEFORE any run of this recipe, by hand from the shelf rows",
+    "key": {
+      "mm": 0.7381,
+      "is": "SOURCED",
+      "src": "d = P L^3 / 48 E I with P 100 N, L 0.900 m, E 72 GPa (the shelf's glass row: materials.mjs and breaking.mjs BREAK glass, E 72), I = b h^3 / 12 = 0.050 x 0.019^3 / 12 = 2.85792e-8 m4, so EI = 2057.70 N m2 and d = 100 x 0.729 / (48 x 2057.70) = 7.3808e-4 m. Shear sag is left out: E h^2 / (k G L^2) = 2.44 x (19/900)^2 / 0.833 = 0.13% (G ~29.5 GPa for soda-lime glass, RECALLED, not on the shelf)"
+    },
+    "how": "the bar sags 0.738 mm under 100 N at midspan (the slope of push against sag from 50 to 150 N, its own settled weight taken off), both supports carry the whole push within 2%, and nothing breaks",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS",
+      "src": "the studio cap, TOL_CAP"
+    },
+    "independent": false,
+    "notIndependent": "the welds are made from the same E 72 GPa and section the key uses, so this checks that the glass pieces REPRODUCE beam theory at every step and rate (the cut into pieces, the solver, the rig), not that 72 GPa is glass's real modulus. Expect about +1%: the 10-piece chain converges about 1.2% stiff and the welds' s/EI hinges add about 2.5% soft (pine-beam.json, Free Body's round-2 note). A near-zero error is those two cancelling, not proof the bar is exact"
+  },
+  "untested": [
+    "breaking: glass's real failure, a brittle snap at its bending strength (shelf ft 45 MPa, which would be P = 4 ft Z / L = 4 x 45e6 x 3.0083e-6 / 0.9 = 601.7 N on this bar). Not keyed here because the brittle 'break' reference for concrete does not pass yet: after the snap the halves fold, jam, cascade and gain energy (engine gap, GAPS.md). A glass break recipe should wait for that fix",
+    "the weight: a 100 mm glass cube on a scale (density 2500 x 1 L = 2.5 kg) is a separate weigh recipe; this one does not weigh anything",
+    "real glass strength scatters widely with surface flaws, edge finish, load duration and size (the 45 MPa row is one mean number), and annealed versus toughened glass is not told apart",
+    "crushing or chipping under the crosshead and the 4 mm knife (glass fc 1000 MPa on the shelf; a real knife on glass would chip the edge or crack it from the contact, which is not modelled)",
+    "shear sag (0.13%, left out of the key) and the support's span change as the bar tilts on the knife",
+    "the bar's width (z) direction: it is held only by contact friction",
+    "the minimum step is carried from pine, not swept (see world.minSubstepHz)",
+    "temperature: glass's E barely changes near 20 C, but nothing near its softening point is modelled"
+  ]
+}

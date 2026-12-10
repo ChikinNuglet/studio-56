@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "asphalt shingle, the material test: a 1 m x 1 m sheet of asphalt shingle laid flat on a weighing pan, weighed for its gsm",
+  "words": "asphalt shingle shingles roof shingle roofing shingle roofing felt tar shingle composition shingle comp shingle three tab 3-tab shingle architectural shingle laminated shingle roof covering roofing sheet granules bitumen shingle weight per square roof weight how heavy is a shingle gsm grams per square metre weigh weighing scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 1000 x 1000 mm sheet of asphalt shingle (5 mm thick) lies flat on a steel weighing pan that stands on the concrete floor and is 100 mm wider than the sheet on every side. The pan is the shop's load cell: it reads every push on it each substep. Nothing holds the sheet but its own weight on the pan. Once it has settled, the mean push over the read window, divided by g, is its mass. The shelf's own figure (asphalt shingle, 10700 g/m2) says 10.7 kg. Draping and tearing are NOT tested here: the shelf has no kind or strength row for either (see untested).",
+  "size": {
+    "m": [
+      1,
+      0.005,
+      1
+    ],
+    "is": "OURS",
+    "src": "the brief's 1 m x 1 m sheet; 5 mm thick is a GUESS for a granule-surfaced shingle, and the weight does not depend on it (a cloth part weighs gsm x its face)"
+  },
+  "mass": {
+    "kg": 10.7,
+    "is": "OURS",
+    "src": "10700 g/m2 (materials.mjs asphalt shingle, the shelf row) x 1.0 m2, worked by hand"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the weigh kind's documented minimum (FORMAT.md trap: a weighing at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it). NOT yet swept for this recipe: the builder had no runner. The checker's sweep must confirm it or raise it"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "weighing pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan (the weigh kind's load cell), a steel plate standing on the floor, 100 mm wider than the sheet on every side so no two faces are flush (FORMAT.md trap: same-width flush faces squirt)",
+      "size": {
+        "mm": [
+          1200,
+          40,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          20,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), top at 40 mm"
+      }
+    },
+    {
+      "name": "shingle sheet",
+      "material": "asphalt shingle",
+      "shape": "box",
+      "why": "the sheet under test: 1 m x 1 m, lying flat. It is a cloth-form material, so it weighs its g/m2 x its face (1000 x 1000 mm), not its box volume",
+      "size": {
+        "mm": [
+          1000,
+          5,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m from the brief; 5 mm thick a GUESS (weight-neutral)"
+      },
+      "at": {
+        "mm": [
+          0,
+          42.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, bottom exactly on the pan top (40 mm): resting, not dropped"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "weighing pan",
+    "build": [
+      "shingle sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "settle time before reading; the sheet starts at rest on the pan"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "mean push over the last 0.2 s"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room for the stillness rule to be met before the window"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, by hand from the shelf row",
+    "key": {
+      "g": 10700,
+      "is": "OURS",
+      "src": "m = gsm x area = 10700 g/m2 (materials.mjs 'asphalt shingle', fabric form, as printed in 'The shelf today') x (1.000 m x 1.000 m) = 10700 g. The arithmetic is ours; the gsm is the shelf's row"
+    },
+    "how": "the sheet settles flat on the pan; the pan's mean push over the window divided by 9.81 reads 10700 g, with nothing but the sheet touching the pan",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "the weigh reference cubes read 0.000%; 1% is room for the read, well under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine weighs a cloth part as its material's g/m2 x its face, the same 10700 g/m2 the key uses. This run checks that the sheet is weighed whole, by the pan alone, still and unpropped, at every rate and step. It does not check that 10700 g/m2 is what a real shingle weighs: that rests on the shelf row's own source"
+  },
+  "untested": [
+    "DRAPE (GAP, not faked): the brief asks for the sheet hung from a real rod, draping under gravity with no pin. The shelf has no drape test kind. 'hang' hangs a dead weight on a rope beam along y; 'sway' is wind on a cantilever beam. A cloth-form part is one rigid box in the engine, so it cannot drape at all. Nothing in the runner can show a shingle drooping over a rod, and a pull dressed up as a drape would test something else",
+    "TEAR (GAP, not faked): breaking.mjs has no 'asphalt shingle' BREAK row, so there is no sourced tear or tensile strength to key a pull against, and the rules forbid inventing one. For whoever stocks the shelf: ASTM D3462 sets a minimum Elmendorf tear strength for asphalt shingles (1700 gf, RECALLED, not re-read). Elmendorf is a pendulum tear of a notched strip, not a pull to break, so it would need its own test kind or a sourced tensile row (ASTM D5147 methods) before any pull recipe",
+    "whether 10700 g/m2 matches a real single shingle: roofing is sold by the 'square' (100 ft2 of installed roof, where the courses overlap), so a per-square weight is roughly two layers. The row may be an installed-roof figure and not one sheet's. Not checked against a source here",
+    "a real shingle is about 1 m x 0.33 m with tabs, a sealant strip and loose granules; a solid 1 m x 1 m sheet is a test coupon, not a product",
+    "stiffness, curling, heat softening (asphalt creeps in sun), nail pull-through, wind uplift: none modelled",
+    "the step sweep: minSubstepHz is the weigh kind's published minimum, not one found for this recipe"
+  ]
+}

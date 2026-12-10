@@ -1,0 +1,149 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "concrete (the material test): a 100 mm cube of plain concrete set on a scale pan and weighed, density x 1 litre",
+  "words": "concrete concrete cube test cube cube specimen concrete sample block of concrete lump of concrete plain concrete mass concrete unreinforced concrete portland cement concrete PCC ready mix readymix cement concrete hardened concrete density unit weight how heavy is concrete weight of concrete one litre of concrete heavy stone material weighing scale",
+  "home": "Studio 56 workbench (testing), layer: materials",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "a 100 mm cube, the small test cube of EN 12390-1 (the 150 mm cube is the usual one, RECALLED); one litre of concrete"
+  },
+  "mass": {
+    "kg": 2.4,
+    "is": "RECALLED",
+    "src": "materials.mjs concrete density as I remember it (2400 kg/m3) x 0.001 m3. EN 1991-1-1 Table A.1 gives normal-weight concrete 24 kN/m3 unreinforced (RECALLED), which is 2447 kg/m3 at 9.81 m/s2. The recipe weighs whatever the shelf says; see answer.key"
+  },
+  "says": "One 100 mm cube of plain concrete (materials.mjs 'concrete', solid) is set flat on the steel pan of a scale. The pan is a bench block standing on the concrete floor over its whole footprint, and it reads every push on it every substep (a load cell). Nothing holds the cube but the pan under it: no joint, no clamp, no pin. Once the cube has settled and nothing moves faster than the settle limit, the scale averages the pan's push over a window and divides by g. A real cube of concrete on a real scale reads its density times one litre.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate; one step finer than weigh's documented minimum, for room"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "RECALLED",
+      "src": "NOT YET SWEPT FOR THIS RECIPE. Taken from the format's weigh trap ('a cube on a pan at 600-1200 Hz rattles 8 mm/s: weigh's minimum 2400 Hz', from weigh-pine-cube.json). Concrete is 4.2x pine's density on the same pan, so the rattle may differ. The first run of run.mjs --sweep --pull must confirm this holds, or raise it to the coarsest step that does, and relabel it OURS with that sweep named here"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints to converge"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell as one steel block standing on the floor over its whole footprint. It is wider than the cube on every side, because two faces of the same width flush is a degenerate contact (format trap)",
+      "size": {
+        "mm": [
+          250,
+          20,
+          250
+        ],
+        "is": "OURS",
+        "src": "a bench scale pan, 250 mm square; 20 mm thick"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "concrete cube",
+      "material": "concrete",
+      "shape": "box",
+      "why": "the specimen: one litre of plain concrete, cast and cured. Concrete has no grain, so none is given",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "a 100 mm test cube (EN 12390-1 small cube, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face touching the pan top (y 20): set down, not dropped"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "concrete cube"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle; the cube starts touching the pan, so there is nothing to fall"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the averaging window of the pan's push"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "the window with room"
+    }
+  },
+  "answer": {
+    "written": "the builder (concrete material test), BEFORE any run of this recipe, from the formula m = rho V",
+    "key": {
+      "g": 2400,
+      "is": "RECALLED",
+      "src": "m = rho x V = 2400 kg/m3 x (0.100 m)^3 = 2.400 kg = 2400 g. rho is materials.mjs 'concrete' density AS I REMEMBER IT, not re-read. If the shelf says otherwise, the key must be corrected to (shelf rho) x 1 L BEFORE the first run (reading the shelf is not running the sim), and the label changed to SOURCED with materials.mjs and its own source named. Outside check: EN 1991-1-1 Table A.1 normal-weight concrete 24 kN/m3 = 2447 kg/m3 (RECALLED); ACI 318 normal-weight 2155-2560 kg/m3 (RECALLED). 2400 sits inside both"
+    },
+    "how": "the pan's mean push over the window, divided by g, once the cube is still and nothing but the cube touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% TOL_CAP; a still cube on a rigid pan should read far closer than this"
+    },
+    "independent": false,
+    "notIndependent": "the sim weighs the cube by the same materials.mjs density x box volume that the key uses, so the reading cannot test whether 2400 kg/m3 is the right density for concrete. It tests that the replay is honest: the cube is carried by the pan and nothing else, it settles still, the scale reads every substep's push, and the floor, gravity and contacts lose and invent nothing."
+  },
+  "untested": [
+    "strength of any kind: compression (crushing, the property concrete is specified by, fc), tension, and flexure (modulus of rupture). The cube is never loaded beyond its own weight",
+    "stiffness: E is never read. The bend and break of a 1 m concrete beam are NOT in this recipe (see the builder's notes for keys written ahead)",
+    "cracking, shrinkage, creep, curing age, moisture: the cube is the shelf's single dry density",
+    "aggregate type: lightweight (about 1800 kg/m3) or heavyweight concrete would weigh very differently; this is normal-weight only",
+    "reinforcement: plain concrete; reinforced concrete is heavier (EN 1991-1-1: about 25 kN/m3, RECALLED)",
+    "air content and voids: a real cube's density scatters a few percent batch to batch; the key is one number",
+    "the scale itself: the pan is an ideal load cell; a real scale's calibration, tare and drift are not modelled"
+  ]
+}

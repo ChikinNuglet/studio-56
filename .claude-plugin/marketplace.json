@@ -1,0 +1,13 @@
+{
+  "name": "studio-56",
+  "owner": {
+    "name": "ChikinNuglet"
+  },
+  "plugins": [
+    {
+      "name": "studio-56",
+      "source": "./",
+      "description": "Studio 56: the whole studio. Real materials, a deterministic physics engine, physical laws, workshop tools, a recipe library, a math library, a practical effects book, a bookshelf of public-domain plans and a test bench: it builds things and tests them like the real world."
+    }
+  ]
+}

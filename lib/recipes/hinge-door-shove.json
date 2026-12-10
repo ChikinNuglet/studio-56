@@ -1,0 +1,187 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "hinge door, shoved: the hung pine door pulled straight off its oak wall at the latch edge until the hinge screws pull out",
+  "words": "hinge door shove shoved door pulled off its hinges door kicked hinge screws pulled out screw withdrawal door ripped off hinge failure jamb wall",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "The same hung door as hinge-door.json (pine, 813 x 2032 x 35 mm, two 3.5 in butt hinges), but on a wall that can take a shove: the jamb is one oak block standing for the wall it is built into (3 m long, 450 mm thick), heavy enough not to tip or slide. A testing machine standing on the floor beside it pulls the door's latch edge straight away from the wall (+x), halfway between the hinges and on the pin line's face, until the hinge screws pull out.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "Raised 1200 -> 2400 in recipe library round 2 (Dec 2, the builder): with breaches now summed over 50 ms (benchcheck PERSIST) and the rig required to stand still before the load (recipe.mjs SETTLE_V 5 mm/s), the 1200 Hz run is NOT clean (sweep scratch-b/sweep-r2.log: at 1200 the audit fails, peak -1.57%); 2400 / 4800 / 9600 pass. Old note kept: the same minimum as the other hinge recipe (round 2 sweep: 1200 Hz is the coarsest that reads the hinge to 0.1%); re-swept for this recipe in round 3"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "jamb",
+      "kind": "bench",
+      "material": "oak",
+      "shape": "box",
+      "grain": "y",
+      "why": "the jamb AND the wall it is built into, as one oak block 3 m long and 450 mm thick standing on the floor (a real jamb is nailed into studs tied into the house; a free-standing 600 mm jamb tips at ~550 N, the Checker's round 2 shove). Heavy and long enough that benchcheck.mjs can check it every substep: 21.9 kN of oak, its far end 3 m from the hinges",
+      "size": {
+        "mm": [
+          3000,
+          2300,
+          450
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -1500,
+          1150,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "door",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "a 6 ft 8 in x 2 ft 8 in door, 35 mm thick, grain up its height",
+      "size": {
+        "mm": [
+          813,
+          2032,
+          35
+        ],
+        "is": "OURS",
+        "src": "a 6 ft 8 in x 2 ft 8 in door, 1 3/8 in thick"
+      },
+      "at": {
+        "mm": [
+          409.5,
+          1041,
+          0
+        ],
+        "is": "OURS",
+        "src": "its hinged edge 3 mm off the jamb (the hinge gap), its bottom 25 mm off the floor: more than the 15 mm the hinges may slip before they let go, so the door never lands on the floor mid-test (a real door's undercut is about 10 mm; the extra is test room, OURS)"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "hinge",
+      "size": "door (3.5 in butt)",
+      "between": [
+        "jamb",
+        "door"
+      ],
+      "name": "two 3.5 in butt hinges",
+      "at": {
+        "mm": [
+          [
+            1.5,
+            1879,
+            17.5
+          ],
+          [
+            1.5,
+            304,
+            17.5
+          ]
+        ],
+        "is": "OURS",
+        "src": "the pins in the 3 mm gap (x 1.5) on the door face line (z 17.5); the top hinge 7 in (178 mm) down from the door top, the bottom one 11 in (279 mm) up from its bottom (the usual US placement, RECALLED); 1575 mm apart"
+      },
+      "axis": "+y",
+      "postScrews": "-x",
+      "leafScrews": "+x"
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "door",
+    "toward": "+x",
+    "at": {
+      "mm": [
+        406.5,
+        50.5,
+        17.5
+      ],
+      "is": "OURS",
+      "src": "the latch edge (door local x +406.5), halfway up between the hinges (world y 1091.5), on the hinges' face line (z 17.5): pulled square off the wall, it cannot swing the door about its pins nor favour one hinge"
+    },
+    "speed": {
+      "mm/s": 10,
+      "is": "OURS"
+    },
+    "start": {
+      "s": 2,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "the testing machine stands on the floor beside the door and pulls it away from the wall: its frame pushes back on the floor, not on the wall",
+    "until": {
+      "s": 4,
+      "is": "OURS",
+      "src": "the rise (~1.2 mm at 10 kN/mm) and the screws letting go, with room"
+    }
+  },
+  "answer": {
+    "written": "2026-12-02 round 2 (the builder), BEFORE the first run of this recipe, from statics and the shelf's screw grip",
+    "load": {
+      "N": 12019.8,
+      "is": "SOURCED",
+      "src": "Each hinge's leaf screws hold along their line up to gripLeaf = 3 x the Wood Handbook screw grip in the pine door edge = 6106.6 N (the weaker side: the oak jamb side holds 9318.4 N). The door's weight already pulls the TOP hinge off the wall by W e / s = 83.9 N (hinge-door.json, checked there) and pushes the bottom one in by the same. Pulled square at the mid-height, each hinge takes half the pull. The top one's screws also carry ~270 N of the door's weight across them, which cuts their hold by EC5 (8.28): 6106.6 x sqrt(1 - (269.8 / 4169.2)^2) = 6093.8 N. So the top hinge strips at F / 2 + 83.9 = 6093.8 N, F = 12,019.8 N; the bottom one is then left with the whole pull and strips at once."
+    },
+    "how": "the load rises to about 12.0 kN; the top hinge's leaf screws pull out of the door edge first, then the bottom one's at once; the wall does not move",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "start.hinge.k0.withdrawLeaf_N",
+        "key": {
+          "N": 83.9,
+          "is": "SOURCED",
+          "src": "statics: W e / s, as in hinge-door.json"
+        },
+        "tolerance": {
+          "share": 0.03,
+          "is": "OURS"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the screws' grip IS the Wood Handbook formula the hinge uses (gripOf), so the pull checks the replay (the split between the hinges, the door's own 83.9 N, the order they go), not the grip; the split and the 83.9 N are statics"
+  },
+  "untested": [
+    "a shove square to the door's face: the door swings on its pins (that is what a hinge is for); against a stop it would load the latch, which is not modelled",
+    "the wall is one oak block: its studs, nails and the house it is tied into are not modelled; the block is there so the hinges, not the wall, are what is tested (benchcheck.mjs still checks it does not tip, slide or lift)",
+    "the vertical share of the door's weight between the hinges before the pull is whatever the solver settles on (statically indeterminate); it moves the key by at most 0.2 %",
+    "the hinge leaves are not bodies: a leaf tearing round a screw hole is not modelled"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "pvc, the material test: a 100 mm cube of rigid PVC set on a scale pan and weighed",
+  "words": "pvc PVC polyvinyl chloride vinyl rigid pvc upvc uPVC unplasticized pvc unplasticised pvc plastic block plastic cube pvc block pvc cube pipe plastic drain pipe plastic weigh weighing weight density how heavy is pvc kilo kilogram scale pan material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 100 mm cube of rigid PVC (one litre) is set down on the pan of a scale. The pan is a steel block standing on the concrete floor, and it is the load cell: it reads every push on it, every substep. Nothing else touches the cube and nothing holds it. Once the cube has settled, the mean push over the read window divided by g is its weight. That is density x volume. The beam half of this material's test (bend by E, break at its modulus of rupture) is NOT in this recipe: the shelf has no BREAK row for pvc, so it cannot be built honestly today (see untested).",
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the layer's 100 mm cube (1 L)"
+  },
+  "mass": {
+    "kg": 1.38,
+    "is": "SOURCED",
+    "src": "materials.mjs pvc 1380 kg/m3 x 0.001 m3 (the cube's own volume, OURS)"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the weigh kind's known minimum (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles about 8 mm/s and the stillness rule refuses it). Written BEFORE this recipe's own sweep and not yet confirmed by it. If the sweep says the declared minimum does not hold, raise it to what the sweep finds. Do not tune."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default (no joints in this build)"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell as one steel block standing on the floor. It is twice as wide as the cube each way, so no two faces sit flush and equal (FORMAT.md trap: equal flush faces make a degenerate contact)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "pvc cube",
+      "material": "pvc",
+      "shape": "box",
+      "why": "the thing weighed: one litre of rigid PVC, set on the middle of the pan. It is not grained (a plastic)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the layer's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: bottom face on the pan's top face (y 20), centred"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "pvc cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the cube starts touching the pan, so there is only the small contact settle"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s, as in weigh-pine-cube"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room for the stillness rule and the window"
+    }
+  },
+  "answer": {
+    "written": "Dec 4 2026, the builder (materials layer, pvc), BEFORE the first run, by hand from the shelf row",
+    "key": {
+      "g": 1380,
+      "is": "SOURCED",
+      "src": "materials.mjs pvc density 1380 kg/m3 (the shelf row, as printed in 'The shelf today') x the cube's volume 0.1^3 = 0.001 m3 = 1.380 kg = 1380 g"
+    },
+    "how": "the cube settles on the pan; the pan's load cell reads the cube's weight, m g = 1.380 x 9.81 = 13.538 N; divided by g that is 1380 g. The event: it came to rest (nothing faster than the settle limit), and nothing but the cube pushed on the pan in the window",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "the pine cube reference read 0.000%; 1% leaves room for contact jitter, well under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the same materials.mjs density the key uses (1380 kg/m3). So this checks that the replay reproduces m = rho V on a real pan, with nothing else holding or loading the cube and nothing sinking. It does not check that 1380 kg/m3 is right for real PVC."
+  },
+  "untested": [
+    "BENDING AND BREAKING, the beam half of the material test, is not run. The shelf has no BREAK row for pvc: materials.mjs lists E 2.8 GPa, but `bend` and `break` read their numbers from breaking.mjs BREAK, and pvc has no MOR / yield / ft there. A pvc beam would be refused or would have nothing to break at. A strength may not be invented to pass, so this stays a GAP until a builder adds a SOURCED pvc row to breaking.mjs (flexural strength and E with a real src). Then a `bend` recipe (PL^3/48EI) and a `break` recipe (4 MOR Ze / L, or the plastic-hinge reading if the row is ductile) can be keyed from it.",
+    "PVC is a thermoplastic: creep under a steady load, the drop in stiffness with heat (it softens well below boiling water), and the brittle crack in the cold are not modelled. The run is at 20 C, as the studio rule says.",
+    "which PVC: rigid (uPVC) is about what the 1380 row describes. Plasticized (flexible) PVC is lighter-to-similar and far softer, and is not this material.",
+    "the scale's own accuracy, buoyancy in air (about 1.2 g on 1 L, under 0.1%, not modelled), and anything outside the cube's weight"
+  ]
+}

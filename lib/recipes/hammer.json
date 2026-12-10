@@ -1,0 +1,172 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "hammer: a 16 oz claw hammer, steel head and oak handle, laid on a scale pan and weighed (the swing that drives a nail cannot be built on today's shelf; see untested)",
+  "words": "hammer hammers claw hammer nail hammer carpenter's hammer framing hammer 16 oz hammer sixteen ounce hammer hammer head hammer handle oak handle wooden handle steel head striking tool hit a nail drive a nail knock in a nail bang hammering tool weight how heavy is a hammer",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.33,
+      0.025,
+      0.09245
+    ],
+    "is": "OURS",
+    "src": "as built, lying on its side: 330 mm from the handle's end to the head's far face (x), 25 mm thick (y, the head's height lying down), 92.45 mm across the head (z)"
+  },
+  "mass": {
+    "kg": 0.60818,
+    "is": "OURS",
+    "src": "the parts' boxes x the shelf densities (steel 7850, oak 720 kg/m3), worked out by hand under answer.key"
+  },
+  "says": "A 16 oz claw hammer lies on its side on a steel scale pan, which stands on the concrete floor. Its head is a steel block sized so it weighs 16 oz (453.6 g, the trade size a claw hammer is sold by), lying across the end of a 305 mm oak handle. The handle's end face touches the head's side, where the eye would be. NOTHING joins them. The shelf has no joint that holds steel to oak: glue, screw and peg all need wood on both sides, and there is no wedge and no epoxy. So this hammer's head is loose, and the recipe says so. The pan is a load cell. The hammer is weighed once nothing moves. The test it should face (a swing that drives a nail) cannot be expressed in today's format: see untested and the notes.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT for this recipe. weigh's own minimum is 2400 Hz (FORMAT.md trap: a cube on a pan rattles at 600-1200 Hz). Here two bodies touch each other on the pan, so I declare one step finer, to be confirmed or lowered by run.mjs --sweep --pull"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default (there are no joints)"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing scale's pan: a steel plate standing on the floor over its whole footprint. The weigh kind reads every push on it, every substep",
+      "size": {
+        "mm": [
+          400,
+          20,
+          160
+        ],
+        "is": "OURS",
+        "src": "wider than the hammer on every side: 400 along the handle (hammer 330), 160 across (head 92.45)"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "hammer head",
+      "material": "steel",
+      "shape": "box",
+      "why": "the head of a 16 oz claw hammer, as one steel block of the same mass: its length runs across the handle (z), as a real head does. The eye, the claw's split and the face's crown are not cut; the box keeps the mass, which is the number a hammer is sold by",
+      "size": {
+        "mm": [
+          25,
+          25,
+          92.45
+        ],
+        "is": "OURS",
+        "src": "25 x 25 mm section (a 16 oz face is about an inch across, RECALLED). The length 92.45 mm is chosen so the box weighs 16 oz: 453.592 g / (7.85 g/cm3 x 6.25 cm2) = 92.452 mm (avoirdupois ounce 28.349523 g, exact by definition; steel 7850 from materials.mjs)"
+      },
+      "at": {
+        "mm": [
+          152.5,
+          32.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying on the pan (bottom at y 20). Its -x face at x 140 meets the handle's end. Its far face at x 165, so the hammer runs x -165 to +165 (330 mm)"
+      }
+    },
+    {
+      "name": "hammer handle",
+      "material": "oak",
+      "shape": "box",
+      "grain": "x",
+      "why": "the handle, oak (the shelf has no hickory), grain along its length. It is deeper in the swing plane (z) than across it (y), like a real oval handle, but square-cornered",
+      "size": {
+        "mm": [
+          305,
+          22,
+          32
+        ],
+        "is": "OURS",
+        "src": "330 mm overall (a real hammer's size) less the 25 mm head = 305 mm; 22 x 32 mm section, a claw hammer's grip (RECALLED, not measured)"
+      },
+      "at": {
+        "mm": [
+          -12.5,
+          31,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying on the pan (bottom at y 20). Its end face at x 140 touches the head's side, centred on it (z 0)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "hammer head",
+      "hammer handle"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after it has settled onto the pan from step 0, where it starts resting"
+    },
+    "window": {
+      "s": 0.25,
+      "is": "OURS",
+      "src": "the mean push over a quarter second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run, by hand from the shelf densities and the part sizes above",
+    "key": {
+      "g": 608.18,
+      "is": "SOURCED",
+      "src": "m = rho_steel V_head + rho_oak V_handle. Head: 7850 kg/m3 (materials.mjs steel) x 0.025 x 0.025 x 0.09245 m = 5.778125e-5 m3 -> 453.583 g. Handle: 720 kg/m3 (materials.mjs oak) x 0.305 x 0.022 x 0.032 m = 2.1472e-4 m3 -> 154.598 g. Total 608.181 g. (A real 16 oz claw hammer weighs about 600-680 g all in, RECALLED: inside that.)"
+    },
+    "how": "the hammer comes to rest on the pan; the pan's mean push over the window, divided by g, is its mass",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the reference cube weighed to 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs each part as its shelf density x its box, the same two numbers the key uses. This checks that the pan carries the whole hammer and nothing else does (the weigh kind's event), not that steel weighs 7850. The 16 oz head is OURS by construction: its size was chosen from the trade weight, so matching 16 oz proves nothing either."
+  },
+  "untested": [
+    "THE SWING THAT DRIVES A NAIL, the test this recipe was asked for. It cannot be expressed in today's format. No test kind swings anything. A part with no load starts still. The crosshead moves at a set slow speed (a press is not a 5-10 m/s blow). On the shelf a nail is a JOINT between two pieces, not a body with a head to strike. Faking it with a press on a nail joint would test the nail's grip (the kept nail recipe), not the hammer",
+    "the head-to-handle join: a real hammer's eye is tapered and the handle's end is wedged (a wood or steel wedge spreading it). The shelf has no wedge, no epoxy, and no joint between steel and oak (glue, screw and peg need wood both sides; a peg's drilled piece must have a grain). So the head here is LOOSE: it only touches the handle. Picked up, it would fall off",
+    "the head's shape: no eye, no claw, no crowned face, no bevel. A box of the right mass, not the right shape. Its centre of mass and turning inertia are therefore not a real head's",
+    "the handle breaking (by bending at the neck when you over-strike or pry with the claw), the claw pulling a nail, the face chipping on hardened steel: none are run here",
+    "hickory, the usual handle wood, is not on the shelf; oak stands in (and oak is what the studio named)"
+  ]
+}

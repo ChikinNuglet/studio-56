@@ -1,0 +1,143 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "green beech, the material test: a fresh-cut beech beam (40 x 60 mm on edge) over a 1 m span, pushed down at midspan until it snaps",
+  "words": "green beech beech fresh beech fresh-cut beech freshly felled beech unseasoned beech wet beech green wood green timber green lumber undried beech beech log beech plank beech beam beech board beech stick American beech Fagus grandifolia beechwood hardwood greenwood green woodworking bodging chair bodger breaking strength modulus of rupture MOR bending strength snap snaps snapped break breaks broken bend bends three point bend material test wood test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1.1111,
+      0.06,
+      0.04
+    ],
+    "is": "OURS",
+    "src": "the test beam: 1111.1 mm long (10 pieces of 111.1 mm, 1000 mm span plus 55.6 mm over each support), 60 mm deep, 40 mm wide"
+  },
+  "mass": {
+    "kg": 2.6133,
+    "is": "SOURCED",
+    "src": "materials.mjs green beech 980 kg/m3 x 1.1111 x 0.060 x 0.040 m = 2.6133 kg (arithmetic on the shelf row)"
+  },
+  "says": "A beam of green (fresh-cut, unseasoned) American beech, 40 mm wide and 60 mm deep on edge, 1111.1 mm long, grain along its length, lies across the break kind's three-point rig (the pine-beam.json rig: a 4 mm steel knife on a steel block at one end, a free steel rocker link on a block at the other, 1000 mm apart, both standing on the concrete floor). Nothing else holds it. A testing machine's crosshead pushes down on the top of its middle at 10 mm/s until it snaps. The beam is cut into 10 pieces welded with green beech's own E and section (breaking.mjs beamRigid). It snaps when the bending stress at the midspan weld passes the shelf's green beech ft (the modulus of rupture).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule"
+    },
+    "substepHz": {
+      "Hz": 38400,
+      "is": "OURS",
+      "src": "the physics step size, the same at every frame rate. Raised from 19200: see minSubstepHz"
+    },
+    "minSubstepHz": {
+      "Hz": 38400,
+      "is": "FITTED",
+      "src": "round 1 sweep of THIS recipe (run.mjs --sweep --pull, 60 Hz frames). 600, 1200 and 2400 Hz: no snap read, the rocker link sank 8.1 / 2.4 / 1.1 mm. 4800 Hz: read +0.20%, but sank 0.58 mm and a bench did not hold. 9600 Hz: +0.27%, a bench did not hold. 19200 Hz: +0.27..+0.36% at 30/60/120/240 Hz frames, a bench did not hold at every rate. 38400 Hz: +0.26%, audit clean. 153600 Hz: +0.29%, audit clean. The read is steady from 4800 Hz up; what moves is the bench meter, which first holds at 38400. The old 19200 was a GUESS borrowed from pine-beam.json and it was wrong for this load. 30/120/240 Hz frames at 38400 are not yet run: the next sweep shows them"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default, as pine-beam.json"
+    }
+  },
+  "parts": [
+    {
+      "name": "green beech beam",
+      "material": "green beech",
+      "shape": "box",
+      "grain": "x",
+      "why": "the specimen: clear green beech, grain along the span, on edge (60 mm up)",
+      "beam": {
+        "segments": {
+          "count": 10,
+          "is": "OURS",
+          "src": "111.1 mm pieces, as pine-beam.json: a weld right at midspan (where the moment peaks) and each support under the MIDDLE of a piece (a support under a weld catches two corners, pine-beam Dec 2 trap)"
+        },
+        "along": "x"
+      },
+      "size": {
+        "mm": [
+          1111.1,
+          60,
+          40
+        ],
+        "is": "OURS",
+        "src": "a 40 x 60 mm section (a common green-wood blank, OURS) over a 1000 mm span plus 55.6 mm overhang each end"
+      },
+      "at": {
+        "mm": [
+          0,
+          140,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on midspan, its bottom at 110 mm: the top of pine-beam.json's knife and rocker link (round 1: the break kind built its rig under it and the beam sank 0.002 mm at 38400 Hz)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "break",
+    "on": "green beech beam",
+    "span": {
+      "mm": 1000,
+      "is": "OURS",
+      "src": "1 m between knife and rocker, the brief's 1 m beam"
+    },
+    "speed": {
+      "mm/s": 10,
+      "is": "OURS",
+      "src": "a static test: break at ~17 mm of sag, ~1.7 s after the start; the beam's first mode is ~85 Hz ((pi/2) sqrt(EI / (m L^4)), E 9.5 GPa, I 7.2e-7 m4, 2.352 kg/m), far faster than the push (the 'thin beam pushed fast' trap)"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS",
+      "src": "after the settle, as pine-beam.json"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell, as pine-beam.json"
+    },
+    "until": {
+      "s": 4,
+      "is": "OURS",
+      "src": "the snap came at 2.17-2.2 s in round 1, so this leaves room"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (green beech material test), BEFORE any run of this recipe, from the shelf row printed in 'The shelf today' (BREAK green beech: E 9.5 GPa, ft 59 MPa) and materials.mjs green beech 980 kg/m3",
+    "key": {
+      "N": 5652.6,
+      "is": "SOURCED",
+      "src": "P = 4 MOR Ze / L less the beam's own weight. MOR = breaking.mjs green beech ft 59 MPa (the value the brittle break reads); Ze = b h^2 / 6 = 0.040 x 0.060^2 / 6 = 2.4e-5 m3; L = 1.000 m: 4 x 59e6 x 2.4e-5 / 1 = 5664.0 N. Self weight: 2.6133 kg x 9.81 = 25.637 N over 1.1111 m, w = 23.074 N/m; midspan moment = (W/2)(0.5) - w (0.55555)^2 / 2 = 6.409 - 3.561 = 2.848 N m, worth 4 x 2.848 / 1 = 11.39 N of crosshead load. Key = 5664.0 - 11.4 = 5652.6 N"
+    },
+    "how": "the crosshead's peak push when the midspan weld snaps in tension (the beam's bottom fibre passes the modulus of rupture), at about 17 mm of sag (P / (48 E I / L^3) = 5652.6 / 328,320 N/m)",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS",
+      "src": "the studio cap, TOL_CAP"
+    },
+    "independent": false,
+    "notIndependent": "the welds are made from the same E, section and ft (MOR) the key uses: this checks that the cut beam, the solver and the rig REPRODUCE simple beam theory for green beech at every frame rate and step (snap at midspan, nothing else carrying the load, no prop, no wobble), not that 59 MPa is right for real green beech"
+  },
+  "untested": [
+    "the 100 mm cube weighed on a scale (density x 1 L = 980 g): the brief's other half, a separate weigh recipe; this one weighs nothing (its mass line is arithmetic on the same 980 kg/m3)",
+    "the sag under load (E): the break kind reads the peak only; a bend recipe on the same beam would key d = P L^3 / 48 E I = 3.046 mm at 1000 N (I = b h^3/12 = 7.2e-7 m4)",
+    "shear along the grain: horizontal shear at the break is 1.5 V / A = 1.5 x 2826 / 0.0024 = 1.77 MPa, under the Wood Handbook green beech shear (8.9 MPa, RECALLED) and under the shelf's fs 19.7 MPa. The shelf's fs (and fc) for every green row is ft / 3 (and ft / 1.8): a ratio, not a measured value. Not modelled as its own crack",
+    "crushing under the crosshead and over the supports (fc90 of green beech is not on the shelf row; Wood Handbook gives 3.7 MPa, RECALLED)",
+    "drying: green wood shrinks, checks and gets about half again stronger as it dries; a green beam left out is a different beam. Not modelled",
+    "knots, grain slope, decay, and the scatter of real beech (the key is clear wood, a mean)",
+    "European beech (Fagus sylvatica): the shelf row is American beech (Fagus grandifolia, Wood Handbook table 5-3a); European beech's numbers are not on the shelf",
+    "the beam's width (z) direction: held only by contact friction on the supports",
+    "failure in tension along the grain at a pull: the break kind snaps in bending only",
+    "after the snap: the halves fall onto the rig, and a broken weld's halves touching again is a known engine gap (break-concrete-beam). The read is the peak before the snap, so it does not depend on this"
+  ]
+}

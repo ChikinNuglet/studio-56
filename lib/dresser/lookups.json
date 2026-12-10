@@ -1,0 +1,212 @@
+{
+ "smock": {
+  "ref": "Smock-frock",
+  "about": [
+   "smock",
+   "linen",
+   "wool",
+   "loose"
+  ],
+  "words": "smock smocks frock overgarment"
+ },
+ "coat": {
+  "ref": "Oilskin",
+  "about": [
+   "cloth",
+   "sailcloth",
+   "garment",
+   "oil"
+  ],
+  "words": "coat oilskin overcoat raincoat jacket"
+ },
+ "patchwork": {
+  "ref": "Patchwork",
+  "about": [
+   "cotton",
+   "block",
+   "square",
+   "colour",
+   "color"
+  ],
+  "words": "patchwork patches pieced quilt"
+ },
+ "belt": {
+  "ref": "Belt (clothing)",
+  "about": [
+   "belt",
+   "leather",
+   "wide"
+  ],
+  "words": "belt waistband girdle",
+  "nums": {
+   "casual_min_mm": {
+    "regex": "between (\\d+) mm and \\d+ mm wide",
+    "times": 1
+   },
+   "casual_max_mm": {
+    "regex": "between \\d+ mm and (\\d+) mm wide",
+    "times": 1
+   }
+  }
+ },
+ "tape measure": {
+  "ref": "Tape measure",
+  "about": [
+   "sewing tape",
+   "ribbon of cloth",
+   "tailor"
+  ],
+  "words": "tape-measure tapemeasure measuring-tape sewing-tape"
+ },
+ "pins": {
+  "ref": "Pin",
+  "about": [
+   "steel",
+   "brass",
+   "copper"
+  ],
+  "words": "pins pin seam"
+ },
+ "beret": {
+  "ref": "Beret",
+  "about": [
+   "beret",
+   "made of",
+   "felt"
+  ],
+  "words": "beret"
+ },
+ "cap": {
+  "ref": "Flat cap",
+  "about": [
+   "cap",
+   "made of",
+   "wool",
+   "cotton",
+   "brim"
+  ],
+  "words": "cap caps"
+ },
+ "lamp": {
+  "ref": "Lantern",
+  "about": [
+   "glass",
+   "metal",
+   "tin",
+   "brass",
+   "lantern"
+  ],
+  "words": "lamp lamps lantern light"
+ },
+ "buttons": {
+  "ref": "Button",
+  "about": [
+   "lignes",
+   "made",
+   "brass",
+   "metal",
+   "plastic",
+   "wood"
+  ],
+  "words": "buttons button",
+  "nums": {
+   "shirt_button_mm": {
+    "regex": "16 lignes \\(([\\d.]+) mm",
+    "times": 1
+   },
+   "jacket_button_mm": {
+    "regex": "32 lignes \\(([\\d.]+) mm",
+    "times": 1
+   }
+  }
+ },
+ "studs": {
+  "ref": "Rivet",
+  "about": [
+   "diameter",
+   "head",
+   "brass",
+   "steel"
+  ],
+  "words": "studs stud rivets rivet",
+  "nums": {
+   "rivet_large_mm": {
+    "regex": "1⁄8, 5⁄32,? and 3⁄16 inch \\([\\d.]+, [\\d.]+,? and ([\\d.]+) mm\\)",
+    "times": 1
+   }
+  }
+ },
+ "torch": {
+  "ref": "AA battery",
+  "about": [
+   "length",
+   "diameter"
+  ],
+  "words": "torch flashlight penlight",
+  "also": "Flashlight",
+  "made_about": [
+   "bodies"
+  ],
+  "nums": {
+   "aa_len_mm": {
+    "regex": "([\\d.]+)\\s*mm \\([\\d.–]+ in\\) in length",
+    "times": 1
+   },
+   "aa_dia_mm": {
+    "regex": "–([\\d.]+)\\s*mm \\([\\d.–]+ in\\) in diameter",
+    "times": 1
+   },
+   "led_mm": {
+    "article": "Flashlight",
+    "regex": "LEDs in (\\d+) mm diameter",
+    "times": 1
+   }
+  }
+ },
+ "spike tape": {
+  "ref": "Spike (stagecraft)",
+  "about": [
+   "tape",
+   "gaffer",
+   "paper"
+  ],
+  "words": "spike-tape spiketape gaffer",
+  "also": "Gaffer tape",
+  "nums": {
+   "tape_w_mm": {
+    "article": "Gaffer tape",
+    "regex": "with 1 in \\((\\d+) mm\\)",
+    "times": 1
+   }
+  }
+ },
+ "thimble": {
+  "ref": "Thimble",
+  "about": [
+   "pitted cup",
+   "brass",
+   "metal",
+   "leather"
+  ],
+  "words": "thimble thimbles",
+  "nums": {
+   "thimble_h_mm": {
+    "regex": "just over [\\d.]+ inches \\((\\d+) mm\\) high",
+    "times": 1
+   }
+  }
+ },
+ "bobbin": {
+  "ref": "Bobbin",
+  "about": [
+   "wood",
+   "bone",
+   "metal",
+   "plastic",
+   "flange",
+   "spindle",
+   "cylinder"
+  ],
+  "words": "bobbin bobbins spool reel"
+ }
+}

@@ -1,0 +1,314 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "sawhorse: a pine 2x10 top on four round pine legs pegged into blind holes, standing on the concrete floor with a 150 kg steel slab laid on it",
+  "words": "sawhorse saw horse sawhorses sawbuck saw buck trestle trestles horse work horse workhorse buck builder's horse saw bench cutting horse plank stand board stand pine sawhorse wooden sawhorse holds 150 kg load on a sawhorse legs pegged legs dowel legs four legs",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.7,
+      0.7,
+      0.235
+    ],
+    "is": "OURS",
+    "src": "the sawhorse alone: 700 mm long (the top), 700 mm to the top face, 235 mm deep (the 2x10 top; the legs stand inside it)"
+  },
+  "mass": {
+    "kg": 4.679,
+    "is": "OURS",
+    "src": "our sizes x the shelf's pine 571 kg/m3: top 0.7 x 0.038 x 0.235 m = 3.569 kg, four rods pi x 0.015^2 x 0.687 m = 0.2773 kg each (1.109 kg); the engine weighs the top's full box (the four holes are not cut out of its mass: 0.040 kg counted twice)"
+  },
+  "says": "A sawhorse as the shelf can build one today: a pine 2x10 (38 x 235 mm, laid flat, 700 mm long, grain along its length) is the top. Four round pine legs (30 mm across, 687 mm long, grain up their length) stand plumb on the concrete floor, each pushed 25 mm up into a blind 30 mm hole drilled into the underside of the top (a peg in ONE hole: the hole runs across the top's grain), 600 mm apart along the top and 170 mm apart across it. Nothing else holds it: no glue, no nail, no bench. A 150 kg steel slab (600 x 79.62 x 400 mm) is laid flat on the top, centred, and the sit test reads what each leg pushes on the floor while it holds. The load goes slab -> top -> each hole's bottom and wall -> leg -> floor.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT SWEPT: the builder wrote this recipe without a run. 9600 Hz is the pegged-stool minimum on the shelf (FORMAT.md, tip with build: three pegged feet creep 2-4 mm at 10-20 substeps a frame). Here the mass ratio is worse (150 kg slab on a 3.6 kg top on 0.28 kg legs). The first sweep must find the real number and replace this label"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 384,
+      "is": "OURS",
+      "src": "FORMAT.md peg trap: a light peg held at two points against a heavy piece converges slowly; the peg-socket reference needs 384. The sweep should also compare passes (192 / 384 / 768)"
+    }
+  },
+  "parts": [
+    {
+      "name": "top",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the sawhorse's top rail: a dressed 2x10 laid flat. Its grain runs along its length, so the legs' holes (up y) run ACROSS the grain, as pegSocket needs",
+      "size": {
+        "mm": [
+          700,
+          38,
+          235
+        ],
+        "is": "SOURCED",
+        "src": "a dressed 2x10 is 1.5 x 9.25 in = 38 x 235 mm (American Softwood Lumber Standard PS 20, RECALLED); 700 mm long is OURS, the size asked for"
+      },
+      "at": {
+        "mm": [
+          0,
+          681,
+          0
+        ],
+        "is": "OURS",
+        "src": "top face at 700 mm (a common sawhorse height, about 28 in, RECALLED), bottom face at 662 mm"
+      }
+    },
+    {
+      "name": "leg A",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "a round pine leg, plumb, its top 25 mm up in a blind hole in the top, its foot on the floor",
+      "size": {
+        "mm": [
+          30,
+          687,
+          30
+        ],
+        "is": "OURS",
+        "src": "30 mm across: the fattest peg pegSocket takes (PEG_SOCKET.dMax, EC5 8.5.1.1(2), RECALLED); 662 mm free + 25 mm in the hole"
+      },
+      "at": {
+        "mm": [
+          -300,
+          343.5,
+          -85
+        ],
+        "is": "OURS",
+        "src": "foot on the floor (y 0), top at 687 mm (25 mm into the top); 50 mm in from the top's end, 32.5 mm in from its edge"
+      }
+    },
+    {
+      "name": "leg B",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as leg A",
+      "size": {
+        "mm": [
+          30,
+          687,
+          30
+        ],
+        "is": "OURS",
+        "src": "as leg A"
+      },
+      "at": {
+        "mm": [
+          300,
+          343.5,
+          -85
+        ],
+        "is": "OURS",
+        "src": "as leg A, the other end"
+      }
+    },
+    {
+      "name": "leg C",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as leg A",
+      "size": {
+        "mm": [
+          30,
+          687,
+          30
+        ],
+        "is": "OURS",
+        "src": "as leg A"
+      },
+      "at": {
+        "mm": [
+          -300,
+          343.5,
+          85
+        ],
+        "is": "OURS",
+        "src": "as leg A, the other side"
+      }
+    },
+    {
+      "name": "leg D",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as leg A",
+      "size": {
+        "mm": [
+          30,
+          687,
+          30
+        ],
+        "is": "OURS",
+        "src": "as leg A"
+      },
+      "at": {
+        "mm": [
+          300,
+          343.5,
+          85
+        ],
+        "is": "OURS",
+        "src": "as leg A, the far corner"
+      }
+    },
+    {
+      "name": "150 kg steel slab",
+      "material": "steel",
+      "shape": "box",
+      "why": "the load: 150 kg of steel laid flat and centred on the top. Low and wide on purpose (FORMAT.md trap: a tall weight on a narrow bar rocks sideways). It overhangs the 235 mm top on both sides; it touches only the top",
+      "size": {
+        "mm": [
+          600,
+          79.62,
+          400
+        ],
+        "is": "OURS",
+        "src": "0.6 x 0.07962 x 0.4 m x 7850 kg/m3 (shelf steel) = 150.004 kg"
+      },
+      "at": {
+        "mm": [
+          0,
+          739.81,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face on the top's top face (700 mm), centred over the four legs"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "peg",
+      "name": "leg A in its socket",
+      "between": [
+        "top",
+        "leg A"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "a snug dry dowel fit, 0.1 mm fatter than its hole; pegFit caps the pressure at crushing across the grain. The sit load goes through the hole BOTTOM, so the fit only sets the wall grip"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "leg B in its socket",
+      "between": [
+        "top",
+        "leg B"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as leg A"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "leg C in its socket",
+      "between": [
+        "top",
+        "leg C"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as leg A"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "leg D in its socket",
+      "between": [
+        "top",
+        "leg D"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as leg A"
+      }
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "150 kg steel slab",
+    "seat": "top",
+    "legs": [
+      "leg A",
+      "leg B",
+      "leg C",
+      "leg D"
+    ],
+    "build": [
+      "top",
+      "leg A",
+      "leg B",
+      "leg C",
+      "leg D"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "hold": {
+      "s": 2,
+      "is": "OURS",
+      "src": "long enough for the 150 kg slab on light pegged legs to stop ringing; the read is the last 0.2 s"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run, from the shelf's densities and the sizes above",
+    "key": {
+      "N": 379.36,
+      "is": "SOURCED",
+      "src": "mean push of a leg on the floor = (slab 150.004 + top 3.569 + legs 4 x 0.27728 = 154.683 kg) x 9.81 / 4 = 1517.44 N / 4 = 379.36 N. Densities: materials.mjs steel 7850, pine 571 (the shelf rows above); rod mass pi d^2/4 x L"
+    },
+    "how": "the slab sits on the top, the top bears on the four hole bottoms, each leg carries a quarter of everything to the floor (the mean: how four legs on a rigid floor share is indeterminate), and nothing gives. By hand, what could give and how far off it is, each per leg at 379.4 N: hole bottom crushing across the top's grain fc90 5.4 MPa x pi 30^2/4 mm2 = 3817 N (10.1x, before the wall's grip is added); the leg crushing along its grain fc 49 MPa x 706.9 mm2 = 34.6 kN (91x); the leg buckling, unbraced (K = 2, Le = 2 x 687 mm), pi^2 x 12.3 GPa x pi 0.03^4/64 / 1.374^2 = 2557 N (6.7x). The top bending between leg pairs (600 mm span, the slab spread over it): M = W L / 8 = 1471.5 x 0.6 / 8 = 110.4 N m, stress 1.95 MPa against pine's MOR 88.3 MPa (45x) - by hand only, the top is ONE rigid box in the sim, so this is NOT tested by the run",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "the event already makes the legs carry the whole build within 2%"
+    },
+    "independent": false,
+    "notIndependent": "the key is bookkeeping the sit event forces (FORMAT.md: if the legs carry everything and there are four, their mean IS the weight over four), and the engine weighs the parts from the same densities the key uses. What the run really tests is that NOTHING else holds the sawhorse, no peg's hole bottom crushes, no socket lets go, no leg slides 1 mm or buckles, the top stays level within 1 deg and the slab rests on the top within 10%. The strength margins in 'how' are by hand and are not read by the run"
+  },
+  "untested": [
+    "SPLAY: a real sawhorse's legs lean out about 15 degrees both ways. Parts start square to the world (FORMAT.md), so these legs are plumb: the footprint is only 630 x 200 mm and no leg takes the bending a splayed leg does. A knock that would not tip a real sawhorse could tip this one",
+    "how real sawhorses are joined: nailed or screwed 2x4 legs. The shelf's nail has no sideways limit (the audit refuses it) and I could not confirm a #8 screw length whose threaded 2/3 lands in the top through a 38 mm leg, so pegged round legs it is: a pegged 'Windsor style' trestle, not a builder's horse",
+    "the top's own bending and splitting: it is one rigid box, not a beam (45x margin by hand, not run)",
+    "anything but a straight-down load: a sideways shove, racking the legs in their sockets, someone sawing on it, a board dropped on it. sit pushes only straight down and does not reach pegSocket's racking limit",
+    "an off-centre load (all 150 kg on one end): the slab is centred",
+    "the hole walls are 17.5 mm from the top's long edges and 35 mm from its ends: splitting near an edge is not modelled",
+    "knots, grain slope, moisture: clear wood only",
+    "the floor sharing among the four legs (statically indeterminate): only the mean is keyed",
+    "minSubstepHz is a GUESS: no sweep was run by the builder"
+  ]
+}

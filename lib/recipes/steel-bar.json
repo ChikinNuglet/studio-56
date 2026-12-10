@@ -1,0 +1,250 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "steel bar bending: a 25 mm square A36 bar, simply supported over 1 m, pushed down at midspan: yields, hinges, tears",
+  "words": "steel bar bending bend bends bent yield yields yielding plastic hinge collapse sag deflection flat bar square bar rod mild steel A36 tear tears rupture ductile three point bend 3 point test span load midspan metal iron",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 25 x 25 mm A36 steel bar, 1111 mm long, lies across two steel supports 1000 mm apart (a knife edge at one end, a free rocker link at the other: pin + rocker). A crosshead pushes its middle down at 50 mm/s. It bends by PL^3/48EI, its outer fibre yields at Fy, a plastic hinge forms at midspan at the plastic moment Fy Zp (the load stops climbing), the hinge hardens toward Fu, and it tears when the hinge has turned past what 20% elongation allows (hinge length = depth: a GUESS).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "minSubstepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "Dec 2, the builder: the same 12-piece welded chain as the pine beam (19200 Hz the coarsest step the welds agree at); confirmed by this recipe's own step sweep"
+    }
+  },
+  "parts": [
+    {
+      "name": "pin block",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the PIN end's base: a steel block standing on the floor",
+      "size": {
+        "mm": [
+          40,
+          100,
+          80
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -500,
+          50,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "pin knife",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the PIN end: a 4 mm knife edge standing on the pin block; the beam tilts over it and friction keeps it from sliding (a pin + roller span, as in a real bending rig)",
+      "size": {
+        "mm": [
+          4,
+          10,
+          80
+        ],
+        "is": "OURS",
+        "src": "narrow so the span stays 1000 mm as the beam tilts (a 20 mm flat top put the contact on its inner edge: span 980 mm, 6% stiffer)"
+      },
+      "at": {
+        "mm": [
+          -500,
+          105,
+          0
+        ],
+        "is": "OURS",
+        "src": "centre 500 mm left of midspan, top 110 mm"
+      }
+    },
+    {
+      "name": "rocker block",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the ROCKER end's base: a steel block standing on the floor",
+      "size": {
+        "mm": [
+          40,
+          50,
+          80
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          500,
+          25,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "rocker link",
+      "material": "steel",
+      "shape": "box",
+      "why": "the ROCKER end: a free steel link standing on the rocker block, the beam lying on its top. It tilts as the beam's end slides while it bends (a rocker or pendulum bearing, as under a bridge; a bending rig's roller does the same job). Nothing holds it: friction at its two ends and the load keep it standing. Dec 2: two fixed blocks gripped the beam by friction and arched it (+6% strength, +7% stiffness); a turning roller was tried and dropped (the engine's disc touches a box only by rim samples: it popped the beam)",
+      "size": {
+        "mm": [
+          4,
+          60,
+          80
+        ],
+        "is": "OURS",
+        "src": "4 mm thick so the span stays 1000 mm; 60 mm tall: tilting 0.03 rad lets the end slide 2 mm (30 mm tall tilted twice as far and its edge sank 0.57 mm into the block under 9 kN, past the 0.5 mm sink rule, Dec 2)"
+      },
+      "at": {
+        "mm": [
+          500,
+          80,
+          0
+        ],
+        "is": "OURS",
+        "src": "500 mm right of midspan, top 110 mm, level with the knife"
+      }
+    },
+    {
+      "name": "steel bar",
+      "material": "steel",
+      "shape": "box",
+      "beam": {
+        "segments": {
+          "count": 10,
+          "is": "OURS",
+          "src": "as the pine beam: rollers under the middle of a piece"
+        },
+        "along": "x",
+        "grade": "A36 (angles, channels, plate)",
+        "readSagAt": {
+          "N": [
+            500
+          ],
+          "is": "OURS"
+        }
+      },
+      "size": {
+        "mm": [
+          1111.1,
+          25,
+          25
+        ],
+        "is": "OURS",
+        "src": "25 mm square bar, a common stock size, cut to 1111.1 mm (10 pieces of 111.1 mm)"
+      },
+      "at": {
+        "mm": [
+          0,
+          122.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying on the knife and the balls (tops 110 mm)"
+      }
+    }
+  ],
+  "joints": [],
+  "load": {
+    "kind": "push",
+    "on": "steel bar",
+    "toward": "-y",
+    "at": {
+      "mm": [
+        0,
+        12.5,
+        0
+      ],
+      "is": "OURS",
+      "src": "top face at midspan"
+    },
+    "speed": {
+      "mm/s": 50,
+      "is": "OURS",
+      "src": "static: the bar rings at ~100 Hz"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "(added by the builder, round 2 load check; for the checker to confirm) the testing machine stands on the floor and pushes the bar down: its frame pulls back up on its own base, on the floor",
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "60 mm of crosshead travel: past the plastic hinge (~14 mm) with room, and short of the fold (Dec 2: run on to 130 mm the bar folded deep, its pull tipped the support blocks by the bench rule and it tore in SHEAR at 231 kN jammed on the rig: not a bending number)"
+    }
+  },
+  "answer": {
+    "written": "2026-12-02 ~08:10, the builder, BEFORE the first run (BUILDER-A.md 'ANSWER KEYS')",
+    "read": "end.beam.plasticHinge_N",
+    "load": {
+      "N": 3875,
+      "is": "SOURCED",
+      "src": "plastic collapse P = 4 Fy Zp / L, Fy 248 MPa (A36, materials.mjs steel grades: AISC), Zp = b h^2/4 = 3.906e-6 m3, L = 1 m"
+    },
+    "how": "the load when the midspan plastic hinge has formed (its kept bend passes 0.005 rad); the peak comes later and is not keyed (see untested)",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "end.beam.sagAt.500N_mm",
+        "key": {
+          "mm": 1.6,
+          "is": "SOURCED",
+          "src": "d = P L^3 / 48 E I, E 200 GPa (materials.mjs steel), I = 25^4/12 mm4"
+        },
+        "tolerance": {
+          "share": 0.05,
+          "is": "OURS"
+        },
+        "converges": "the 10-piece chain alone converges to about -1.2% of PL^3/48EI (pine sweep, 60 Hz frames: 0.750 vs 0.759 um/N at 19200-76800 Hz) and the welds' s/EI hinges add about +2.5% (Free Body, CHECK.md round 2 item 6): a near-0% here is those two cancelling, not a proof the beam is exact"
+      },
+      {
+        "read": "end.beam.firstYield_N",
+        "key": {
+          "N": 2583,
+          "is": "SOURCED",
+          "src": "first yield P = 4 Fy Ze / L, Ze = b h^2/6"
+        },
+        "tolerance": {
+          "share": 0.05,
+          "is": "OURS"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the welds carry the same E, Fy, Fu and section moduli the keys use: this checks the replay reproduces beam theory at every step and rate"
+  },
+  "untested": [
+    "the PEAK and the tear: the small-deflection key 4 Fu Zp / L = 6250 N does not hold at the ~230 mm sag where the hinge tears; the tear rule (hinge length = depth) is a GUESS; a real A36 bar usually passes a 180 deg cold bend",
+    "the gradual spread of yield between first yield and the full hinge (the weld is elastic-perfectly-plastic, then hardening): the curve between 2583 and 3875 N is straight, a real one rounds",
+    "the bar sliding on its supports at large sag",
+    "the tear itself: this recipe stops at 60 mm (the probe scratch-a/beamtry.mjs ran a free bar on to its hinge tearing at 0.40 rad, 229 mm sag, 5237 N peak: shown, not keyed)"
+  ]
+}

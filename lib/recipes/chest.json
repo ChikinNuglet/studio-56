@@ -1,0 +1,492 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "chest with lid: a glued pine blanket chest, its lid on two butt hinges, holding 30 kg inside, standing on its own four walls",
+  "words": "chest chests blanket chest toy chest toy box storage chest hope chest trunk coffer kist ottoman box with lid lidded box hinged lid lid hinge storage box wooden chest pine chest boarded chest six board chest hold weight holds 30 kg contents load bottom glued bottom carcass",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.62,
+      0.4,
+      0.455
+    ],
+    "is": "OURS",
+    "src": "a small pine blanket chest 0.6 m long (the brief's real size); the lid overhangs 10 mm at each end and the front, and 45 mm at the back to carry the hinge leaves; 0.4 m tall with the lid"
+  },
+  "mass": {
+    "kg": 16.946,
+    "is": "OURS",
+    "src": "the six pine boards' volumes (our sizes) x 571 kg/m3 (materials.mjs pine): front 3.2119 + back 3.2119 + ends 2 x 1.8736 + bottom 2.7479 + lid 4.0270 = 16.9459 kg. The two steel hinges and their screws are not parts (about 0.2 kg, GUESS, left out)"
+  },
+  "says": "A pine chest of 25 mm boards. The front and back are 600 x 375 mm. Two ends, 350 x 375 mm, are glued between them with PVA (butt joints, grain up the ends). A 550 x 350 mm bottom is glued inside along its two LONG edges only, to the front and the back. Its two end-grain edges only touch the end walls and are not glued: a real boarded chest never trusts end-grain glue. The bottom's underside is 25 mm off the floor, so the four walls are the chest's only feet. A 620 x 455 x 25 mm pine lid lies closed on the four wall tops. It hangs on two 3.5 in butt hinges whose pin runs along the back's outer top corner: the post leaf is screwed into the back's outer face, the lid leaf into the lid's underside where it overhangs the back. A 30.03 kg steel block sits on the bottom inside, touching nothing else. Nothing is pinned or fixed. The chest stands on the concrete floor, and the sit test reads what each wall pushes on the floor once it has carried the 30 kg for a second.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "GUESS",
+      "src": "STILL NOT SWEPT for this recipe (round 1 never loaded). the builder's near-identical glued chest held from 2400 Hz up, but its back (hinged) wall did not settle at 600 and 1200 Hz (16.4 and 8.2 mm/s, checker B6). This number is set one step above that, at 4800. The sweep decides: if 4800 does not hold, this number is wrong, not the run"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor the walls stand on"
+    },
+    "jointIters": {
+      "count": 48,
+      "is": "OURS",
+      "src": "twice the breaking.mjs default of 24. The build has six glue lines and two knuckles on six light boards under a heavy block (FORMAT trap: a light body between stiff holds reads soft). To be run at 24 and 96 as well, at the minimum step, and the wall pushes compared (checker B6)"
+    }
+  },
+  "parts": [
+    {
+      "name": "front",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the front wall, full length, grain along its length; one of the four walls that stand on the floor (the chest's legs)",
+      "size": {
+        "mm": [
+          600,
+          375,
+          25
+        ],
+        "is": "OURS",
+        "src": "1 in (25 mm) rough pine board, 375 mm wide (a glued-up panel), 600 mm long"
+      },
+      "at": {
+        "mm": [
+          0,
+          187.5,
+          187.5
+        ],
+        "is": "OURS",
+        "src": "standing on the floor, outer face at z = 200"
+      }
+    },
+    {
+      "name": "back",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the back wall: the hinges' post leaves are screwed into its outer face",
+      "size": {
+        "mm": [
+          600,
+          375,
+          25
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          187.5,
+          -187.5
+        ],
+        "is": "OURS",
+        "src": "standing on the floor, outer face at z = -200"
+      }
+    },
+    {
+      "name": "left end",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "an end wall, grain upright (as on a boarded chest), glued between front and back",
+      "size": {
+        "mm": [
+          25,
+          375,
+          350
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -287.5,
+          187.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "standing on the floor between the front and back inner faces (z -175 to 175)"
+      }
+    },
+    {
+      "name": "right end",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "the other end wall",
+      "size": {
+        "mm": [
+          25,
+          375,
+          350
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          287.5,
+          187.5,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "bottom",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the chest's bottom. It is glued along its two long (side-grain) edges to the front and back; its two end-grain edges only touch the end walls. Its underside is 25 mm above the floor, so it carries the contents into the walls and the walls carry everything to the floor",
+      "size": {
+        "mm": [
+          550,
+          25,
+          350
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          37.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "between the four walls' inner faces, from y 25 to 50"
+      }
+    },
+    {
+      "name": "lid",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the lid, closed, resting on the four wall tops. It overhangs 10 mm at the ends and front, as a real lid does (so no two faces lie exactly flush), and 45 mm at the back, where the hinge leaves sit under it",
+      "size": {
+        "mm": [
+          620,
+          25,
+          455
+        ],
+        "is": "OURS",
+        "src": "25 mm thick, so the hinge's lid-side screws (22.5 mm in the wood, the door dial's) stay inside it"
+      },
+      "at": {
+        "mm": [
+          0,
+          387.5,
+          -17.5
+        ],
+        "is": "OURS",
+        "src": "its underside on the wall tops at y 375; z from -245 to 210"
+      }
+    },
+    {
+      "name": "30 kg weight",
+      "material": "steel",
+      "shape": "box",
+      "why": "the contents: a low wide steel block set on the bottom, clear of all four walls (FORMAT trap: a tall weight rocks)",
+      "size": {
+        "mm": [
+          300,
+          51,
+          250
+        ],
+        "is": "OURS",
+        "src": "300 x 51 x 250 mm x 7850 kg/m3 (materials.mjs steel) = 30.026 kg"
+      },
+      "at": {
+        "mm": [
+          0,
+          75.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the bottom's top face (y 50), 125 mm clear of each end and 50 mm clear of the front and back"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "left end to front",
+      "between": [
+        "left end",
+        "front"
+      ],
+      "at": {
+        "mm": [
+          -287.5,
+          187.5,
+          175
+        ],
+        "is": "OURS"
+      },
+      "normal": "+z",
+      "along": "+y",
+      "face": {
+        "mm": [
+          375,
+          25
+        ],
+        "is": "OURS",
+        "src": "the end's full edge (side grain of the upright end board onto the front's face)"
+      },
+      "stiffLength": {
+        "mm": 12.5,
+        "is": "OURS",
+        "src": "half the 25 mm board, under the cap (the thinner part's thickness across the line)"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "left end to back",
+      "between": [
+        "left end",
+        "back"
+      ],
+      "at": {
+        "mm": [
+          -287.5,
+          187.5,
+          -175
+        ],
+        "is": "OURS"
+      },
+      "normal": "-z",
+      "along": "+y",
+      "face": {
+        "mm": [
+          375,
+          25
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 12.5,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "right end to front",
+      "between": [
+        "right end",
+        "front"
+      ],
+      "at": {
+        "mm": [
+          287.5,
+          187.5,
+          175
+        ],
+        "is": "OURS"
+      },
+      "normal": "+z",
+      "along": "+y",
+      "face": {
+        "mm": [
+          375,
+          25
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 12.5,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "right end to back",
+      "between": [
+        "right end",
+        "back"
+      ],
+      "at": {
+        "mm": [
+          287.5,
+          187.5,
+          -175
+        ],
+        "is": "OURS"
+      },
+      "normal": "-z",
+      "along": "+y",
+      "face": {
+        "mm": [
+          375,
+          25
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 12.5,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "bottom to front",
+      "between": [
+        "bottom",
+        "front"
+      ],
+      "at": {
+        "mm": [
+          0,
+          37.5,
+          175
+        ],
+        "is": "OURS"
+      },
+      "normal": "+z",
+      "along": "+x",
+      "face": {
+        "mm": [
+          550,
+          25
+        ],
+        "is": "OURS",
+        "src": "the bottom's long side-grain edge"
+      },
+      "stiffLength": {
+        "mm": 12.5,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "bottom to back",
+      "between": [
+        "bottom",
+        "back"
+      ],
+      "at": {
+        "mm": [
+          0,
+          37.5,
+          -175
+        ],
+        "is": "OURS"
+      },
+      "normal": "-z",
+      "along": "+x",
+      "face": {
+        "mm": [
+          550,
+          25
+        ],
+        "is": "OURS",
+        "src": "the bottom's other long side-grain edge"
+      },
+      "stiffLength": {
+        "mm": 12.5,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "hinge",
+      "size": "door (3.5 in butt)",
+      "name": "two 3.5 in butt hinges on the back",
+      "between": [
+        "back",
+        "lid"
+      ],
+      "at": {
+        "mm": [
+          [
+            -225,
+            375,
+            -200
+          ],
+          [
+            225,
+            375,
+            -200
+          ]
+        ],
+        "is": "OURS",
+        "src": "the pin line runs along the back's outer top corner (y 375, z -200), with the knuckles 75 mm in from each end of the carcass. The only hinge dial on the shelf is the door's 3.5 in butt; a chest would use a 2 to 2.5 in hinge (GAP)"
+      },
+      "axis": "+x",
+      "postScrews": "+z",
+      "leafScrews": "+y"
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "30 kg weight",
+    "seat": "bottom",
+    "legs": [
+      "front",
+      "back",
+      "left end",
+      "right end"
+    ],
+    "build": [
+      "front",
+      "back",
+      "left end",
+      "right end",
+      "bottom",
+      "lid"
+    ],
+    "start": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "after the settle (the parts start touching, nothing has far to fall)"
+    },
+    "hold": {
+      "s": 1,
+      "is": "OURS",
+      "src": "the 30 kg sits in the chest for a second; the kind reads the last 0.2 s"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf densities and our sizes",
+    "key": {
+      "N": 115.199,
+      "is": "SOURCED",
+      "src": "the mean push of one wall on the floor = (chest + contents) g / 4. Chest 16.94585 kg (pine 571 kg/m3, materials.mjs, x the six boards: 0.005625 x 2 + 0.00328125 x 2 + 0.0048125 + 0.0070525 m3), contents 30.02625 kg (steel 7850 kg/m3 x 0.003825 m3), total 46.97210 kg x 9.81 = 460.796 N, / 4 walls = 115.199 N"
+    },
+    "how": "The 30 kg rests on the glued bottom, the bottom's glue lines hand it to the walls, and the walls stand it on the floor. Nothing breaks (PVA lines on pine hold tens of kN; 295 N is far below). Nothing slides, no wall buckles (front Euler load ~74 kN at K = 2), the bottom stays level within 1 deg, and the walls' floor pushes sum to the whole weight. The mean wall push is the key, because how the four walls share the load is indeterminate on a rigid floor.",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "the sit event's own 2% sum rule"
+    },
+    "independent": false,
+    "notIndependent": "The sit key is bookkeeping forced by the event (FORMAT: if the legs carry everything and there are four, their mean IS the weight over four), and the engine weighs the boards from the same densities. What this run really tests is that nothing else holds the chest, the glued bottom carries 30 kg without breaking, sliding or tilting, and no wall buckles or crushes. It does not test that 115.2 N is right."
+  },
+  "untested": [
+    "THE LID OPENING (STUDIO GAP). The hinge is built and its pin line turns, but sit reads only the floor pushes, and this run never lifts the lid. No test kind on the shelf turns a hinged part to an angle and reads the push. A pull load keys a PEAK AT FAILURE, opening is not a failure, and a crosshead pulling straight up meets a front edge that swings back on an arc. Worked by hand, never run: a vertical lift at the lid's front edge needs F = W_lid x c / L = 39.50 N x 182.5 / 410 = 17.58 N at every angle (the cos cancels), plus the pins' friction. This is a moment balance about the pin (OpenStax University Physics Vol. 1, 12.1, CC BY 4.0)",
+    "the 30 kg ON the closed lid (someone sitting on the chest): not run. The lid would carry it to the wall tops by contact, and the hinges would be hardly loaded",
+    "the bottom's two end-grain edges are deliberately NOT glued (Wood Handbook ch. 10: end-grain bonds are the weak case, and the engine's glue line would give them side-grain strength anyway). They only touch the end walls. A real boarded chest would nail or rebate them; the shelf has nails, but this recipe does not add them",
+    "the bottom's end-grain edges meet the end walls' faces with exactly the same 350 mm width (the FORMAT 'flush faces' trap). At 30 kg this is not expected to bite, and the builder's same layout sank 0.001 mm, but it was not changed, to keep the frozen key's board sizes",
+    "wood movement: a 350 mm cross-grain bottom glued along its long edges is free to move across its grain at its ends here, but a real one glued to both front and back could still split over a season. Not modelled",
+    "the hinge leaves are not bodies, and the 3.5 in door dial is too big for a chest: a ~44 mm leaf (RECALLED) on a 25 mm lid puts its screws near the lid's top face. Leaf tearing, knuckle opening and the lid slamming shut are not modelled",
+    "racking (a sideways shove on the carcass), tipping, being dragged across the floor, being dropped: not run",
+    "the contents as one rigid steel block: real contents are loose and lumpy and press on the walls too",
+    "PVA creep under a long-held load, moisture, knots: the model uses clear wood and a fresh glue line only",
+    "the hinge screws' own room rules in 25 mm boards (EC5 edge and end distances), which only the hinge kind checks; the hinge mass (~0.2 kg, GUESS) is left out"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "leather (the material test): a 1 m x 1 m sheet of leather laid flat on a scale pan and weighed",
+  "words": "leather leather sheet leather hide hide cowhide cow hide skin tanned leather vegetable tanned veg-tan veg tan chrome tanned full grain top grain saddle leather tooling leather 5 oz leather leather panel leather piece leather square weigh weighing weight how heavy is leather grams per square metre gsm material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A square metre of leather (1000 x 1000 mm, 2 mm thick) is laid flat on a steel scale pan. The pan is the shop's bench, a 1200 x 20 x 1200 mm steel plate standing on the concrete floor, and it reads every push on it every substep. Nothing else holds the sheet or touches it. Once it lies still, its push over the read window divided by g is its weight in grams. This recipe tests ONLY the weighing. The drape from a rod and the tear are not in it: the studio cannot test them today (see untested and the notes).",
+  "size": {
+    "m": [
+      1,
+      0.002,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 x 1 m is the brief. The 2 mm thickness is RECALLED: 1500 g/m2 is about 5 oz/ft2 leather (1 oz/ft2 = 305 g/m2), sold as about 2 mm thick, which gives about 750 kg/m3, inside the usual band for vegetable-tanned leather"
+  },
+  "mass": {
+    "kg": 1.5,
+    "is": "OURS",
+    "src": "worked from the shelf row: materials.mjs leather 1500 g/m2 x 1.0 m2 = 1.500 kg"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules set it"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT for this recipe. Taken from the weigh kind's known minimum (FORMAT.md: a cube on a pan rattles at 600-1200 Hz and the stillness rule refuses it; weigh's minimum is 2400 Hz). The first sweep must confirm it or raise it, and this label then becomes OURS with that sweep named"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the load cell's pan: a steel plate standing on the floor over its whole footprint. It is 100 mm wider than the sheet on every side so no edge lies flush with the sheet's edge (the degenerate equal-width contact trap)",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "leather sheet",
+      "material": "leather",
+      "shape": "box",
+      "why": "one square metre of leather, lying flat. It is a cloth part, so it weighs its g/m2 x its face (1000 x 1000 mm)",
+      "size": {
+        "mm": [
+          1000,
+          2,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 x 1 m from the brief; 2 mm thick, RECALLED (see size above)"
+      },
+      "at": {
+        "mm": [
+          0,
+          21,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face on the pan's top (y 20), touching, not overlapping, centred"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "leather sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "it starts touching the pan; half a second to settle, which a flat 1.5 kg sheet needs only a little of"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s, as weigh-pine-cube"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "the builder, BEFORE any run of this recipe, from the shelf row and arithmetic alone",
+    "key": {
+      "g": 1500,
+      "is": "SOURCED",
+      "src": "shelf row materials.mjs 'leather | fabric | 1500 g/m2', as printed in 'The shelf today' at this run's start, x the sheet's face 1.000 m x 1.000 m = 1.000 m2: 1500 x 1.000 = 1500.0 g. I did not re-read the row's own source; it is cited here as the shelf states it"
+    },
+    "how": "the sheet lies still on the pan. The pan's push over the read window divided by 9.81 is 1500 g, with nothing but the sheet touching the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% cap; the weighed cloth references read about 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR. The engine makes the sheet's mass from the same 1500 g/m2 x face that the key uses. So this checks that the sheet settles, that the pan carries all of it and that nothing else holds it (the weigh event's touch and stillness clauses). It does not check that real leather weighs 1500 g/m2. Real leather runs from about 300 g/m2 (thin garment leather) to over 3000 g/m2 (heavy saddle leather) (RECALLED), so this row is ONE leather of about 5 oz, not leather in general"
+  },
+  "untested": [
+    "DRAPE: hanging the sheet over a real rod and watching it fall into folds under gravity is NOT tested. The studio has no drape test kind, and in the rigid world a cloth part is one stiff box. Hung over a rod it would balance or tip off like a board; it would not drape. Faking it with a pull would test something else, so it is left out and said plainly",
+    "TEAR: pulling the sheet until it tears is NOT tested. The shelf has no strength row for leather: no BREAK row (tensile), no tear row and no seam row. A tear key would have to come from memory, and the studio rules forbid inventing a strength. GAP: a leather row in breaking.mjs, sourced from a read copy of a standard test (tensile ISO 3376 / tear ISO 3377 (RECALLED names, not read)), would open it",
+    "the leather's own stiffness, its stretch, its grain direction (backbone versus belly) and its thickness spread across a hide: none are modelled; the sheet is a uniform rigid box",
+    "how the weight varies with moisture: leather takes up water from the air; the shelf row is one number at unstated conditions",
+    "the step minimum (2400 Hz) is taken from the weigh kind's history, not yet found by this recipe's own sweep"
+  ]
+}

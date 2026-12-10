@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "granite (the material test): a 100 mm granite cube set on a scale pan and weighed",
+  "words": "granite granite block granite cube stone rock building stone dimension stone countertop stone worktop slab kerb stone curb stone paving stone setts cobble igneous rock heavy stone weigh weighing weight how heavy density scale pan material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the test cube: 100 mm a side, so its volume is 1 litre"
+  },
+  "mass": {
+    "kg": 2.7,
+    "is": "SOURCED",
+    "src": "materials.mjs 'granite' 2700 kg/m3 (The shelf today) x 0.1 x 0.1 x 0.1 m = 0.001 m3 = 2.700 kg"
+  },
+  "says": "A sawn granite cube, 100 mm a side (one litre of stone), is set down still on the steel pan of a bench scale. The pan is the shop's load cell: a steel plate standing on the concrete floor that reads every push on it, every substep. Nothing else touches the cube and nothing joins it to anything. Once it has stopped moving, the scale reads its weight over a short window and divides by g. This is only the weighing half of the material test: the bend, the break and the crush cannot be keyed from the shelf today (granite has no E on the materials list and no BREAK row), and this recipe says so rather than inventing them.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules set it"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "taken from FORMAT.md's weigh trap (a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh's minimum 2400 Hz, found on the 571 g pine cube). NOT yet swept for this 2.7 kg granite cube by me: the checker's --sweep must confirm or raise it. A heavier cube on a stiff steel pan may rattle differently"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, under the pan"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the bench scale's pan and load cell: a steel plate standing on the concrete floor over its whole footprint. Twice as wide as the cube each way so no two faces sit flush edge to edge (FORMAT.md trap: equal flush faces make a degenerate contact)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "granite cube",
+      "material": "granite",
+      "shape": "box",
+      "why": "the thing weighed: one litre of granite, sawn square. Granite is not taken as grained (no 'grain' field: a crystalline rock, near enough the same each way for its weight)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan's top (y 20), centred on the pan: touching, not inside"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "granite cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the cube starts at rest on the pan; half a second to let any contact jitter die before the read may begin"
+    },
+    "window": {
+      "s": 0.25,
+      "is": "OURS",
+      "src": "the read is the mean push over this window, once nothing moves faster than the settle limit"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room for the window after the cube is still"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (granite material test), BEFORE any run of this recipe, by hand from the shelf's density row",
+    "key": {
+      "g": 2700,
+      "is": "SOURCED",
+      "src": "m = rho V = 2700 kg/m3 (materials.mjs 'granite', The shelf today) x (0.100 m)^3 = 2.700 kg = 2700.0 g. The shelf row's own citation is not printed in the shelf summary I was given; I did not re-read it. (RECALLED, not used for the key: granites usually run about 2.6-2.8 g/cm3, so 2700 is a plausible middle.)"
+    },
+    "how": "the cube sits still on the pan; the pan's every-substep push, averaged over the window and divided by 9.81, reads 2700 g; only the cube pushes on the pan in the window",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine cube reference read 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube with the same materials.mjs density the key uses (part mass = density x box volume), so this checks the replay: that the cube settles, that the pan's load cell carries exactly the cube's weight and nothing else holds it, at every frame rate and step. It does NOT check that 2700 kg/m3 is right for granite"
+  },
+  "untested": [
+    "BENDING: a granite beam's sag by PL^3/48EI is not run. The shelf's materials list gives granite no E and breaking.mjs has no granite row, so there is no stiffness to key from; using a remembered E (tens of GPa) would be a number from memory keying a pass. GAP: a sourced granite row (E and modulus of rupture) is needed first",
+    "BREAKING: the 'break' kind reads a brittle beam at the peak when a weld snaps in tension, from the row's ft. Granite has no ft / MOR on the shelf. GAP, as above. Note also the concrete break reference does not pass yet (after the snap the halves jam and broken welds cascade, FORMAT.md Dec 2): a stone beam would likely hit the same engine gap even with a row",
+    "CRUSHING: no test kind crushes a solid block (a press on a free cube with no row and no crushing model would only read the press pushing on a rigid box), and granite has no fc on the shelf. GAP",
+    "the density itself: the key and the engine share it (circular)",
+    "anything about granite's grain, rift, mica planes, porosity, water uptake, polish or frost: not modelled",
+    "the cube's friction on steel is whatever touch.mjs pairs give; the weighing does not depend on it, and it is not checked"
+  ]
+}

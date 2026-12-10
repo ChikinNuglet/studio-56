@@ -1,0 +1,189 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "compression spring, squashed between two steel platens until its rate reads: a 16 mm coil of 2 mm music wire (steel spring wire), 8 active turns",
+  "words": "compression spring coil spring helical spring helix spring wire spring 16 mm spring small spring spring rate spring constant stiffness squash squashed compress compressed return spring push spring steel wire music wire piano wire spring steel",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A compression spring wound from 2 mm music wire stands upright on a steel lower platen. Music wire is high-carbon steel spring wire: the shelf's 'music wire' row, with its sourced E, G, shear limit and density. The lower platen stands on the concrete floor over its whole 80 x 80 mm footprint. A free steel upper platen rests on the spring's last turn. The spring is the rate kind's own coil: 8 active turns of 2 mm wire on a 14 mm mean diameter at 4 mm pitch, cut 24 pieces a turn. Each piece is welded to the next by rigid.weld's own formulas from the wire's E and G. The whole coil is condensed to one compliant joint at the platen's axis. It starts squeezed by exactly the platen's weight, so nothing bounces. A testing machine's crosshead, standing on the floor, presses the top platen down at 1 mm/s through a stiff load cell. The rate is the least-squares slope of the crosshead's push against the upper platen's travel, taken every substep between 2 and 20 N of push. That is about 0.66 to 3.15 mm of the spring's compression.",
+  "size": {
+    "m": [
+      0.016,
+      0.036,
+      0.016
+    ],
+    "is": "OURS",
+    "src": "the real spring: 16 mm outside diameter (14 mm mean + 2 mm wire), 36 mm free length with one closed, ground turn at each end (p Na + 2d = 4 x 8 + 2 x 2). The sim's coil has the 8 active turns only (the rate kind's coil); the closed ends carry no rate"
+  },
+  "mass": {
+    "kg": 0.01088,
+    "is": "OURS",
+    "src": "arithmetic on OURS sizes and the shelf density. Wire length 441.27 mm: 8 active turns of sqrt((pi x 14)^2 + 4^2) = 44.163 mm, plus 2 closed end turns of pi x 14 = 43.982 mm. Volume 441.27 x pi/4 x 2^2 mm2 = 1386.3 mm3, x 7850 kg/m3 (materials.mjs music wire). The rate kind's coil is massless (quasi-static), so this mass is the real thing's, not the sim's"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "FITTED",
+      "src": "round-2 sweep (run.mjs --sweep --pull, 60 Hz frames): 2400, 4800, 9600 and 19200 Hz read 7.119626 +- 1e-6 N/mm, audit clean. 600 and 1200 Hz read the same slope (7.119625) but were run below the declared minimum and came back audit clean=false. It stays at 2400 until a run DECLARED at 600 Hz comes back clean"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; the coil is one joint (full 6 x 6 flexibility, XPBD), not 192 separate welds"
+    }
+  },
+  "parts": [
+    {
+      "name": "lower platen",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the testing machine's lower platen, standing on the floor over its full 80 x 80 mm footprint; the coil stands on its top face. 80 mm is wider than D + 2d = 18 mm, as the rate kind requires",
+      "size": {
+        "mm": [
+          80,
+          20,
+          80
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor, top at 20 mm"
+      }
+    },
+    {
+      "name": "upper platen",
+      "material": "steel",
+      "shape": "box",
+      "why": "a free steel platen on the spring's last turn; the crosshead presses it, never the coil. 60 mm is wider than 18 mm. It weighs 36,000 mm3 x 7850 = 0.2826 kg = 2.772 N, which the coil carries from step 0 (0.384 mm of squeeze)",
+      "size": {
+        "mm": [
+          60,
+          10,
+          60
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          59,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the coil's last turn: base top 20 + d 2 + n p 32 = 54 mm, centre 59 (accepted by the kind's placement rule in the round-2 run)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "rate",
+    "base": "lower platen",
+    "top": "upper platen",
+    "coil": {
+      "material": "music wire",
+      "d": {
+        "mm": 2,
+        "is": "OURS",
+        "src": "wire diameter d"
+      },
+      "D": {
+        "mm": 14,
+        "is": "OURS",
+        "src": "mean diameter; 16 mm outside, as asked; spring index C = D/d = 7"
+      },
+      "n": {
+        "count": 8,
+        "is": "OURS",
+        "src": "active turns"
+      },
+      "pitch": {
+        "mm": 4,
+        "is": "OURS",
+        "src": "active pitch; over 1.05 d = 2.1 mm as the kind requires; helix angle atan(4 / (pi x 14)) = 5.2 deg"
+      },
+      "perTurn": {
+        "count": 24,
+        "is": "OURS",
+        "src": "straight pieces a turn (the kind needs >= 12). Chords shorten the wire by 1 - sin(pi/N)/(pi/N): 1.1% at 12 (a 1.1% stiffer coil), 0.29% at 24"
+      }
+    },
+    "speed": {
+      "mm/s": 1,
+      "is": "OURS",
+      "src": "quasi-static. The platen on the coil rings at sqrt(7225 / 0.2826) / 2 pi = 25.4 Hz, far above a 1 mm/s press. The real coil's surge, 0.5 sqrt(k / active mass 8.71 g) = 455 Hz, is not in a massless coil"
+    },
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after a short settle; the coil starts carrying the platen's weight, so there is no bounce to wait out"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell; 1400 x the spring's rate. The read is push against PLATEN travel, so the cell's give does not enter it"
+    },
+    "until": {
+      "s": 4.5,
+      "is": "OURS",
+      "src": "20 N of push needs 20 / 7.225 = 2.77 mm of travel, 2.8 s at 1 mm/s from 0.5 s. 4.5 s leaves room. The round-2 runs stopped at about 3.52 s, once the read range was through"
+    },
+    "from": {
+      "N": 2,
+      "is": "OURS",
+      "src": "the fit's lower push: 4.77 N on the coil with the platen, 0.66 mm of compression"
+    },
+    "to": {
+      "N": 20,
+      "is": "OURS",
+      "src": "the fit's upper push: 22.77 N on the coil, 3.15 mm of compression. Shear at the top of the fit: Ks 8 F D / (pi d^3) = 1.0714 x 8 x 22.77 x 14 / 25.13 = 108.7 MPa, far under music wire's limit (shelf tauAllow), so no set"
+    }
+  },
+  "answer": {
+    "written": "2026-12-03, the builder (compression spring, try 2), BEFORE any run (none is possible: the kind does not exist)",
+    "read": "test.rate_N_mm",
+    "key": {
+      "N/mm": 7.225,
+      "is": "RECALLED",
+      "src": "k = G d^4 / (8 D^3 n) (Shigley, Mechanical Engineering Design, the helical spring rate) = 79,300 MPa x 16 mm4 / (8 x 2744 mm3 x 8) = 1,268,800 / 175,616 = 7.2249 N/mm. G = 79.3 GPa for carbon steel is RECALLED (Shigley's table of elastic constants, not re-read). The shelf steel has no G row of its own and must get a SOURCED one before this key can be SOURCED. By the checker's recall, the hard-drawn wire row at d = 2 mm (0.0787 in) is also 79.3 GPa. So the try-1 note that hard-drawn would read 0.9% stiffer is withdrawn: the difference is 0%"
+    },
+    "how": "the least-squares slope of the crosshead's push against the upper platen's travel, taken every substep while the push runs from 2 N to 20 N (test.from / test.to). The kind's event also requires: the platen level within 2 deg, nothing but the coil and the crosshead touching it, the wire under music wire's tauAllow, and the turns never closed",
+    "tolerance": {
+      "share": 0.03,
+      "is": "OURS",
+      "src": "the formula leaves out direct shear (a real coil is 1 / (1 + 0.5 / C^2) = 1/1.0102, about 1.0% softer) and the 5.2 deg helix angle (well under 0.5%); 3% leaves room for those and for the cut into pieces, under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the coil's welds are made from the same G (and E) the key uses, so a match shows only that a helix of welded pieces REPRODUCES the spring formula: the geometry, the cut, the solver and the platens. It does not show that G is right. The shelf's music-wire G works out to 79.3 GPa, the same as the RECALLED G here. Even the reproduction claim rests on welds whose twist at T L / (G J) has never been shown on the shelf, and the shelf has no torsion test kind to show it"
+  },
+  "untested": [
+    "the closed, ground end turns: the rate kind's coil is the 8 active turns only, standing on the base and carrying the platen on its last turn. The real ends' seating (a turn or so that slowly closes as the spring is first loaded) is not modelled",
+    "the coil is massless (quasi-static): surge (455 Hz from the active turns' 8.71 g) and fast loading are not tested",
+    "turn-to-turn contact and the solid end: squashing to the 20 mm solid height takes 7.225 x 16 = 115.6 N and 552 MPa of corrected shear. The press stops near 3.2 mm, so no turn touches the next (the kind's event checks it). Not run",
+    "set: the kind lets the coil go past the shelf's tauAllow; this press stays at about 109 MPa, far under it. Fatigue is not tested",
+    "buckling: with flat ends a spring buckles only past L0 = 2.63 D / 0.5 = 73.6 mm (Shigley, RECALLED). This one is 36 mm, L0 / D = 2.57, so it cannot buckle. A long spring's buckling is not tested",
+    "the 3% band around the bare formula would also accept a coil that left direct shear out (0%); the read, -1.46%, sits where direct shear (-1.01%) plus the helix angle and the chord cut put it, but the band alone cannot tell those apart",
+    "the material is the shelf's music wire. Its G on the shelf is 79.3 GPa, backed out of the rate reference's own key: 2.643 x 8 x 16^3 x 6 / 1.6^4 = 79,290 MPa. That is the same as this key's RECALLED G. The key was frozen before the shelf had it, so it stays RECALLED"
+  ]
+}

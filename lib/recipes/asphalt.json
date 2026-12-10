@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "asphalt, weighed: a 100 mm cube of asphalt (blacktop) set on a steel scale pan on the concrete floor",
+  "words": "asphalt asphalt concrete blacktop tarmac tarmacadam macadam bitumen mix bituminous concrete road surface pavement paving driveway road asphalt cube asphalt block asphalt sample weigh weight weighing how heavy mass density scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 100 x 100 x 100 mm cube of asphalt (the shelf's solid 'asphalt', 2300 kg/m3) is set on a steel scale pan. The pan is a bench part, a 200 x 20 x 200 mm steel plate standing on the concrete floor: the shop's load cell, which reads every push on it every substep. Nothing else touches the cube and nothing joins it to anything. After it settles, the weigh kind reads the mean push on the pan over a window, divided by g, as grams. Only the weighing is built. The bend, break and crush halves of this material test are NOT built, because the shelf has no strength or stiffness for asphalt (see untested and the notes).",
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's 100 mm cube (one litre)"
+  },
+  "mass": {
+    "kg": 2.3,
+    "is": "SOURCED",
+    "src": "materials.mjs asphalt 2300 kg/m3 x 0.001 m3 (the shelf row, 'The shelf today')"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the weigh kind's documented minimum (FORMAT.md weigh trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it). Declared before this recipe's own sweep. The 2.3 kg cube is 4x the pine cube's mass, so the sweep must confirm 2400 Hz still settles. If it does not, raise this to the coarsest step that holds. Never tune the key."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default (no joints here)"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a steel plate standing on the floor over its whole 200 x 200 mm footprint. It is wider than the cube on every side (two faces exactly as wide, flush, make a degenerate contact: FORMAT.md trap)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "asphalt cube",
+      "material": "asphalt",
+      "shape": "box",
+      "why": "one litre of asphalt, the material test's cube; no grain (a mix of stone, sand and bitumen)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: bottom at y 20 = the pan's top, centred over it"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "asphalt cube"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the cube has settled on the pan"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last half second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "the builder (asphalt material test), BEFORE any run of this recipe, from the shelf density and the cube's size",
+    "key": {
+      "g": 2300,
+      "is": "SOURCED",
+      "src": "m = rho x V = 2300 kg/m3 (materials.mjs 'asphalt', as printed in 'The shelf today') x (0.100 m)^3 = 2.300 kg = 2300 g. g cancels: the scale reads push / g"
+    },
+    "how": "the cube settles on the pan; the mean push on the pan over the read window, divided by g, is its mass: 2300 g. Nothing but the cube touches the pan, and nothing holds the cube but the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine reference reads 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube by the same materials.mjs density the key uses (2300 kg/m3). This checks that the replay puts the whole weight through the pan, settles still, and that nothing else carries the cube. It does not check that 2300 kg/m3 is right for real asphalt. Dense-graded hot-mix asphalt is usually quoted around 2300-2400 kg/m3 compacted (RECALLED, not re-read), so the row is plausible, not proven here."
+  },
+  "untested": [
+    "BENDING (stiffness): not built. The shelf has no E for asphalt (materials.mjs lists none; breaking.mjs has no 'asphalt' row). Real asphalt at 20 C is viscoelastic: its stiffness depends on temperature and on how fast it is loaded, so there is no one E to key. A sourced stiffness row (with its temperature and loading time) is a SHELF GAP.",
+    "BREAKING (modulus of rupture): not built. breaking.mjs has no asphalt row, so there is no ft to key the break kind against. Inventing one is not allowed.",
+    "CRUSHING (compressive strength): not built. There is no fc row for asphalt, and no crush test kind on the shelf today (bend/break push a beam on two supports; a pull/press on a cube would need a sourced fc).",
+    "creep and slow flow under a standing load (an asphalt cube left on a pan on a hot day sags): the engine's solid is rigid, so a weighing cannot show it",
+    "temperature: the studio is 20 C; asphalt goes soft when warm and brittle when cold, and none of that is on the shelf",
+    "the mix itself (aggregate grading, bitumen content, air voids), which moves the real density by several percent",
+    "the friction between asphalt and steel: if touch.mjs has no asphalt|steel row, the contact uses its filler pair; the weighing does not depend on friction, but this is noted"
+  ]
+}

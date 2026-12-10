@@ -1,0 +1,345 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "cart, parked loaded: a pine-bed hand cart on two pine wheels pegged on oak dowel axles, its handle end on a pegged prop leg, a 35 kg steel load set on its bed",
+  "words": "cart hand cart handcart pushcart push cart barrow two-wheeled cart two wheel cart dray trolley wagon market cart garden cart wheels wheel axle dowel axle bed load loaded cart carrying cart parked cart prop leg pine cart wooden cart",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1.5,
+      0.4,
+      0.68
+    ],
+    "is": "OURS",
+    "src": "bed 1500 mm long; wheel tops 400 mm; wheel outer faces 680 mm apart"
+  },
+  "mass": {
+    "kg": 31.558,
+    "is": "OURS",
+    "src": "the cart's parts without its load: pine 571 and oak 720 kg/m3 (materials.mjs) x each part's volume: bed 25.695, wheels 2 x 2.8702, axles 2 x 0.0212, prop leg 0.0807"
+  },
+  "says": "A two-wheeled hand cart, 1.5 m long, stands parked on the concrete floor and carries a load. Its bed is a pine plank (1500 x 50 x 600 mm, grain along its length). Each wheel is a solid pine disc (400 mm across, 40 mm thick), its inner face against the bed's long edge, held by an oak dowel axle (25 mm, 60 mm long) driven 30 mm into the wheel and 30 mm into the bed's edge (one dowel, two holes, meeting at the shared face). At the handle end a round pine prop leg (30 mm) stands in a 25 mm socket under the bed. A low 35.3 kg steel block is set on the bed. Nothing else holds the cart: the floor carries the two wheels and the prop. The test is the shelf's `sit` with a `build`: the floor pushes on the three supports must add up to the whole weight, no peg may give, no support may move 1 mm, the bed must stay level. THE CART DOES NOT ROLL in this recipe: the format has no test that rolls a jointed build (see notes and untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, studio rule"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT found by a sweep of mine (I could not run): taken from the pegged-stool builds (FORMAT.md: a pegged stool's minimum is 9600 Hz). The checker's --sweep must confirm or move it."
+    },
+    "jointIters": {
+      "count": 384,
+      "is": "OURS",
+      "src": "FORMAT.md peg trap: a light peg between heavy pieces converges slowly; the peg-socket reference needs 384. Here a 21 g dowel sits between a 25.7 kg bed and a 2.87 kg wheel."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "pine bed",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the cart's bed: one heavy pine plank, grain along its length; its long edges take the axle dowels (holes across the grain), its underside the prop leg's socket (across the grain)",
+      "size": {
+        "mm": [
+          1500,
+          50,
+          600
+        ],
+        "is": "OURS",
+        "src": "a 1.5 m cart bed, 2 in plank, 600 mm wide"
+      },
+      "at": {
+        "mm": [
+          0,
+          200,
+          0
+        ],
+        "is": "OURS",
+        "src": "centre on the axle line's height: bottom 175, top 225"
+      }
+    },
+    {
+      "name": "left wheel",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "z",
+      "grain": "x",
+      "why": "a solid pine disc wheel cut from plank (grain across it, so the axle hole runs across the grain). It touches the floor as its square box (FORMAT.md: a rod touches as its box): it stands on a 400 x 40 mm flat, it cannot roll",
+      "size": {
+        "mm": [
+          400,
+          400,
+          40
+        ],
+        "is": "OURS",
+        "src": "400 mm wheel, 40 mm thick"
+      },
+      "at": {
+        "mm": [
+          -300,
+          200,
+          -320
+        ],
+        "is": "OURS",
+        "src": "box bottom on the floor (y 0); inner face at z -300 against the bed's edge"
+      }
+    },
+    {
+      "name": "right wheel",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "z",
+      "grain": "x",
+      "why": "the other wheel, mirrored",
+      "size": {
+        "mm": [
+          400,
+          400,
+          40
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -300,
+          200,
+          320
+        ],
+        "is": "OURS",
+        "src": "inner face at z +300 against the bed's edge"
+      }
+    },
+    {
+      "name": "left axle",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "z",
+      "why": "an oak dowel axle: 30 mm in the wheel (blind, 10 mm of wheel left), 30 mm in the bed's edge; the two hole mouths meet at z -300",
+      "size": {
+        "mm": [
+          25,
+          25,
+          60
+        ],
+        "is": "OURS",
+        "src": "25 mm dowel, under the 30 mm peg limit"
+      },
+      "at": {
+        "mm": [
+          -300,
+          200,
+          -300
+        ],
+        "is": "OURS",
+        "src": "from z -330 to -270"
+      }
+    },
+    {
+      "name": "right axle",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "z",
+      "why": "the other axle, mirrored",
+      "size": {
+        "mm": [
+          25,
+          25,
+          60
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -300,
+          200,
+          300
+        ],
+        "is": "OURS",
+        "src": "from z 270 to 330"
+      }
+    },
+    {
+      "name": "prop leg",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "why": "the handle end's prop: a round pine leg in a 25 mm socket under the bed (a leg in ONE hole, as a stool leg), standing on the floor",
+      "size": {
+        "mm": [
+          30,
+          200,
+          30
+        ],
+        "is": "OURS",
+        "src": "30 mm, at the peg limit; 175 mm clear under the bed + 25 mm socket"
+      },
+      "at": {
+        "mm": [
+          700,
+          100,
+          0
+        ],
+        "is": "OURS",
+        "src": "foot on the floor, 50 mm in from the bed's handle end, on the centre line"
+      }
+    },
+    {
+      "name": "steel load",
+      "material": "steel",
+      "shape": "box",
+      "why": "the load: a low wide steel block set on the bed (FORMAT.md trap: a tall weight rocks; a low wide one sits)",
+      "size": {
+        "mm": [
+          300,
+          50,
+          300
+        ],
+        "is": "OURS",
+        "src": "35.325 kg at steel 7850 kg/m3"
+      },
+      "at": {
+        "mm": [
+          100,
+          250,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the bed top (y 225), a little toward the handle from the bed's middle"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "peg",
+      "name": "left axle in the left wheel",
+      "between": [
+        "left wheel",
+        "left axle"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "a snug hand-driven dowel; pegFit caps the pressure at crushing across the grain"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "left axle in the bed",
+      "between": [
+        "pine bed",
+        "left axle"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as above"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "right axle in the right wheel",
+      "between": [
+        "right wheel",
+        "right axle"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as above"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "right axle in the bed",
+      "between": [
+        "pine bed",
+        "right axle"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as above"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "prop leg in its socket",
+      "between": [
+        "pine bed",
+        "prop leg"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as above"
+      }
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "seat": "pine bed",
+    "weight": "steel load",
+    "legs": [
+      "left wheel",
+      "right wheel",
+      "prop leg"
+    ],
+    "build": [
+      "pine bed",
+      "left wheel",
+      "right wheel",
+      "left axle",
+      "right axle",
+      "prop leg"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "hold": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "the legs' pushes are read over its last 0.2 s"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (cart), BEFORE any run (I made no run)",
+    "key": {
+      "N": 218.709,
+      "is": "SOURCED",
+      "src": "the mean floor push a support: (cart 31.5585 kg + load 35.325 kg) x 9.81 / 3 supports = 656.127 / 3. Masses = materials.mjs densities (pine 571, oak 720, steel 7850) x volumes: bed 1.5 x 0.05 x 0.6; wheel pi 0.2^2 x 0.04; axle pi 0.0125^2 x 0.06; leg pi 0.015^2 x 0.2; load 0.3 x 0.05 x 0.3"
+    },
+    "how": "parked, loaded, held up only by its two wheels and its prop on the floor: the three floor pushes add to 656.1 N, no dowel slides out, snaps or crushes its socket, nothing moves 1 mm, the bed stays level",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "the sit event already demands the sum within 2%"
+    },
+    "independent": false,
+    "notIndependent": "the sit key is bookkeeping (FORMAT.md): if the supports carry everything, their mean IS the weight over three, and the engine's masses come from the same densities. What this run really tests is that nothing but the floor holds the loaded cart and that no axle dowel or socket gives under it. How the load splits between wheels and prop is NOT keyed: each wheel stands on a 400 mm flat (its box), so the split is statically indeterminate."
+  },
+  "untested": [
+    "ROLLING. The brief's test is 'rolls loaded' and the format cannot run it: `roll` takes ONE ball or cylinder on a ramp and refuses any joint to it (jointsOutside) and any touch but the ramp; it has no `build`. Its own notes say a cylinder does not roll honestly (it rocks between its rim edges). No joint on the shelf is a wheel bearing (a peg is held on its hole's line at two points and is not said to turn; a hinge is the nearest pin, screwed through leaves, not a hub). This recipe tests the cart PARKED, not rolling. A GAP for the studio.",
+    "the wheels touch the floor as square boxes (a rod's contact is its box): they stand on flats, not on rims",
+    "the axle dowels turning in their holes, wear, rolling resistance, a bump, a kerb, a pull on the handles",
+    "the cart lifted by its handle end (the prop off the floor): the axle dowels would then carry the bed's twist; not run",
+    "the load's split between the wheels and the prop (indeterminate here); only the sum is keyed",
+    "knots, grain slope, a wheel cut from one plank splitting along its grain: the dowel holes are checked by the shelf's peg rules only"
+  ]
+}

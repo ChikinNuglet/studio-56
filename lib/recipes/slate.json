@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "slate (the material test): a 100 mm slate cube set on a scale pan and weighed",
+  "words": "slate slate stone slate rock slate tile roof slate roofing slate slate shingle slate slab slate flag flagstone slate floor tile slate hearth writing slate school slate chalk slate blackboard slate billiard slate pool table slate metamorphic rock fine grained rock split stone riven slate grey stone blue slate cube block weigh weight heavy stone density mass material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "a 100 mm test cube (1 litre); the 1 m beam is NOT built, see untested"
+  },
+  "mass": {
+    "kg": 2.7,
+    "is": "SOURCED",
+    "src": "materials.mjs slate density 2700 kg/m3 (the shelf row) x 0.001 m3"
+  },
+  "says": "A 100 mm cube of slate (1 litre) sits on the pan of a scale: a steel pan standing on the concrete floor, wider than the cube on every side so no two faces are flush. Nothing holds the cube but the pan under it. Once it has settled and nothing moves faster than the settle limit, the pan reads every push on it every substep, and the mean push over the read window divided by g is the cube's mass. Only a weighing: the shelf has no stiffness and no breaking row for slate, so it is not bent, broken or crushed (see untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "taken from the weigh kind's own minimum (FORMAT.md weigh trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh-pine-cube's minimum is 2400 Hz). NOT yet confirmed by this recipe's own step sweep: the checker's sweep must show 2400 holds for a 2.7 kg cube (heavier than the 571 g pine cube)"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints here"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan, a load cell: a steel plate standing on the floor over its whole footprint. 200 mm square so it is wider than the 100 mm cube on every side (FORMAT.md trap: two equally wide flush faces make a degenerate contact)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "slate cube",
+      "material": "slate",
+      "shape": "box",
+      "why": "1 litre of slate; slate splits along its cleavage, but the shelf's slate is a plain solid with no grain row, so no grain is given (a weighing does not need one)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the 100 mm cube the material test asks for"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face ON the pan top (y 20), centred on the pan: touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "slate cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the cube starts touching the pan, so only the contact's first give has to die out"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over half a second"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "the window plus room"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run, from the shelf row alone",
+    "key": {
+      "g": 2700,
+      "is": "SOURCED",
+      "src": "materials.mjs slate density 2700 kg/m3 (the shelf row printed in 'The shelf today') x (0.100 m)^3 = 0.001 m3 = 2.700 kg = 2700 g. For comparison only, not used: real roofing slate runs about 2.7-2.8 g/cm3 (RECALLED)"
+    },
+    "how": "the cube settles on the pan and stays still; the pan's mean push over the read window divided by 9.81 is 2700 g; only the cube touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; a weighing of one rigid block should land far closer than this"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the same materials.mjs slate density the key uses, so this checks the replay (the cube settles, the pan carries all of it and nothing else holds it, the scale's read is right at every rate and step), NOT that 2700 kg/m3 is slate's true density"
+  },
+  "untested": [
+    "BENDING: the shelf's slate row has no E (materials.mjs lists none for slate) and breaking.mjs has no slate BREAK row, so the 1 m beam cannot be keyed from the shelf. Not built: a GAP, not a pass",
+    "BREAKING at the modulus of rupture: no slate MOR on the shelf (a value from memory may not be used as a strength). Not built: a GAP",
+    "CRUSHING at its compressive strength: no slate fc on the shelf, and no test kind crushes a solid stone block (break reads tension in a weld; a solid box has no crush model). Not built: a GAP",
+    "slate's cleavage: it splits along its layers far more easily than across them; the shelf's slate has no grain and no direction-dependent strength",
+    "whether 2700 kg/m3 is right for any particular slate: the key reads the shelf row back, it does not measure real stone",
+    "water uptake, frost, weathering, delamination: not modelled"
+  ]
+}

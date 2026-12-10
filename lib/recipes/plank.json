@@ -1,0 +1,144 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "plank: a 2 m pine plank laid flat across a 1.8 m gap, pushed down at its middle, read for how far it sags",
+  "words": "plank planks board boards pine plank pine board wooden plank wood plank scaffold board walk board walkway plank across a ditch plank bridge gangplank span spanning sag sagging bend bending bendy flex flexing springy deflection stiffness three point bend floorboard shelf board lumber timber pine wood",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      2,
+      0.038,
+      0.225
+    ],
+    "is": "OURS",
+    "src": "2000 mm long (OURS), 225 x 38 mm section: the scaffold board size (BS 2482, RECALLED)"
+  },
+  "mass": {
+    "kg": 9.764,
+    "is": "OURS",
+    "src": "worked from the shelf: pine 571 kg/m3 (materials.mjs) x 2.000 x 0.225 x 0.038 m3 = 9.7641 kg"
+  },
+  "says": "A pine plank, 2000 x 225 x 38 mm, grain along its length, lies flat on its wide face across the bend rig's two steel supports 1800 mm apart: a 4 mm knife edge at one end and a free rocker link at the other, so 100 mm hangs past each support. Nothing else holds it. A testing machine's crosshead stands on the floor and pushes down on the middle of the top face at 5 mm/s, through a load cell, up to 1.5 x 800 N (about a person standing at midspan). The bend kind fits the sag against the push over every substep from 400 N to 1200 N and reads the sag at 800 N. The plank is cut into 10 pieces of 200 mm, welded by pine's own E and section (breaking.mjs beamRigid), so it should sag by P L^3 / 48 E I. It is pushed nowhere near breaking (9.97 MPa at 1200 N against pine's 88.3 MPa).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule sets"
+    },
+    "substepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 19200,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT FOR THIS RECIPE. Borrowed from the kept pine-beam sweep (the builder, Dec 2: a welded 10-piece pine chain reads within about 1% of PL^3/48EI only at 19,200 Hz or finer, 2x too soft at 4,800). This plank is about 2.4 times as flexible per metre (EI 12,655 vs 27,459 N m2) and its pieces about 4 times as heavy, so its welds should agree at least as early. The first --sweep --pull must confirm it or raise it; it must not be lowered without that sweep."
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default, as pine-beam"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "pine plank",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the plank itself: laid FLAT (on its 225 mm face), the way a plank is walked on, grain down its length",
+      "beam": {
+        "segments": {
+          "count": 10,
+          "is": "OURS",
+          "src": "200 mm pieces: a weld right at midspan (where the moment peaks) and each support under the MIDDLE of an end piece (x = +-900 mm), not under a weld (the pine-beam trap: a support under a weld caught both pieces' corners)"
+        },
+        "along": "x"
+      },
+      "size": {
+        "mm": [
+          2000,
+          38,
+          225
+        ],
+        "is": "OURS",
+        "src": "length 2000 mm (OURS: the brief's 2 m); section 225 x 38 mm, a scaffold board (BS 2482, RECALLED, not re-read)"
+      },
+      "at": {
+        "mm": [
+          0,
+          129,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred over midspan, bottom at 110 mm, on the support tops as in pine-beam. If the bend kind sets its supports at another height, the loader says where; move the plank there, do not move anything else"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "bend",
+    "on": "pine plank",
+    "span": {
+      "mm": 1800,
+      "is": "OURS",
+      "src": "a 2 m plank across a 1.8 m gap, 100 mm bearing past each support"
+    },
+    "load": {
+      "N": 800,
+      "is": "OURS",
+      "src": "about one person standing at midspan (80 kg x 9.81 = 785 N), rounded to 800"
+    },
+    "speed": {
+      "mm/s": 5,
+      "is": "OURS",
+      "src": "slow against the plank's own ringing: first mode f1 = (pi / 2 L^2) sqrt(E I / m') = 0.4848 x sqrt(12,654.9 / 4.882) = 24.7 Hz, so its period is 0.04 s against about 2.4 s of push. The kept trap: a 64 Hz bar read -5.7% at 50 mm/s and +0.2% at 5 mm/s; this plank rings slower, so 5 mm/s and not faster"
+    },
+    "start": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "after it has dropped onto the supports and its own-weight sag (5 w L^4 / 384 E I = 0.52 mm) has rung out"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell, as pine-beam"
+    },
+    "until": {
+      "s": 5,
+      "is": "OURS",
+      "src": "1.5 x 800 N needs about 11.5 mm of sag + 0.12 mm in the cell: about 2.3 s at 5 mm/s from 1.5 s; room to spare"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (plank), BEFORE any run of this recipe, by hand from the shelf rows",
+    "key": {
+      "mm": 7.681,
+      "is": "SOURCED",
+      "src": "d = P L^3 / (48 E I). P = 800 N (the test's load), L = 1.800 m (span), E = 12.3 GPa (shelf: materials.mjs and breaking.mjs pine row, E 12.3), I = b h^3 / 12 = 0.225 x 0.038^3 / 12 = 1.02885e-6 m4. E I = 12,654.9 N m2; 48 E I = 607,433 N m2; P L^3 = 800 x 5.832 = 4,665.6 N m3; d = 7.681e-3 m = 7.681 mm"
+    },
+    "how": "the sag at midspan under 800 N, the bend kind's least-squares line through every substep's (push, sag) from 400 to 1200 N, nothing broken, both supports carrying what the crosshead pushes within 2%",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the welds between the plank's pieces are made from the same pine E (12.3 GPa) and the same b h^3 / 12 that the key uses, so a pass shows the 10 pieces, the solver and the supports REPRODUCE simple beam theory at every frame rate and step. It does not show that 12.3 GPa is what a real pine plank has. From the kept pine-beam: the chain alone runs about -1.2% stiff and the weld hinges add about +2.5%, so a result near 0% may be those two cancelling and does not prove the beam is exact."
+  },
+  "untested": [
+    "breaking: 1200 N bends it to 9.97 MPa, an eighth of pine's 88.3 MPa MOR; how much a plank takes before it snaps is not asked here (the pine-beam recipe asks it of a 2x4)",
+    "shear sag: the shelf's 12.3 GPa is an APPARENT E from bending tests at span/depth about 14, which already includes some shear give; at this plank's span/depth of 47 a real plank would sag a few percent LESS than the key. The engine's pine welds carry no shear stiffness of their own, so key and sim agree and the real board is not what is compared",
+    "knots, grain slope, moisture, wane, a sawn board's twist and cup: a real plank scatters by tens of percent (the key is clear wood at 12% moisture)",
+    "creep: a plank loaded for hours or days sags more (wood creeps); the test is seconds long",
+    "the plank's width direction: it is held only by contact friction on the supports; a sideways shove is not tested",
+    "crushing of the plank under the 4 mm knife and the crosshead: not modelled (the bearing stress at 1200 N over 4 x 225 mm is 0.67 MPa, under pine's 5.4 MPa across the grain)",
+    "a load not at midspan, a person walking (a moving, bouncing load), or two planks side by side: not run"
+  ]
+}

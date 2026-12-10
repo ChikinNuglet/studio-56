@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "wrought iron, the material test: a 100 mm cube of wrought iron weighed on a steel scale pan (the bend / break half is NOT built: the shelf has no wrought iron BREAK row and no E)",
+  "words": "wrought iron wrought puddled iron puddle iron bar iron blacksmith iron smithy iron forge iron fibrous iron slag iron old iron railing iron gate iron chain iron rivet iron cube iron block iron weight weigh weighing how heavy is iron density of wrought iron mass of iron one litre of iron 100 mm cube metal block material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 100 mm cube of wrought iron (the shelf's solid 'wrought iron', 7700 kg/m3) is set on the steel pan of a scale. The pan is the shop's bench part, standing on the concrete floor, and it is the load cell: every push on it is read every substep. Nothing else touches the cube or the pan. Once the cube is still, the mean push over the read window divided by g is its weight, and the key is density x 1 litre. The other half of the material test (a 1 m beam on two supports, bending by E and yielding) is NOT built here: the shelf has no BREAK row for wrought iron and the materials row carries no E, so there is nothing sourced to key a bend or a yield from. That half falls over, and this file says so in 'untested'.",
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the brief's 0.1 m test cube (the 1 m beam is not built: see untested)"
+  },
+  "mass": {
+    "kg": 7.7,
+    "is": "SOURCED",
+    "src": "shelf materials.mjs 'wrought iron' 7700 kg/m3 x (0.1 m)^3 = 7.7 kg"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules set it"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "weigh's documented minimum (FORMAT.md trap: a cube on a pan rattles at 600-1200 Hz and the stillness rule refuses it). Taken from the pine-cube reference, NOT yet swept for this cube, which is 13.5 x heavier: the first --sweep decides, and if 2400 does not hold this number goes UP, never the key"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, under the pan"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell as one steel plate standing on the floor over its whole footprint; wider than the cube on every side (two faces exactly as wide, flush, make a degenerate contact: FORMAT.md trap)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top face at y 20"
+      }
+    },
+    {
+      "name": "wrought iron cube",
+      "material": "wrought iron",
+      "shape": "box",
+      "why": "the material's test piece: one litre of wrought iron, set square on the middle of the pan, nothing holding it but the pan under it",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the brief's 0.1 m cube: 1 litre"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face on the pan's top (y 20), touching, not inside"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "wrought iron cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the cube is set on the pan at rest, so it only has to stop ringing"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s, read every substep"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room for the stillness rule to be met and the window read"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, by the builder (materials layer, wrought-iron), BEFORE any run of this recipe, from the shelf's materials row only",
+    "key": {
+      "g": 7700,
+      "is": "SOURCED",
+      "src": "shelf: materials.mjs 'wrought iron' (solid) density 7700 kg/m3, as printed in 'The shelf today' at this run's start; m = rho x V = 7700 kg/m3 x (0.100 m)^3 = 7.700 kg = 7700 g"
+    },
+    "how": "the cube sits still on the pan; the mean push of everything in the build on the pan over the last 0.2 s, divided by g, is its weight: 7700 g (75.54 N)",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine-cube weigh read 0.000%, so 2% leaves room only for the pan's ring, not for a wrong density"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the SAME materials.mjs density the key uses, so this checks that the replay carries the cube's whole weight onto the pan and onto nothing else (the pan meter, the stillness, the touch rules, every rate and step), NOT that 7700 kg/m3 is the true density of wrought iron. The density itself is only as good as the shelf row's own source."
+  },
+  "untested": [
+    "THE BEAM HALF OF THE MATERIAL TEST IS NOT BUILT. The shelf has no BREAK row for 'wrought iron' and its materials row lists no E, so a 1 m wrought iron beam cannot be keyed for bend (PL^3/48EI needs E) or for yield (4 Fy Zp / L needs Fy). Using the 'steel' or 'steel (A36)' row instead would be faking it: wrought iron is a different metal (fibrous, slag-laced, weaker across its fibre). GAP: a sourced BREAK row for wrought iron is needed first (E, yield and ultimate ALONG the fibre and ACROSS it, with its source), then a bend and a break recipe built round the bend-flat-bar / break-flat-bar rig",
+    "crushing: wrought iron is a ductile metal, not masonry or stone; the brief's 'crushes at its compressive strength' clause does not apply, and the shelf has no fc for it either",
+    "the fibre: real wrought iron is anisotropic (slag stringers along its rolling direction); a cube on a pan cannot see that and the shelf has no grain data for it",
+    "the true density of any particular piece: real wrought iron varies with its slag content; this weighs the shelf's one number, not a bar from a gate",
+    "rust, heat, fatigue, and forge welding: none of them are on the shelf or in this test"
+  ]
+}

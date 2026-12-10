@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "wool carpet (the material test): a 1 m x 1 m sheet of wool carpet laid flat on a scale pan and weighed",
+  "words": "wool carpet carpet rug wool rug woollen carpet broadloom carpet tile floor covering pile carpet cut pile loop pile Axminster Wilton tufted carpet mat floor mat runner rug square heavy carpet carpet weight gsm grams per square metre pile weight weigh weighing scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.01,
+      1
+    ],
+    "is": "OURS",
+    "src": "the brief's 1 m x 1 m sheet; the 10 mm thickness is a GUESS (a heavy wool pile carpet is roughly 8-12 mm) and does not change the weight: the engine weighs a cloth part by its g/m2 x its big face"
+  },
+  "mass": {
+    "kg": 2.69,
+    "is": "SOURCED",
+    "src": "materials.mjs 'wool carpet' row as printed in this run's shelf list: 2690 g/m2 x 1.000 m2 = 2.690 kg"
+  },
+  "says": "A 1 m x 1 m sheet of wool carpet (the materials.mjs fabric row, 2690 g/m2), modelled as one 1000 x 10 x 1000 mm cloth box, is laid flat at step 0, its back face touching the top of a steel scale pan. The pan is a bench part (the testing kind's load cell) 1200 x 20 x 1200 mm standing with its whole footprint on the concrete floor, wider than the carpet on every side so no edge sits flush. Nothing else touches or holds the carpet. The weigh kind reads every push on the pan every substep, waits for the carpet to sit still, and turns the mean push over the window into grams. That is the only one of the brief's three questions the shelf can ask today: the drape on a rod and the tear are written down below as not tested, with why.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules set"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT FOR THIS RECIPE: taken from the weigh kind's own minimum (FORMAT.md, statics traps: a cube on a pan jitters at 600-1200 Hz, weigh's minimum 2400 Hz). The --sweep must confirm it; if 2400 Hz does not hold, raise it to the coarsest step that does and relabel it OURS with the sweep as src. Do not lower it."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing scale's pan, a bench part standing on the concrete floor over its whole footprint (bottom at y 0); the weigh kind reads every push on it. 100 mm wider than the carpet on each side so no two faces meet flush at an edge (the 'two faces exactly as wide' trap)",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "centre 10 mm up: bottom on the floor, top at 20 mm"
+      }
+    },
+    {
+      "name": "wool carpet sheet",
+      "material": "wool carpet",
+      "shape": "box",
+      "why": "the thing weighed: a 1 m x 1 m sheet of wool carpet lying flat, pile up. A cloth-form material: the engine weighs it at its g/m2 x its big face (1000 x 1000 mm = 1 m2), so its weight comes from the shelf row, not from its thickness",
+      "size": {
+        "mm": [
+          1000,
+          10,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1000 x 1000 mm is the brief's sheet (OURS); the 10 mm thickness is a GUESS for a heavy wool pile carpet and only sets where its top is"
+      },
+      "at": {
+        "mm": [
+          0,
+          25,
+          0
+        ],
+        "is": "OURS",
+        "src": "its back face (y 20) touching the pan's top face (y 20), centred on the pan: touching, not inside it"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "wool carpet sheet"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the carpet has settled onto the pan (it starts touching, so the settle is short)"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over half a second once nothing moves faster than the settle limit"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "Dec 2026, by the builder (wool carpet material test), BEFORE any run of this recipe, from the shelf row printed at this run's start",
+    "key": {
+      "g": 2690,
+      "is": "SOURCED",
+      "src": "materials.mjs 'wool carpet' fabric row, 2690 g/m2 (as printed in 'The shelf today'), x the sheet's face 1.000 m x 1.000 m = 1.000 m2: m = 2690 g. Read as weight: 2.690 kg x 9.81 = 26.389 N on the pan"
+    },
+    "how": "laid flat on the pan, the carpet settles and stops; the pan carries its whole weight and nothing else touches the pan; the weigh kind reads the mean push over the window divided by g = 2690 g",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS",
+      "src": "the studio cap (TOL_CAP 5%); a weighing should land far inside it"
+    },
+    "independent": false,
+    "notIndependent": "the engine makes the carpet's mass from the same materials.mjs 2690 g/m2 x face that the key uses, so this does NOT check the 2690 g/m2 number against a real carpet. It checks the replay: that the sheet's weight goes wholly through the pan (nothing else holding it, no hidden support, no sinking, no jitter), at every frame rate and physics step."
+  },
+  "untested": [
+    "THE DRAPE ON A ROD (asked by the brief) IS NOT TESTED: the shelf has no drape test kind, and a cloth part in this engine is ONE rigid box, so a 1 m sheet laid over a rod would balance on it like a plank, not hang in folds. The 'hang' kind hangs a rope beam along y under a dead weight; it does not build a cloth sheet. Writing a 'drape' with a rigid box would be a fake test of something else, so it is left out. GAP: a cloth (bending-and-shear) body and a drape kind (e.g. a drape coefficient read against ISO 9073-9 / BS 5058 style rigs) are needed first.",
+    "THE TEAR (asked by the brief) IS NOT TESTED: breaking.mjs has no 'wool carpet' row (no tensile, grab or tear strength), and the studio forbids inventing one to pass. A carpet's strength in a pull is mostly its backing (jute or polypropylene) and tuft bind, not the wool, so even the 'wool' word would be the wrong source. GAP: a sourced carpet tensile/tear row (a standard test value of a named construction, e.g. a grab-tensile per ASTM D5034 on the backing, or tuft bind per ASTM D1335) before any pull recipe can be keyed.",
+    "the pile: its crush under feet, its spring back, its thickness (the 10 mm is a GUESS and does not enter the weight)",
+    "the weight scatter of real carpets: 2690 g/m2 is one shelf row; real wool carpets range widely by pile height and density (this recipe can only check that the engine carries the row's weight honestly)",
+    "moisture: wool takes up water from the air and gets heavier; the row is taken as it stands",
+    "friction of the carpet's back on any floor (no touch.mjs row for wool carpet: a slide test would be a GAP too)"
+  ]
+}

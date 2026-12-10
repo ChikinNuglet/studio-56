@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "polyester batting, the material test: a 1 m x 1 m sheet laid flat on a steel scale pan, weighed",
+  "words": "polyester batting batt batts wadding quilt batting quilt wadding quilt filling quilt middle poly batting polyester wadding fibre batting fiber batting loft sheet of batting stuffing sheet padding sheet craft batting weigh weight how heavy grams per square metre gsm basis weight fabric weight",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.006,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m is the brief's sheet; 6 mm thick is a GUESS for low-loft quilt batting (about 1/4 in, RECALLED), and the thickness does not enter the weight (cloth weighs gsm x face)"
+  },
+  "mass": {
+    "kg": 0.136,
+    "is": "SOURCED",
+    "src": "materials.mjs 'polyester batting' 136 g/m2 (the shelf row printed at this run's start) x 1.000 m2"
+  },
+  "says": "A sheet of polyester batting, 1000 x 1000 mm and 6 mm thick, is laid flat on a steel scale pan (1200 x 20 x 1200 mm, a bench part standing on the concrete floor; the pan is the load cell). Nothing else touches it, nothing holds it. After it settles, the pan's push is averaged over half a second and divided by g: the sheet should weigh its gsm times its face, 136 g. Only the weighing is tested here: the drape over a rod and the tear are NOT, because the shelf has no test kind for a cloth draping and no strength row for polyester batting (see the notes and 'untested').",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded; the studio rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "NOT yet found by a sweep of this recipe (written before the first run). The weigh kind's own trap says a part on a pan rattles below 2400 Hz (its minimum); a 136 g sheet is lighter and flatter than the 571 g pine cube, so one step finer is declared. The --sweep run must show 4800 and 9600 both read the key; if 2400 also holds, it can come down"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "a platform scale's steel pan standing on the floor; wider than the sheet by 100 mm all round so the sheet's edges are not flush with the pan's (the flush-faces trap) and nothing hangs over",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor, its top at 20 mm"
+      }
+    },
+    {
+      "name": "batting sheet",
+      "material": "polyester batting",
+      "shape": "box",
+      "why": "the sheet under test: a cloth material weighs its g/m2 x its face (the box's two big sides, 1000 x 1000 mm)",
+      "size": {
+        "mm": [
+          1000,
+          6,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m from the brief; 6 mm thickness a GUESS for low-loft batting (RECALLED: about 1/4 in), not used by the weight"
+      },
+      "at": {
+        "mm": [
+          0,
+          23,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: its bottom on the pan top at 20 mm, centred"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "batting sheet"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle (the sheet starts resting, so this is margin)"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the read: the pan's mean push over half a second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run, from the shelf row printed at this run's start",
+    "key": {
+      "g": 136,
+      "is": "SOURCED",
+      "src": "m = gsm x face = 136 g/m2 (materials.mjs 'polyester batting', the shelf today) x (1.000 m x 1.000 m) = 136.0 g"
+    },
+    "how": "the pan carries the sheet's whole weight once nothing moves: mean push over the window / g = 136 g",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine cube and the clay ball weighed to 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine makes the sheet's mass from the same 136 g/m2 row the key uses: this checks that the replay puts the whole sheet on the pan, still, with nothing else holding it (the weigh kind's events), not that 136 g/m2 is the right gsm for real batting. The gsm itself is the shelf's own row and its source lives there."
+  },
+  "untested": [
+    "DRAPE: the brief asks for the sheet hung from a real rod, draping under 9.81 with no pin. There is no test kind that drapes a cloth: the sheet is one rigid box in the engine (it cannot fold), 'hang' hangs a rope beam (a BREAK row and a dead weight, along y) and nothing reads a drape coefficient or a fold. Not faked as a pull. GAP: a cloth-drape kind (e.g. a drape tester read per ISO 9073-9 / BS 5058 drape coefficient) and a bendable cloth part",
+    "TEAR: the brief asks for the sheet pulled until it tears at its sourced strength. The shelf has no BREAK row for polyester batting (the BREAK list today has no fabric at all), and the studio rule forbids inventing one. A pull on the sheet would have nothing to break at. GAP: a sourced grab or strip tensile strength for nonwoven polyester batting (e.g. an ASTM D5034 / ISO 9073-3 result from a named maker's sheet), added to breaking.mjs with its label, and a jaw that holds a 136 g sheet (the light-thin-body jaw trap in FORMAT.md)",
+    "the loft: the sheet's thickness is a GUESS and does not enter the weight; how much it squashes under its own weight or a hand is not modelled",
+    "moisture: batting picks up a little water from the air; the gsm row is taken as weighed dry, at the maker's conditions",
+    "the sheet sliding on the pan: nothing pushes it sideways, so friction on steel (touch.mjs) is never tested"
+  ]
+}

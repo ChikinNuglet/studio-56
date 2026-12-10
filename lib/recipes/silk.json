@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "silk (the material test): a 1 m x 1 m sheet of silk laid flat on a weighing pan, weighed for its gsm",
+  "words": "silk silk sheet silk cloth silk fabric habotai habutai china silk pongee lining silk scarf silk square momme silk weight gsm grams per square metre fabric weight cloth weight weigh weighing scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A square metre of plain silk (1000 x 1000 mm, about 0.06 mm thick) is laid flat on a steel weighing pan that stands on the concrete floor. The pan is a load cell: every push on it is read every substep. Nothing holds the sheet but its own weight on the pan. Once it is still, the mean push over half a second, divided by g, is its weight, and that weight over its 1 m2 face is its gsm. The other two things this material test asks for, draping over a rod and tearing at a sourced strength, cannot be run honestly on the shelf today: see untested.",
+  "size": {
+    "m": [
+      1,
+      6e-05,
+      1
+    ],
+    "is": "OURS",
+    "src": "the 1 m x 1 m sheet the brief asks for; thickness a GUESS (below)"
+  },
+  "mass": {
+    "kg": 0.034,
+    "is": "SOURCED",
+    "src": "materials.mjs silk row 34 g/m2 (the shelf today) x 1.000 m2"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "taken from the weigh kind's own minimum (FORMAT.md trap: a cube on a pan rattles at 600-1200 Hz and the stillness rule refuses it). NOT yet swept for this sheet by me: the --sweep must confirm it holds, or it rises"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing pan: a steel plate standing on the floor over its whole footprint, 100 mm wider than the sheet on every side (two faces exactly as wide as each other make a degenerate contact: FORMAT.md trap)",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor, top at 20 mm"
+      }
+    },
+    {
+      "name": "silk sheet",
+      "material": "silk",
+      "shape": "box",
+      "why": "one square metre of plain-weave silk; a cloth part weighs its g/m2 x its face (recipe.mjs), so the thickness sets only its box, not its weight",
+      "size": {
+        "mm": [
+          1000,
+          0.06,
+          1000
+        ],
+        "is": "GUESS",
+        "src": "1000 x 1000 mm is the brief's size (OURS); 0.06 mm thick is a GUESS for a light habotai (about 8 momme), not looked up"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.03,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying flat, its bottom face exactly on the pan's top (20 mm), centred"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "silk sheet"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle: the sheet starts touching the pan, still"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last half second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12, the builder, BEFORE the first run, from the shelf row and the sheet's area",
+    "key": {
+      "g": 34,
+      "is": "SOURCED",
+      "src": "materials.mjs silk: 34 g/m2 (the shelf today) x 1.000 m x 1.000 m = 34.000 g. Sanity only, not the key: 34 g/m2 / 4.306 g/m2 a momme = 7.9 momme, inside the usual 5-16 momme range of habotai (RECALLED)"
+    },
+    "how": "the mean push of the sheet on the pan over the last 0.5 s, divided by g, once nothing moves faster than the settle limit and nothing but the sheet touches the pan: 34.0 g, i.e. 34 g/m2 over its 1 m2 face",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "a weighing should be near exact; well under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the sheet its mass from the same 34 g/m2 row the key uses, so this checks that the replay carries the sheet's whole weight on the pan and nothing else (no hidden hold, no sink, the sheet at rest), not that 34 g/m2 is right for real silk"
+  },
+  "untested": [
+    "DRAPE: no test kind hangs a sheet over a rod. The engine's cloth part is one rigid box (it cannot fold), and `hang` takes only a beam part (a rope) along y, not a sheet. A drape over a rod cannot be expressed in the format as it stands; nothing here pretends to. GAP.",
+    "TEAR: the shelf has no strength row for silk (no BREAK row, no tear or grab strength; sewing.mjs has threads only). A pull in a `jaw` would need a sourced silk breaking load to key against, and inventing one is not allowed. Not run. GAP: a sourced silk grab or strip strength (an ASTM D5034 / D5035 style value) is needed on the shelf first.",
+    "the sheet's thickness (0.06 mm, GUESS): it does not change the weight, only the box the contacts see",
+    "moisture: silk takes up water (regain about 11%, RECALLED) and weighs more in damp air; the row is taken as given at the studio's 20 C",
+    "weave, grain direction, slip and stretch: a flat sheet on a pan tests none of them"
+  ]
+}

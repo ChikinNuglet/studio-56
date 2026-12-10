@@ -1,0 +1,461 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "seated teddy (the CONTROL): a hollow cotton velvet bear of seven stitched boxes, sitting on its own bottom on a tilt table, held together by its lockstitch seams only, tilted back until it goes over",
+  "words": "teddy teddy bear bear plush plushie soft toy stuffed toy stuffed animal cuddly toy sitting teddy seated bear toy bear velvet cotton velvet seams stitched sewn lockstitch tips over falls over flops back topple topples sit sits up stability tilt",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.08,
+      0.28,
+      0.072
+    ],
+    "is": "OURS",
+    "src": "the boxes below: bottom back x -36 to bottom front x +44 = 80 mm; table top (y 220) to head top (y 500) = 280 mm; bottom side to side z -36 to +36 = 72 mm. Slim because every part rests wholly on the part below it (see 'says')"
+  },
+  "mass": {
+    "kg": 0.23,
+    "is": "GUESS",
+    "src": "a real 28 cm stuffed teddy, about 0.2 to 0.25 kg (round-1 estimate 227 g). This is the guess. The shelf's own rows build far less: the hollow sim bear is cotton velvet 367 g/m2 x 0.05264 m2 (the two big sides of each box) = 19.3 g, and the runs confirm the engine weighs it that way (every read within 0.05% of a key built on that rule). A loose-fill bear at the shelf's polyester fibrefill row (17 kg/m3) would add only tens of grams. Either a real toy is packed much denser than that row, or 0.23 kg is high. Not resolved"
+  },
+  "says": "Seven boxes of cotton velvet make a seated teddy. Its bottom and lap (80 x 20 x 72 mm) sit on the tilt table and are the ONLY part touching it. Everything else is stacked on the lap: a torso (56 x 150 x 48 mm) at the back of the lap, a head (48 x 110 x 44 mm) on the torso, two arms standing on the lap against the torso's sides, and two feet standing up at the front of the lap. Each part rests wholly on the top face of the part below it and is joined to it by ONE row of T-24 lockstitch on the face they share. Nothing else holds it: no pin, no glue, no hidden hold. The tilt table tests the WHOLE stitched bear as one build (tip's `build`), so its seams are its own joints, not outside holds. The teddy faces +x. The table tips its +x end up slowly until the bear's combined centre of mass passes over the back edge of its bottom, and it flops backward. Taken apart at the waist, the upper bear alone would fall off the lap at 14.7 deg (checker's hand sum). The whole bear holds together to 21.0 deg only because the waist seam carries that moment, so the read is a real test of the seams. The rest rule makes the bear a pyramid, each part narrower than the one it stands on, so the head is smaller than a real teddy's and the legs are the lap. It is hollow BY CHOICE: it is the CONTROL. The shelf does have polyester fibrefill (playdough, 17 kg/m3), but a fill box inside a velvet skin box would start inside it, and the loader refuses any overlap.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "round 7: 19200 -> 9600 to halve the frame-rate runs' cost (the harness timed out before the VERDICT line). The round-6 sweep at 60 Hz frames read 20.9946 deg at 9600 Hz, audit clean, the same as at 19200 (20.9947)"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "FITTED",
+      "src": "the round-6 run.mjs --sweep --pull on this geometry (60 Hz frames, 5 deg/s, 192 passes). 600 Hz: 20.9968, audit NOT clean (left foot 16.35 mm/s, did not settle). 1200 Hz: 20.9984, NOT clean (8.18 mm/s). 2400 Hz: 20.9909, clean. 4800 Hz: 20.9965, clean. 9600 Hz: 20.9946, clean. 19200 Hz: 20.9947, clean. 2400 is the coarsest clean step. 4800 (80 substeps a frame at 60 Hz, as the friction trap asks) is taken as the minimum, one step up for margin. The checker proposed it. Re-confirm under `build`: the tip-with-build rule also refuses a pivot that moves 1 mm before the read"
+    },
+    "jointIters": {
+      "count": 192,
+      "is": "OURS",
+      "src": "round 6: halved from 384 to cut the run's cost. Each seam is ONE weld on bodies of 0.94 to 6.2 g. Between round 5 (2 deg/s, 384 passes) and round 6 (5 deg/s, 192) the read moved +0.27% at 30 Hz, onto the key. Both were changed at once, so the shift is not yet pinned on either (checker, Break 4). To split it: 2 deg/s at 192 passes, one rate"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor under the tilt table"
+    }
+  },
+  "parts": [
+    {
+      "name": "bottom",
+      "material": "cotton velvet",
+      "shape": "box",
+      "why": "the teddy's bottom and lap (its thighs run forward inside it). It is the ONLY part on the table, so its footing is the whole teddy's footing: x -36 to +44, z -36 to +36",
+      "size": {
+        "mm": [
+          80,
+          20,
+          72
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          4,
+          230,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom at y 220, the tilt table's top as the loader gives it ('its bottom at the table top, 220 mm'); centre 220 + 10"
+      }
+    },
+    {
+      "name": "torso",
+      "material": "cotton velvet",
+      "shape": "box",
+      "why": "the body, standing at the back of the lap. Its footprint (x -35 to +21, z -24 to +24) is wholly inside the bottom's top face (x -36 to +44, z -36 to +36). Its back face is 1 mm in from the bottom's back edge, not flush",
+      "size": {
+        "mm": [
+          56,
+          150,
+          48
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -7,
+          315,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the lap's top, y 240; top y 390"
+      }
+    },
+    {
+      "name": "head",
+      "material": "cotton velvet",
+      "shape": "box",
+      "why": "on the torso's top face and wholly inside it (head x -34 to +14, z -22 to +22, inside the torso's x -35 to +21, z -24 to +24), set 3 mm back as a teddy's head is. Narrower than the torso both ways, never the same width",
+      "size": {
+        "mm": [
+          48,
+          110,
+          44
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -10,
+          445,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the torso top, y 390; top y 500 = 280 mm above the table"
+      }
+    },
+    {
+      "name": "left arm",
+      "material": "cotton velvet",
+      "shape": "box",
+      "why": "stands on the lap against the torso's -z side, paw down on the lap. Footprint x -16 to +8, z -35 to -24, wholly inside the bottom's top face",
+      "size": {
+        "mm": [
+          24,
+          90,
+          11
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -4,
+          285,
+          -29.5
+        ],
+        "is": "OURS",
+        "src": "y 240 to 330 (on the lap top); z -35 to -24, its inner face on the torso side z -24"
+      }
+    },
+    {
+      "name": "right arm",
+      "material": "cotton velvet",
+      "shape": "box",
+      "why": "as the left arm, on the +z side",
+      "size": {
+        "mm": [
+          24,
+          90,
+          11
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -4,
+          285,
+          29.5
+        ],
+        "is": "OURS",
+        "src": "as the left arm, mirrored"
+      }
+    },
+    {
+      "name": "left foot",
+      "material": "cotton velvet",
+      "shape": "box",
+      "why": "a foot standing up at the front end of the lap, sole forward as a sitting teddy's is. Footprint x +27 to +43, z -34 to -2, wholly inside the bottom's top face; 4 mm between the feet",
+      "size": {
+        "mm": [
+          16,
+          40,
+          32
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          35,
+          260,
+          -18
+        ],
+        "is": "OURS",
+        "src": "y 240 to 280, on the lap top"
+      }
+    },
+    {
+      "name": "right foot",
+      "material": "cotton velvet",
+      "shape": "box",
+      "why": "as the left foot, mirrored",
+      "size": {
+        "mm": [
+          16,
+          40,
+          32
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          35,
+          260,
+          18
+        ],
+        "is": "OURS",
+        "src": "as the left foot"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "stitch",
+      "name": "waist seam",
+      "between": [
+        "bottom",
+        "torso"
+      ],
+      "thread": "T-24 core-spun polyester/cotton",
+      "from": {
+        "mm": [
+          -30,
+          240,
+          0
+        ],
+        "is": "OURS",
+        "src": "across the lap top / torso bottom, the face they share (y 240), inside the torso's x -35 to +21"
+      },
+      "to": {
+        "mm": [
+          15,
+          240,
+          0
+        ],
+        "is": "OURS"
+      },
+      "normal": "+y",
+      "stitch": {
+        "mm": 3,
+        "is": "OURS",
+        "src": "a common lockstitch length, about 8 to the inch"
+      }
+    },
+    {
+      "kind": "stitch",
+      "name": "neck seam",
+      "between": [
+        "torso",
+        "head"
+      ],
+      "thread": "T-24 core-spun polyester/cotton",
+      "from": {
+        "mm": [
+          -30,
+          390,
+          0
+        ],
+        "is": "OURS",
+        "src": "across the torso top / head bottom, the face they share (y 390), inside the head's x -34 to +14"
+      },
+      "to": {
+        "mm": [
+          10,
+          390,
+          0
+        ],
+        "is": "OURS"
+      },
+      "normal": "+y",
+      "stitch": {
+        "mm": 3,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "stitch",
+      "name": "left shoulder seam",
+      "between": [
+        "torso",
+        "left arm"
+      ],
+      "thread": "T-24 core-spun polyester/cotton",
+      "from": {
+        "mm": [
+          -4,
+          320,
+          -24
+        ],
+        "is": "OURS",
+        "src": "down the arm's inner face on the torso side, z -24, inside the arm's y 240 to 330 and x -16 to +8"
+      },
+      "to": {
+        "mm": [
+          -4,
+          250,
+          -24
+        ],
+        "is": "OURS"
+      },
+      "normal": "-z",
+      "stitch": {
+        "mm": 3,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "stitch",
+      "name": "right shoulder seam",
+      "between": [
+        "torso",
+        "right arm"
+      ],
+      "thread": "T-24 core-spun polyester/cotton",
+      "from": {
+        "mm": [
+          -4,
+          320,
+          24
+        ],
+        "is": "OURS"
+      },
+      "to": {
+        "mm": [
+          -4,
+          250,
+          24
+        ],
+        "is": "OURS"
+      },
+      "normal": "+z",
+      "stitch": {
+        "mm": 3,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "stitch",
+      "name": "left ankle seam",
+      "between": [
+        "bottom",
+        "left foot"
+      ],
+      "thread": "T-24 core-spun polyester/cotton",
+      "from": {
+        "mm": [
+          35,
+          240,
+          -30
+        ],
+        "is": "OURS",
+        "src": "across the foot's sole on the lap top (y 240), inside the foot's z -34 to -2"
+      },
+      "to": {
+        "mm": [
+          35,
+          240,
+          -6
+        ],
+        "is": "OURS"
+      },
+      "normal": "+y",
+      "stitch": {
+        "mm": 3,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "stitch",
+      "name": "right ankle seam",
+      "between": [
+        "bottom",
+        "right foot"
+      ],
+      "thread": "T-24 core-spun polyester/cotton",
+      "from": {
+        "mm": [
+          35,
+          240,
+          6
+        ],
+        "is": "OURS"
+      },
+      "to": {
+        "mm": [
+          35,
+          240,
+          30
+        ],
+        "is": "OURS"
+      },
+      "normal": "+y",
+      "stitch": {
+        "mm": 3,
+        "is": "OURS"
+      }
+    }
+  ],
+  "test": {
+    "kind": "tip",
+    "build": [
+      "bottom",
+      "torso",
+      "head",
+      "left arm",
+      "right arm",
+      "left foot",
+      "right foot"
+    ],
+    "surface": "pine",
+    "rate": {
+      "deg/s": 5,
+      "is": "OURS",
+      "src": "round 6: raised from 2 to 5 deg/s to fit the sweep in the harness's time. 5 deg/s = 0.087 rad/s; w^2 r at 0.1 m is about 8e-4 m/s2 against 9.81, so the static criterion holds. The +0.27% shift from round 5 is shared with the passes change (see jointIters)"
+    },
+    "motor": {
+      "N m": 20,
+      "is": "GUESS",
+      "src": "the table's gear motor stall torque, not read from tip-tall-block.json. The teddy adds under 0.01 N m (19 g x ~40 mm), and no run has stalled. A stall would fail honestly, not pass falsely"
+    },
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "a settle: every part starts resting (the bottom on the table, the rest on the lap or the torso), and every run sank 0 mm. The table's motor also soft-starts over 0.5 s (TABLE.ramp)"
+    },
+    "until": {
+      "s": 9,
+      "is": "OURS",
+      "src": "round 6 runs stopped at the event by 5.6 s; 9 s leaves room for the 0.5 s soft start"
+    }
+  },
+  "answer": {
+    "written": "2026-12-03, the builder (round 4 of this recipe, KEY FIX A), BEFORE any run of this geometry. Re-derived from scratch for the new seven-box bear, because the old head overhung its torso and was refused at load. No run of any geometry had ever produced a reading, so nothing here was moved onto one",
+    "key": {
+      "deg": 20.99,
+      "is": "OURS",
+      "src": "statics on our own sizes and the shelf's cloth weight rule (not a sourced number). The bear tips over the bottom's back edge (x -36) when tan(theta) = b / h. Weight = g/m2 x the two biggest sides of each box. Every part is the same velvet, so the g/m2 cancels and the key needs no shelf value. Faces: bottom 2 x 80 x 72 = 11520 (centre x +4, y 10 above the table); torso 2 x 150 x 56 = 16800 (x -7, y 95); head 2 x 110 x 48 = 10560 (x -10, y 225); arms 2 x (2 x 90 x 24) = 8640 (x -4, y 65); feet 2 x (2 x 40 x 32) = 5120 (x +35, y 40). Sum 52640 mm2. Centre of mass x = (46080 - 117600 - 105600 - 34560 + 179200) / 52640 = -0.617 mm; y = (115200 + 1596000 + 2376000 + 561600 + 204800) / 52640 = 92.204 mm. b = 36 - 0.617 = 35.383 mm. theta = atan(35.383 / 92.204) = atan(0.38375) = 20.99 deg"
+    },
+    "how": "the table angle at which the bottom's uphill (front, +x) edge stops carrying anything, after which the teddy flops back past 20 deg without its bottom sliding 1 mm, with no seam broken",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS",
+      "src": "the cap"
+    },
+    "independent": false,
+    "notIndependent": "the key is the sim's own weights (the cloth rule: g/m2 x two big sides, hollow boxes) put through atan(b/h). It checks that the engine tips a stitched stack of velvet boxes where statics says it should. It does NOT say where a real stuffed teddy goes over: this control is hollow, and its shape is a pyramid forced by the rest rule. Never quote 20.99 as a teddy number"
+  },
+  "untested": [
+    "the waist seam is tested only as a moment it CARRIES, never broken: without it the upper bear would go off the lap's back edge at 14.7 deg (checker's hand sum: centre x -7.16 mm, 105.93 mm above the lap top, b 27.84 mm). The read reaching 21.0 deg shows the seam held. The neck, shoulder and ankle seams are NOT shown the same way: the head, arms and feet ride inside their bearers' footprints and might read the same without their seams",
+    "the seams' strength: each row carries grams against T-24's tens of newtons a stitch. Nothing here comes near breaking a seam, so this is a sitting test, not a seam-strength test",
+    "stuffing: the bear is hollow by choice (the CONTROL). The shelf HAS polyester fibrefill (playdough, 17 kg/m3), but a fill body inside a velvet skin box would overlap it and be refused, and stitch joins cloth to cloth. How to build a stuffed skin is unread",
+    "a real teddy's shape: the rest rule (every part wholly on the top face of the one below) makes this a pyramid. The head is smaller than the torso, the legs are the lap, and the arms stand on the lap. A real seated teddy has a big head and legs out on the table. With `build` a footing shared by several parts is now allowed: a truer shape is the next step, not taken here because it needs a new key",
+    "the table's axis: inferred from the reads, not read. They matched the backward tip (20.99) and not the sideways one (21.33) or the forward one (25.82), so the table turns about z with the +x end going up. TESTKINDS_STATICS.TABLE is still unread",
+    "sliding: the read needs mu_s(cotton velvet, pine) above tan(20.99 deg) = 0.384. The engine's pair held that across the round-6 sweep (no 1 mm slide before the tip at any rate or step). The real velvet-on-pine coefficient is unread",
+    "the tilt rate (5 deg/s) and the joint passes (192) were changed together between rounds 5 and 6, and the read moved +0.27% onto the key. Which one did it is not split yet",
+    "the rig's dirty audit at 600 and 1200 Hz (left foot not settled) is below the minimum and is reported, not explained",
+    "a twist about a seam's own line: the stitch shares force and moment by distance from the row's middle, and a twist about the row has none of that. Contact with the faces blocks it here at millinewtons. The audit was clean at 2400 Hz and above",
+    "velvet pile direction, the cloth's own floppiness, the head nodding on a soft neck: every box is rigid and every seam is a weld"
+  ]
+}

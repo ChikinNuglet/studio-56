@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "endpaper (the material test): a 1 m x 1 m sheet of endpaper laid flat on a steel scale pan and weighed",
+  "words": "endpaper endpapers end paper end papers endsheet end sheet endleaf flyleaf fly leaf pastedown paste-down paste down book lining paper bookbinding paper binding paper book paper hardback lining 140 gsm paper heavy paper sheet of paper paper weight paper weighs grammage gsm basis weight weigh paper",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "One square metre of endpaper (1000 x 1000 mm, 0.17 mm thick) is laid flat on a steel scale pan, a bench load cell 1100 x 1100 mm standing on the concrete floor. Nothing else touches the pan and nothing holds the sheet but the pan under it. After the settle, the pan's push is averaged over a window and divided by g: the sheet weighs its grammage times its face. This is the only one of the three asked-for tests the format can run today. The drape from a rod and the tear are NOT run here: the shelf has no drape kind for a sheet and no tear strength for endpaper (see untested and the notes).",
+  "size": {
+    "m": [
+      1,
+      0.00017,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 x 1 m is the asked-for sheet; the 0.17 mm thickness is a GUESS (see the part)"
+  },
+  "mass": {
+    "kg": 0.14,
+    "is": "SOURCED",
+    "src": "materials.mjs endpaper row, 140 g/m2 (the shelf list printed at this run's start) x 1.000 m2"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded to the studio's 9.81"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the weigh kind's documented minimum (FORMAT.md weigh trap: a part on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it). NOT yet swept for THIS recipe: the builder could not run run.mjs in this seat. The checker must run --sweep --pull and move this number if 2400 does not hold"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a load cell, so it is a bench part, read every substep by the weigh kind. A steel plate standing flat on the concrete floor over its whole footprint, 50 mm wider than the sheet on every side, so the sheet never hangs over an edge. A real 1 m2 paper scale (a grammage scale) is a smaller pan; a larger one changes nothing in the reading",
+      "size": {
+        "mm": [
+          1100,
+          20,
+          1100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "endpaper sheet",
+      "material": "endpaper",
+      "shape": "box",
+      "why": "one square metre of endpaper. A cloth-form material weighs its g/m2 x its face (the box's two big sides, 1000 x 1000 mm), so the thickness does not change the mass. In the rigid world the sheet is ONE stiff body: it cannot drape, crease or curl",
+      "size": {
+        "mm": [
+          1000,
+          0.17,
+          1000
+        ],
+        "is": "GUESS",
+        "src": "1000 x 1000 is the asked-for sheet (OURS). The 0.17 mm thickness is a GUESS: 140 g/m2 at an uncoated book paper's bulk of about 1.2 cm3/g (RECALLED, not re-read) is 0.168 mm. It does not enter the weight"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.085,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying flat on the pan: its bottom face on the pan top (y 20), centred, so it starts touching and at rest (nothing drops)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "endpaper sheet"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after a 1 s settle; the sheet starts at rest on the pan, so this is room to spare"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last 0.5 s, as the weigh kind reads it"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row and the sheet's size",
+    "key": {
+      "g": 140,
+      "is": "SOURCED",
+      "src": "materials.mjs endpaper: 140 g/m2 (the shelf list generated at this run's start) x the sheet's face 1.000 m x 1.000 m = 140.0 g. By hand: 140 g/m2 x 1 m2 = 140 g; the pan pushes 0.140 kg x 9.81 = 1.3734 N, and 1.3734 / 9.81 = 0.140 kg"
+    },
+    "how": "the sheet lies still on the pan; the pan's mean push over the last 0.5 s, divided by g, is the sheet's mass: 140.0 g. Nothing but the sheet touches the pan; nothing holds the sheet but the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; a dead weight on a still pan should read to well under 1% (weigh-pine-cube read 0.000%)"
+    },
+    "independent": false,
+    "notIndependent": "the engine makes the sheet's mass from the SAME 140 g/m2 row the key multiplies, so this checks the replay (the sheet settles, the pan carries all of it and nothing else, the weigh read is right at every rate and step), not that 140 g/m2 is the true grammage of a given endpaper (real endpapers are sold from about 100 to 170 g/m2)"
+  },
+  "untested": [
+    "THE DRAPE IS NOT TESTED. The ask was: hung from a real rod it drapes under 9.81 without a pin. The format cannot express this today: the rigid world has no bending sheet (a cloth-form part is one stiff box, it cannot fold over a rod), no test kind reads a drape (hang is for a beam part along y, a rope of welded pieces with a weight below, not a sheet over a rod), and no drape stiffness (bending length, BS 3356 / ASTM D1388 cantilever) is on the shelf for endpaper. A GAP for the studio, not faked",
+    "THE TEAR IS NOT TESTED. The ask was: pulled, it tears at its sourced strength. The shelf has NO strength row for endpaper (no BREAK row, no tensile index, no Elmendorf tear), so any tear key would be an invented number, which the rules forbid. A pull in a jaw would also need the sheet to be a beam with a break row. A GAP: a sourced tensile strength (TAPPI T 494 / ISO 1924-2, kN/m, machine and cross direction) and tear (TAPPI T 414) for a 140 g/m2 endpaper must be shelved first",
+    "the grain direction of the paper (machine vs cross direction) matters for drape, curl and tear; nothing here reads it",
+    "moisture: paper gains weight from the air (it is weighed here at whatever the shelf's 140 g/m2 assumes, not conditioned at 23 C / 50% RH as TAPPI T 402 would)",
+    "the sheet's thickness (0.17 mm) is a GUESS and does not enter the weight"
+  ]
+}

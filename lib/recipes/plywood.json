@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "plywood (the material test): a 100 mm cube of plywood weighed on a scale pan",
+  "words": "plywood ply ply wood ply board plyboard multiply multi-ply veneer board laminated wood laminated board cross-banded board sheet wood wood sheet panel wood panel sheathing subfloor shuttering board birch ply pine ply softwood plywood plywood block plywood cube weigh weight mass how heavy density kilogram gram scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's cube, 100 mm a side (1 L)"
+  },
+  "mass": {
+    "kg": 0.54,
+    "is": "SOURCED",
+    "src": "materials.mjs 'plywood' density 540 kg/m3 (as printed in 'The shelf today') x 0.001 m3"
+  },
+  "says": "A 100 mm cube of plywood (a block of plies glued face to face, cut square) is set on the pan of a scale, a steel plate standing on the concrete floor. Nothing holds the cube but its own weight on the pan. After it settles, the pan's load cell reads every push on it every substep, and the mean push over the window divided by g is the cube's mass. Only the weigh half of the material test is built: the shelf has no plywood row in breaking.mjs and no E for plywood in materials.mjs, so the 1 m beam that should bend by E and break at MOR cannot be keyed or built honestly (see untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded; the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "weigh's known minimum (FORMAT.md trap: a cube on a pan rattles 8 mm/s at 600-1200 Hz and the stillness rule refuses it; weigh-pine-cube.json holds at 2400). NOT yet swept for this recipe by me: the sweep run must confirm it holds, and if it does not this line is wrong, not the cube"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, under the pan"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell as one steel plate standing on the floor; wider than the cube on every side so no two faces sit flush (the same-width trap)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "plywood cube",
+      "material": "plywood",
+      "shape": "box",
+      "why": "the test cube: 1 L of plywood. Its plies cross (that is what plywood is), but the shelf's plywood is one density with no grain rows, so no grain is named: for a weighing it does not matter",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: bottom at y 20 (the pan's top), centred over it"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "plywood cube"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the cube has settled on the pan"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last half second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (plywood material test), BEFORE any run of this recipe",
+    "key": {
+      "g": 540,
+      "is": "SOURCED",
+      "src": "m = rho x V = 540 kg/m3 (materials.mjs 'plywood' row, as printed in 'The shelf today') x (0.100 m)^3 = 0.540 kg = 540 g"
+    },
+    "how": "the cube sits still on the pan; the pan's mean push over the window / g reads 540 g, with nothing but the cube touching the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% cap; weigh-pine-cube read 0.000% off its key, so 2% is room for the settle, not for a wrong number"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube by the same materials.mjs density the key uses (540 kg/m3), so this checks that the scale, the settle and the 'nothing else holds it' rules work for a plywood part, not that 540 kg/m3 is plywood's true density (real plywood runs roughly 400-700 kg/m3 by species and glue, RECALLED)"
+  },
+  "untested": [
+    "THE BEAM (bend by E, break at MOR): not built. breaking.mjs has no 'plywood' row and materials.mjs lists no E for plywood, so there is no shelf number to key a 1 m beam's sag or its snap from. Using pine's or oak's numbers would be a strength invented to pass. GAP: a plywood BREAK row (E, MOR along the face grain, rolling shear) with a source, e.g. Wood Handbook ch. 11 / APA panel design values",
+    "plywood is cross-laminated: its stiffness and strength depend on which way the face plies run, and it fails in rolling shear across its cross plies; one isotropic box with no grain cannot say any of that",
+    "the glue lines between plies (delamination), moisture swelling, voids in the core plies",
+    "the density's spread between species and grades: the key is the shelf's one number",
+    "the cube's strength and stiffness in any direction: a weighing loads nothing but gravity"
+  ]
+}

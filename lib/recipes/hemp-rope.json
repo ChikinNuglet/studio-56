@@ -1,0 +1,277 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "hemp rope, the material test: a 13 mm hemp rope laid flat on a steel table, its tail in a bolted steel jaw, its head pulled by a testing machine until a weld in the 1 m gauge parts",
+  "words": "hemp rope rope hemp cord cordage line natural fibre rope natural fiber rope three strand rope laid rope twisted rope hawser lanyard tow rope 13 mm rope half inch rope rope strength breaking strength breaking load minimum breaking load MBL tensile test pull test rope snaps rope breaks rope parts rope stretch stretching elongation material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.013,
+      0.013
+    ],
+    "is": "OURS",
+    "src": "the brief: 1 m of rope. 13 mm is one of the diameters on the shelf's FAO hemp rows (10, 11, 13, 14...; there is no 12). The test piece is 1.2 m long: 1 m of free gauge, 0.1 m in the jaw and 0.1 m in the crosshead grip"
+  },
+  "mass": {
+    "kg": 0.146,
+    "is": "OURS",
+    "src": "arithmetic on the shelf: materials.mjs 'hemp rope' 1100 kg/m3 x 1 m x 132.73 mm2 (a 13 mm circle). The sim weighs the rope by the BREAK row's own density (FAO kg/100 m over the gross circle), which this seat has not read, so the two may differ"
+  },
+  "says": "A 13 mm hemp rope, built the way the shelf asks for a rope: a square bar with the area of the circle (11.521 x 11.521 mm = 132.73 mm2 = pi x 6.5^2), 1200 mm long, its beam graded '13mm'. It lies along x on a steel table that stands on the floor. Its first 100 mm piece is squeezed between two steel jaw plates (a testing machine's fixed jaw, squeezing along z), and each plate is bolted to the table with 6 x M6 class 8.8. A testing machine's crosshead holds the rope's last 100 mm piece on its centre line and pulls it along +x at 50 mm/s until it parts. Between the jaw and the crosshead are 1000 mm of free rope: 10 welded pieces of 100 mm (breaking.mjs beamRigid, on the shelf row 'hemp rope (13mm)', the FAO breaking strength over the gross area). The stretching length is centre to centre of the two held pieces, 1100 mm (the format's rule for a beam held at both ends). The rope lies on the table, so it starts straight and has no sag to pull out. The only other touch is table friction of about 1 N against a load near 9.7 kN. Round 4's runs broke after 144.0 mm of crosshead travel, which is the row's E x A over 1100 mm (142.99 mm) plus 0.97 mm in the load cell (the checker's arithmetic). At 50 mm/s that travel takes 2.88 s, so the break is due near 3.38 s. The 1 kg hang the brief asks for is a separate test kind (hang); one recipe carries either a pull or a test, not both (see untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate. Set to the declared minimum so the four frame-rate runs cost a quarter of round 4's (the round 4 sweep timed out on wall time: spawnSync ETIMEDOUT). Round 4 at 4,800 Hz: 9,748.1 N, broke at joint10, audit clean"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "FITTED",
+      "src": "round 3 and round 4 sweeps (20 mm/s pull): 2,400 and 4,800 Hz within 0.07% of the key with a clean audit, break times agreeing (8.1925 s at 2,400, 8.1992 at 4,800, 8.199 at 19,200); 19,200 Hz clean at all four frame rates (0.000% spread). 1,200 Hz did not settle (8.2 mm/s) and broke at the jaw mouth at 8.53 s; 600 Hz did not settle (16.4 mm/s) and never broke (7,996 N at 12 s). 4,800 keeps one clean step (2,400) of margin. Not re-swept at 50 mm/s from this seat: that is this round's sweep"
+    },
+    "jointIters": {
+      "count": 96,
+      "is": "OURS",
+      "src": "96 vs 384 at the minimum step has NOT been run from this seat (still owed: one 4,800 Hz pull at 384 passes, outside the sweep). The argument meanwhile, from the round 4 break times (checker's arithmetic): crosshead travel to break (8.199 - 1.0) s x 20 mm/s = 143.98 mm; minus 0.97 mm in the cell = 143.01 mm of rope stretch, against F L / E A = 9,748.2 N x 1100 mm / (0.565 GPa x 132.73 mm2) = 142.99 mm. An unconverged light chain reads SOFT (stretches more than E A says); this one stretches exactly E A, and the peak is flat from 2,400 to 38,400 Hz"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "table",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "group": "test bed",
+      "why": "a steel test bed standing on the floor. The rope lies on it so it starts straight (a 1 m welded chain hung off the jaw would sag before the pull). The jaw plates are bolted to it. It runs 250 mm past the rope's head. The head moves about 144 mm by the break and 175 mm by the end of the run (3.5 s at 50 mm/s), ending at x 775, so it still lies on the table (which ends at 850) throughout",
+      "size": {
+        "mm": [
+          1500,
+          100,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          100,
+          50,
+          0
+        ],
+        "is": "OURS",
+        "src": "x from -650 to 850, top at 100 mm, standing on the floor"
+      }
+    },
+    {
+      "name": "jaw back plate",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "group": "test bed",
+      "joinedBy": {
+        "kind": "bolt",
+        "size": "M6",
+        "count": 6,
+        "t1": 40,
+        "t2": 12,
+        "is": "OURS",
+        "why": "the jaw carries the whole pull (about 9.7 kN along x) and its squeeze (30 kN along z) into the table. A loose plate would slide, so it is bolted down, as the shelf's hemp-rope-pull.json bolts its back plate. 6 x M6 class 8.8 in two rows of 3, in the 110 x 40 mm contact patch on the table (14 fit at EN 1993-1-8 table 3.3 spacing, per the checker). The bolts pass 40 mm through the plate (its own thickness, as the bolt check requires) and engage 12 mm (2 d) of thread in the table. Shear on 6 bolts is about 58 kN. count, t1, t2 are written bare under the one 'is', as FORMAT.md writes joinedBy and as the shelf reads it (the audit read them clean in round 4)"
+      },
+      "why": "the fixed jaw's back plate. It stands on the table on the rope's -z side and touches the rope's -z face over the first rope piece (x -600 to -500): the jaw's patch lies on ONE piece, as the beam-aware jaw requires. It is 40 mm tall against the rope's 11.5 mm, so the two faces are not the same width (the flush-face trap)",
+      "size": {
+        "mm": [
+          110,
+          40,
+          40
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -555,
+          120,
+          -25.7605
+        ],
+        "is": "OURS",
+        "src": "x -610 to -500, z -45.7605 to -5.7605 (touching the rope's -z face), bottom on the table top at 100"
+      }
+    },
+    {
+      "name": "jaw front plate",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "group": "test bed",
+      "joinedBy": {
+        "kind": "bolt",
+        "size": "M6",
+        "count": 6,
+        "t1": 40,
+        "t2": 12,
+        "is": "OURS",
+        "why": "the mirror of the back plate. It carries the squeeze's reaction into the table. Fields bare, as the back plate"
+      },
+      "why": "the fixed jaw's front plate, the mirror of the back plate on the +z side",
+      "size": {
+        "mm": [
+          110,
+          40,
+          40
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -555,
+          120,
+          25.7605
+        ],
+        "is": "OURS",
+        "src": "z 5.7605 to 45.7605, touching the rope's +z face"
+      }
+    },
+    {
+      "name": "hemp rope",
+      "material": "hemp rope",
+      "shape": "box",
+      "why": "13 mm hemp rope, built the way the shelf builds a rope: a square bar of the circle's area, graded on the FAO table's diameters (there is no 12 mm row). The pieces are 1 in the jaw, 10 in the 1000 mm free gauge and 1 in the crosshead grip",
+      "beam": {
+        "grade": "13mm",
+        "segments": {
+          "count": 12,
+          "is": "OURS",
+          "src": "100 mm pieces. The count is even, so a weld sits at x = 0 (the loader's rule). The jaw grips exactly the first piece and the crosshead exactly the last; the 1000 mm free gauge is the 10 pieces between them. The stretching length is centre to centre of the held pieces, 1100 mm"
+        },
+        "along": "x"
+      },
+      "size": {
+        "mm": [
+          1200,
+          11.521,
+          11.521
+        ],
+        "is": "OURS",
+        "src": "side = d sqrt(pi)/2 = 13 x 0.886227 = 11.521 mm. 11.521^2 = 132.73 mm2 = pi x 6.5^2, as the loader requires (within 1%)"
+      },
+      "at": {
+        "mm": [
+          0,
+          105.7605,
+          0
+        ],
+        "is": "OURS",
+        "src": "x -600 to 600, lying on the table top (bottom at 100 mm), centred between the jaw plates in z"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "jaw",
+      "between": [
+        "hemp rope",
+        "jaw back plate"
+      ],
+      "front": "jaw front plate",
+      "pushes": "-z",
+      "squeeze": {
+        "N": 30000,
+        "is": "OURS",
+        "src": "slip hold = mu_s(hemp rope, steel) x 30 kN x 2 faces = 60 kN x mu_s, above the 9.74 kN break if mu_s >= 0.163. The jaw did not slip in any round 3 or round 4 run, so that holds. touch.mjs's mu_s has still not been read from this seat, so the squeeze is not lowered to the checker's 2x margin. Across the fibres: 30 kN over 100 x 11.521 mm = 26 MPa (OURS arithmetic), with no crush limit (see untested)"
+      }
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "hemp rope",
+    "toward": "+x",
+    "at": {
+      "mm": [
+        550,
+        0,
+        0
+      ],
+      "is": "OURS",
+      "src": "rope-local: the middle of the last piece, on the centre line, so the pull runs along the axis and bends nothing"
+    },
+    "grip": {
+      "mm": [
+        [
+          520,
+          0,
+          0
+        ],
+        [
+          580,
+          0,
+          0
+        ]
+      ],
+      "is": "OURS",
+      "src": "two points on the centre line inside the last piece, so the head cannot swing round a single point"
+    },
+    "speed": {
+      "mm/s": 50,
+      "is": "OURS",
+      "src": "raised from 20 for wall time (the round 4 sweep timed out), as the checker suggested. Still a static test: the rope's first axial mode sqrt(E / rho) / 4L is about 149 to 163 Hz (OURS arithmetic, checked by the round 2 and round 4 checkers), and the pull to break takes about 2.88 s (144 mm). This is an axial pull, not a thin beam bending, so the bend kind's wobble trap does not apply. The peak should stay within 0.1% of round 4's 9,748 N: this sweep is the check"
+    },
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle. The rope starts lying still on the table; the builder's rope on the same layout started at 0.5 s and settled clean at 2,400 Hz and up. Moved from 1.0 s to save wall time"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame and load cell, as in the kept recipes"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "the testing machine stands on the floor at the rope's head end and pulls the rope toward itself: its frame pushes back on the floor, not on the table or the jaw",
+    "until": {
+      "s": 4,
+      "is": "OURS",
+      "src": "start + 3.5 s: 175 mm of travel (16% strain on the 1100 mm gauge) for a break due at about 144 mm (near 3.38 s). The head ends at x 775, still on the table (it ends at 850)"
+    }
+  },
+  "answer": {
+    "written": "Dec 2026, the builder (round 3), re-keyed under the checker's KEY FIX B, BEFORE any run of this recipe has loaded (both earlier runs stopped at the loader, before the pull)",
+    "load": {
+      "N": 9742,
+      "is": "SOURCED",
+      "src": "ropeBreakN('hemp rope', 13): the shelf row 'hemp rope (13mm)', FAO Fisherman's Workbook, vegetable fibre rope, hemp 'Standard', breaking strength (dry). ft x A = 73.4 MPa x 132.73 mm2 (pi x 6.5^2) = 9,742 N. The row prints ft to 3 figures, so this key carries about 0.07% of rounding against the FAO kgf figure, well inside the 5% tolerance"
+    },
+    "how": "the peak pull on the crosshead when the first weld between the jaw and the crosshead parts in tension at the shelf row's tensile strength. The tension is the same in every gauge weld (the table friction under the rope is about 1 N), so which weld parts first is decided by rounding, not by the rope. NOT ENFORCED: 'in the free metre'. In round 3 the weld that parted at the declared step was joint10, at the mouth of the crosshead's grip piece (2,400 and 4,800 Hz parted mid-gauge; 1,200 Hz at the jaw mouth). A real rope test would call a break at the grip a grip failure and void it; this recipe counts it, because nothing in the jaw or grip weakens the rope there",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS",
+      "src": "the TOL_CAP"
+    },
+    "independent": false,
+    "notIndependent": "the gauge welds break at the shelf's 'hemp rope (13mm)' row (FAO hemp R over the gross circle), and the key is that same row x the same area. The run therefore checks that the welded chain, the bolted jaw, the crosshead and the step carry a pure axial pull to that row's load without slipping, bending or sharing it badly. It does not check that the FAO number is right"
+  },
+  "untested": [
+    "THE 1 KG HANG IS NOT IN THIS RECIPE. The shelf has a 'hang' test kind (a rope along y, bowline ties, a lowering jack; reference recipe-library/test-kinds/hang-hemp-rope-1kg.json, F L / E A). A recipe carries either a 'load' (this pull to the break) or a 'test' (the hang), never both, and this recipe's key is the break. The brief's 1 kg half belongs in its own hang recipe beside this one. Warning for that recipe: its key would rest on the row's E = ft / 0.13, a GUESS borrowed from manila's stretch; hemp's own load-elongation is a missing shelf row",
+    "the stretch is not keyed here (answer.checks are frozen and hold none). Round 4's crosshead travel (143.98 mm at the break, minus 0.97 mm in the cell = 143.01 mm) matches 9,748.2 N x 1100 mm / (0.565 GPa x 132.73 mm2) = 142.99 mm. Its E is the same row the welds use (circular), and the row's E is itself a GUESS (ft / 0.13, from manila's stretch)",
+    "the jointIters 96 vs 384 comparison at the minimum step has not been run (see world.jointIters)",
+    "pull speed: only 50 mm/s is run this round (20 mm/s in rounds 3 and 4, 9,748 N). A real rope's strength depends a little on loading rate; the welds have none",
+    "diameter: 13 mm because it is on the shelf's FAO table (no 12 mm row). Other diameters are not run",
+    "a real rope's stretch is not linear: the lay beds in on the first loading, and fibre rope creeps. The welds use one E",
+    "bending: the welded chain bends like a solid square bar of E x I, while a real rope has almost no bending stiffness (the shelf has 'limp': true for ropes; not used here, since the rope is held straight on the table and the welded break was already swept)",
+    "twist: a laid rope tries to unlay (turn) under load. Nothing here models that or reads it",
+    "crushing across the fibres in the jaw (26 MPa at 30 kN over 100 mm): the jaw has no crush limit across the rope, so that direction is unlimited. Real fibre-rope tests use eye splices over pins or capstan grips (ISO 2307, RECALLED) because flat jaws crush and cut ropes, and a real rope often parts at the grip. Here the jaw's weld has no tension limit, so the break is always between the held pieces",
+    "the jaw's limits against peel, pull normal to the plates (+-z) and twist are not documented; audit().unlimited may list them",
+    "the crosshead grip (two points on a press) holds the rope's head without limit in every direction",
+    "knots, splices, wet rope, rot, sun and age each lower the strength. The key is for new, dry rope",
+    "the table under the rope is a second touch, with friction of about 1 N (rope weight about 1.7 N x mu, OURS) against a 9.7 kN load. It is not zero"
+  ]
+}

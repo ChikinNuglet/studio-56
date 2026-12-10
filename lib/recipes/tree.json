@@ -1,0 +1,174 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "tree: a 3 m green pine sapling trunk held at its root, swaying in a steady Beaufort 8 wind",
+  "words": "tree trees sapling young tree pine tree young pine trunk tree trunk pole stem living wood green wood fresh cut wood unseasoned wood sway swaying sways bending in the wind wind load windy gale tree in the wind tree bending tree frequency natural frequency wobble cantilever pole in the ground root rooted",
+  "home": "outdoors (tested on the Studio 56 sway bench)",
+  "generic": true,
+  "size": {
+    "m": [
+      3,
+      0.06,
+      0.06
+    ],
+    "is": "OURS",
+    "src": "a 3 m sapling trunk, hewn square 60 x 60 mm (the same section area as a 67.7 mm round trunk)"
+  },
+  "mass": {
+    "kg": 9.18,
+    "is": "SOURCED",
+    "src": "green pine 850 kg/m3 (shelf materials row) x 3.0 x 0.06 x 0.06 m = 9.180 kg"
+  },
+  "says": "A 3 m green pine sapling trunk, hewn square 60 x 60 mm, is cut into 12 welded pieces using green pine's own E and section. It is let into a concrete root block that stands on the floor. That block is the ground holding the root: a clamped end, made by the sway kind's root weld. A steady Beaufort 8 wind blows on one 60 mm face, square to the trunk, on every piece at every substep. The run reads the trunk's natural sway frequency from the up-crossings of its mean. It also reads the tip's mean sideways place, as a check. THE TRUNK LIES ON ITS SIDE. The sway kind builds its beam along +x from the root block's +x face, and the wind may not blow along y, so the runner cannot express a trunk standing up. Gravity therefore sags this trunk sideways in -y (about 29 mm), square to the wind. In a straight linear beam that leaves the z sway unchanged. This recipe is a tree in wind turned 90 degrees. It is not a tree standing up.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "SWEPT by the studio, round 1 (run.mjs --sweep --pull, 60 Hz frames, until 12 s). Error in sway.freq_Hz at each step: 600 Hz -22.2% (FAIL: off its own mode, tip 11.69 mm); 1200 Hz -1.90% (tip 7.35 mm, +3.7% against its check: too near the edge); 2400 Hz -0.43%; 4800 Hz -0.48%; 9600 Hz -0.81%; 19200 Hz -0.94%; 38400 Hz -1.68%. Every run from 2400 Hz up passed both the key and the tip check. 2400 Hz is the coarsest with margin. The read DRIFTS LOWER as the step gets finer (see untested): it is not shown converged above 19200 Hz"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default. Not compared against 96 passes yet (see untested)"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "root block",
+      "kind": "bench",
+      "material": "concrete",
+      "shape": "box",
+      "why": "the ground the root is set in: a concrete block standing on the floor over its full 300 x 400 mm footprint. The trunk's -x end sits on its +x face, where the sway kind makes the clamped root",
+      "size": {
+        "mm": [
+          300,
+          1150,
+          400
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -150,
+          575,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its +x face at x 0"
+      }
+    },
+    {
+      "name": "trunk",
+      "material": "green pine",
+      "shape": "box",
+      "grain": "x",
+      "beam": {
+        "segments": {
+          "count": 12,
+          "is": "OURS",
+          "src": "250 mm pieces"
+        },
+        "along": "x"
+      },
+      "why": "the sapling's trunk. It is uniform, with no taper, because the shelf builds boxes. It is green (unseasoned) because a living tree is",
+      "size": {
+        "mm": [
+          3000,
+          60,
+          60
+        ],
+        "is": "OURS",
+        "src": "3 m long, 60 x 60 mm hewn"
+      },
+      "at": {
+        "mm": [
+          1500,
+          1000,
+          0
+        ],
+        "is": "OURS",
+        "src": "its -x end on the root block's +x face (x 0). Its underside is 970 mm off the floor, far more than its ~29 mm gravity sag plus its sway"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "sway",
+    "part": "trunk",
+    "root": "root block",
+    "wind": {
+      "beaufort": {
+        "count": 8,
+        "is": "OURS",
+        "src": "a gale, the same mark as the kept sway-pine-strip reference (so the tip check can be scaled from it)"
+      },
+      "dir": "+z",
+      "terrain": "open"
+    },
+    "settle": {
+      "s": 2,
+      "is": "OURS",
+      "src": "about 7 periods at the keyed 3.64 Hz"
+    },
+    "until": {
+      "s": 7,
+      "is": "OURS",
+      "src": "cut from 12 s (round 1 timed out, spawnSync ETIMEDOUT, before the VERDICT line). The 5 s after the settle hold about 18 periods at 3.6 Hz, which is ample for the up-crossings. The checker's suggestion"
+    }
+  },
+  "answer": {
+    "written": "the builder, BEFORE any run. This builder had no runner, so the recipe has NOT been run. No VERDICT is claimed.",
+    "read": "sway.freq_Hz",
+    "key": {
+      "Hz": 3.638,
+      "is": "SOURCED",
+      "src": "first cantilever mode f1 = (1.8751^2 / 2 pi) sqrt(EI / (m L^4)). E 9.7 GPa (shelf green pine, materials and BREAK rows). I = s^4/12 = 0.06^4/12 = 1.08e-6 m4, so EI = 10,476 N m2. m = 850 kg/m3 x 0.0036 m2 = 3.06 kg/m. L = 3.0 m. sqrt(10476 / (3.06 x 81)) = 6.5012, and 0.559597 x 6.5012 = 3.6380 Hz"
+    },
+    "how": "the trunk's tip rings about its wind-bent mean at its first mode. The frequency comes from the up-crossings of that mean after the settle",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "sway.tip_mm",
+        "key": {
+          "mm": 7.085,
+          "is": "FITTED",
+          "src": "w L^4 / 8EI, with w scaled from the kept sway-pine-strip.json key. That key is 14.899 mm on a 1000 x 40 x 10 pine strip (EI = 12.3e9 x 3.333e-9 = 41.0 N m2), so its wind pushed w = 8 EI d / L^4 = 4.887 N/m on a 40 mm face, which is 122.17 N/m per metre of face. On a 60 mm face that is w = 7.330 N/m, so d = 7.330 x 81 / (8 x 10,476) = 7.085 mm. This ASSUMES wind.mjs gives the same push per metre of face here as there: the same Beaufort mark, terrain, Cd and height. The wind.mjs rows were not in this builder's shelf list. CHECKER: re-key from wind.mjs if any of these differ"
+        },
+        "tolerance": {
+          "share": 0.05,
+          "is": "OURS"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the trunk's welds are made from the same green pine E, section and density the key uses, and the sway kind computes f1 itself from them. The run checks that the 12-piece chain and its root REPRODUCE the cantilever mode at every step and rate, not that green pine's E is right. The tip check is scaled from another recipe's wind key, not derived from the wind's own rows"
+  },
+  "untested": [
+    "STANDING UP: the sway kind builds its beam along x from the root's side face, so the trunk lies on its side. Its own weight pressing down its length, and leaning (P-delta), are not tested. The runner cannot express an upright trunk (STUDIO GAP, confirmed by the checker)",
+    "BREAKING AT GREEN MOR: not reached, and the sway kind does not read a break. No kind reads a sway and a MOR break in one run (STUDIO GAP). At the root the wind gives 0.92 MPa (M = w L^2/2 = 33.0 N m over Z = s^3/6 = 3.6e-5 m3). Sideways gravity gives 3.75 MPa (135.1 N m). The corner sees 4.67 MPa against green pine's 50 MPa MOR, a 10.7x margin. A bare 60 mm trunk would need about 400 N/m of wind push to snap, about 55x a Beaufort 8 gale on it",
+    "STEP CONVERGENCE: the frequency read falls as the step gets finer: -0.43% (2400 Hz), -0.48% (4800), -0.81% (9600), -0.94% (19200), -1.68% (38400). All are inside 5%, but where it stops is not shown. XPBD welds that are under-solved are softer at COARSE steps, so this trend is not the usual welds' give. GUESS at the cause: a 12-piece rigid chain sits about 1% under the continuous beam, and the extra drop past 19200 Hz is unexplained. Not yet run: 76,800 Hz, and jointIters 24 against 96 at 19,200 Hz (run.mjs --steps 19200,38400,76800, and a copy with jointIters 96)",
+    "the crown: no branches or leaves, so no sail. A real sapling with a crown catches many times this wind, and that is how saplings really break. The shelf has 'green leaf' cloth, but no recipe joins a crown to a trunk",
+    "the root and soil: the root is a clamped weld into concrete. Root-plate tip-over, soil give and uprooting are not modelled",
+    "taper: a real trunk narrows toward its tip. This one is uniform and square (its I is 4.7% more than a round trunk of the same area, pi/3)",
+    "gusts, wind that changes with height, and the trunk's own damping (it rings with only what the engine gives it)",
+    "twist and crushing at the root, and grain defects such as knots and reaction wood"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "paperback card (the material test): a 1 m x 1 m sheet of 250 gsm paperback cover card laid flat on a scale pan and weighed",
+  "words": "paperback card paperback cover card cover stock cover board card stock cardstock card board-weight paper heavy paper softcover cover book cover paperback book cover 250 gsm 250 g/m2 grammage basis weight sheet of card weigh weighing scale pan material test paper card",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "One square metre of paperback cover card (the shelf's 'paperback card', 250 g/m2) lies flat and whole on the steel pan of a scale. The pan is a bench part standing on the concrete floor, 100 mm wider than the sheet on every side so no edge of the card touches anything else. Nothing pins, clamps or tapes the sheet. After it settles, the scale reads the mean push on the pan over a window and divides by g: the sheet should weigh its grammage times its area, 250 g. This is the only one of the three asks (weigh, drape from a rod, tear) the format can express today. The other two are GAPs, written out in the notes and in 'untested'.",
+  "size": {
+    "m": [
+      1,
+      0.0003,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m is the brief's sheet. The 0.3 mm caliper is a GUESS (paperback cover card of 250 gsm is commonly about 10-12 pt, 0.25-0.30 mm, RECALLED). It changes nothing in the weight: a fabric-form part weighs gsm x face, not density x volume"
+  },
+  "mass": {
+    "kg": 0.25,
+    "is": "SOURCED",
+    "src": "materials.mjs 'paperback card' (fabric form) 250 g/m2 x 1.000 m2 (shelf row as printed in 'The shelf today')"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded to the studio's 9.81"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT swept for this recipe: borrowed from the weigh kind's own minimum (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh-pine-cube's minimum is 2400 Hz). The first --sweep --pull must confirm or raise it before this label may change to OURS"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan (a load cell: weigh reads every push on it, every substep). A steel plate standing on the floor over its whole footprint. It is 1200 mm square, so the 1000 mm sheet sits 100 mm in from every edge: no flush same-width faces (FORMAT.md trap), and no corner of the card can reach the floor",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top face at y 20"
+      }
+    },
+    {
+      "name": "paperback card sheet",
+      "material": "paperback card",
+      "shape": "box",
+      "why": "one square metre of 250 gsm paperback cover card, lying flat and whole on the pan, held by nothing but its own weight",
+      "size": {
+        "mm": [
+          1000,
+          0.3,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m (the brief). The 0.3 mm thickness is a GUESS at the caliper of 250 gsm cover card (10-12 pt, RECALLED); the weight does not depend on it"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.15,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face exactly on the pan's top (y 20): touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "paperback card sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the sheet starts at rest on the pan, so there is little to settle"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over half a second"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe. No run has been made in this seat (this builder had no runner); the key is from the shelf row and arithmetic only",
+    "key": {
+      "g": 250,
+      "is": "SOURCED",
+      "src": "materials.mjs 'paperback card' 250 g/m2 (fabric form; the shelf row as printed in 'The shelf today') x the sheet's face 1.000 m x 1.000 m = 1.000 m2 -> 250.0 g. The pan should feel 0.250 kg x 9.81 m/s2 = 2.4525 N; weigh divides it back by g"
+    },
+    "how": "the scale's mean push over the window, divided by g, once nothing moves faster than the settle limit and nothing but the sheet touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the other weigh references (pine cube, clay ball, cotton) read 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs a fabric part as its g/m2 x its face, read from the SAME materials.mjs row the key uses. So this run checks the replay (the sheet settles on the pan, only the sheet pushes on it, nothing pins it, the push over g comes back to gsm x area at every frame rate and step), not that 250 g/m2 is right for real paperback card. The row's own source is whatever materials.mjs names for it; this builder did not re-read it"
+  },
+  "untested": [
+    "DRAPE: the brief's 'hung from a real rod it drapes under 9.81 without a pin' is NOT tested. A fabric-form part is one rigid box in the engine: it cannot bend, so laid over a rod it would balance or tip off as a flat plate, never drape. No test kind reads a drape, and 'hang' only takes a beam part along y (a rope) under a dead weight. GAP: a cloth body that bends (a chain of pieces with card's bending stiffness) and a drape test kind (e.g. a drape-coefficient read, the hang length of an overhang under its own weight). Card's bending stiffness is not on the shelf either",
+    "TEAR: the brief's 'pulled, it tears at its sourced strength' is NOT tested. There is no BREAK row for paperback card (no tensile strength, no tear strength, machine or cross direction), and a strength may not be invented to pass. GAP: a sourced tensile row (ISO 1924 / TAPPI T494 type, kN/m, both directions) and an Elmendorf tear row (ISO 1974), then a pull with the 'jaw' kind gripping a 15 mm strip",
+    "grain direction (machine vs cross direction): card is stiffer and stronger along its grain; the sheet has no grain here",
+    "moisture: paper and card gain weight with humidity (the conditioned 23 C / 50% RH of ISO 187, RECALLED); the run is at the studio's 20 C, with no humidity in the model",
+    "the caliper (0.3 mm) is a GUESS and does nothing in this test",
+    "the minimum substep (2400 Hz) is borrowed from weigh's reference, not found by this recipe's own sweep"
+  ]
+}

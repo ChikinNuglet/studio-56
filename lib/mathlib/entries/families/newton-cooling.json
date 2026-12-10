@@ -1,0 +1,35 @@
+{
+ "family": "newton-cooling",
+ "kind": "cell",
+ "about": "Newton's law of cooling, lumped: a body whose inside stays at one temperature loses heat to the air around it at a rate proportional to the difference: dT/dt = -(h A / (rho V c)) (T - T_air). Exact answer: T = T_air + (T0 - T_air) exp(-t / tau), tau = rho V c / (h A). Good while the Biot number h (V/A) / k is under about 0.1 (the inside stays even).",
+ "sources": {
+  "newton1701": {
+   "cite": "I. Newton (anonymous), \"Scala graduum caloris\", Philosophical Transactions of the Royal Society 22 (1701), 824-829",
+   "url": "https://doi.org/10.1098/rstl.1700.0082",
+   "tag": "RECALLED",
+   "record": "the law itself (the citation recalled, not re-read)"
+  },
+  "lumped": {
+   "cite": "the lumped-capacitance method, in any heat-transfer textbook (e.g. Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, ch. 5)",
+   "url": "",
+   "tag": "RECALLED",
+   "record": "the textbook form of the law and its Biot-number limit"
+  }
+ },
+ "time_unit": "s",
+ "params": [
+  "h",
+  "area",
+  "rho",
+  "vol",
+  "cp",
+  "Tair",
+  "T0"
+ ],
+ "state": {
+  "temp": "T0"
+ },
+ "ode": {
+  "temp": "-(h*area/(rho*vol*cp))*(temp - Tair)"
+ }
+}

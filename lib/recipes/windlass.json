@@ -1,0 +1,236 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "windlass: a well windlass, a 1 m oak barrel turned by an oak crank wheel, winding a hemp rope that lifts a steel bucket-weight off the floor",
+  "words": "windlass well windlass winch hand winch crank winch crank crank handle drum barrel axle wheel and axle wheel-and-axle hoist hoisting lift lifting rope winding wind up well bucket draw water mechanical advantage simple machine capstan (horizontal) roller hemp rope oak barrel",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.616,
+      1.308,
+      1.03
+    ],
+    "is": "OURS",
+    "src": "the turning set: wheel 600 mm + the 16 mm rope across x; axle 1000 mm up plus the wheel's 300 mm radius plus half the rope; barrel 1000 mm + wheel 30 mm along z"
+  },
+  "mass": {
+    "kg": 18.831,
+    "is": "OURS",
+    "src": "materials.mjs oak 720 kg/m3 x (barrel pi 0.075^2 x 1.0 = 0.0176715 m3 -> 12.7235 kg; wheel pi 0.3^2 x 0.03 = 0.0084823 m3 -> 6.1073 kg). The steel bucket-weight (7.85 kg) is the load, not the windlass"
+  },
+  "says": "A well windlass with its real 1 m barrel: an oak drum (150 mm across, 1000 mm long) on one axle line along z, 1000 mm above the concrete floor, with an oak crank wheel (600 mm across, 30 mm thick) glued with PVA to its end. The windlass kind turns the set on two steel shaft stubs in two bench posts it builds (frictionless bearings). A 16 mm hemp rope wound on the barrel hangs on its -x side down to a 100 mm steel cube standing for a full well bucket, resting on the floor. The crank is stood in for by a rope wound the other way on the crank wheel's +x side, going down to a pull ring that a testing machine's crosshead draws straight down at 20 mm/s: a hand that always pushes square to a 300 mm crank. The read is the hauling rope's tension once the bucket has risen 50 mm.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT by me (the builder could not run here). Picked a step above the coarsest so the sweep has room; the checker's --sweep sets it: if 2400 fails, raise to the coarsest step that holds and relabel OURS with that sweep named"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "barrel",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "z",
+      "grain": "z",
+      "why": "the windlass drum: a turned oak log, grain along its length as a real barrel; 1 m long between the posts, the real size of a well windlass",
+      "size": {
+        "mm": [
+          150,
+          150,
+          1000
+        ],
+        "is": "OURS",
+        "src": "a well windlass barrel about 6 in across and 1 m long (RECALLED as typical; our choice)"
+      },
+      "at": {
+        "mm": [
+          0,
+          1000,
+          0
+        ],
+        "is": "OURS",
+        "src": "axle line 1000 mm above the floor, along z from -500 to +500"
+      }
+    },
+    {
+      "name": "crank wheel",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "z",
+      "grain": "x",
+      "why": "stands in for the crank: a 600 mm oak wheel on the barrel's end, so the hauling rope works at the crank's 300 mm radius (the kind hauls with a rope off a wheel, it has no crank and hand)",
+      "size": {
+        "mm": [
+          600,
+          600,
+          30
+        ],
+        "is": "OURS",
+        "src": "crank radius 300 mm (RECALLED: a hand crank is about a foot long), 30 mm thick oak"
+      },
+      "at": {
+        "mm": [
+          0,
+          1000,
+          515
+        ],
+        "is": "OURS",
+        "src": "its face touching the barrel's +z end (z 500 to 530)"
+      }
+    },
+    {
+      "name": "bucket weight",
+      "material": "steel",
+      "shape": "box",
+      "why": "a steel cube standing for a full well bucket (about 8 L of water): only shelf materials, and a cube has a sourced density and a flat bottom to rest on the floor",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "0.001 m3 x 7850 kg/m3 = 7.85 kg"
+      },
+      "at": {
+        "mm": [
+          -83,
+          50,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the floor, its centre under the barrel rope: axle x 0 minus (barrel radius 75 + half the rope 8) = -83 (if the kind says another x, use its number: the key does not change), z 0 the barrel's middle"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "between": [
+        "barrel",
+        "crank wheel"
+      ],
+      "at": {
+        "mm": [
+          0,
+          1000,
+          500
+        ],
+        "is": "OURS",
+        "src": "the barrel's +z end face, where the wheel sits"
+      },
+      "normal": "+z",
+      "along": "+x",
+      "face": {
+        "mm": [
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "a 100 mm square inside the 150 mm end circle (diagonal 141 mm)"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS",
+        "src": "under the wheel's 30 mm thickness across the line (round 3 cap)"
+      }
+    }
+  ],
+  "test": {
+    "kind": "windlass",
+    "drum": "barrel",
+    "wheel": "crank wheel",
+    "weight": "bucket weight",
+    "loadSide": "-x",
+    "rope": {
+      "material": "hemp rope",
+      "d": {
+        "mm": 16,
+        "is": "OURS",
+        "src": "a well rope; 16 mm is on the FAO hemp table (breaking.mjs hemp rope (16mm), ft 70.7 MPa: about 14.2 kN, 184 x the load)"
+      }
+    },
+    "ringY": {
+      "mm": 400,
+      "is": "OURS",
+      "src": "300 mm below the wheel's bottom (700); it travels 50 x 308/83 = 185.5 mm down to about 214 mm, still above the floor"
+    },
+    "shaft": {
+      "mm": 25,
+      "is": "OURS",
+      "src": "a 25 mm steel stub each end; shears at 0.6 fu A, about 118 kN with A36, far past anything here"
+    },
+    "speed": {
+      "mm/s": 20,
+      "is": "OURS",
+      "src": "slow: the bucket rises 20 x 83/308 = 5.39 mm/s, a quasi-static haul"
+    },
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "cell": {
+      "N/mm": 1000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell, softer than the 10000 of the beam rigs because the load is only 21 N"
+    },
+    "until": {
+      "s": 14,
+      "is": "OURS",
+      "src": "rope take-up plus 50 / 5.39 = 9.3 s of rise, with room"
+    },
+    "rise": {
+      "mm": 50,
+      "is": "OURS",
+      "src": "the bucket off the floor by 50 mm: clear of it, and the ring still above the floor"
+    }
+  },
+  "answer": {
+    "written": "Dec 4 2026, the builder (windlass), BEFORE any run, by hand from the law of the wheel and axle",
+    "key": {
+      "N": 20.752,
+      "is": "SOURCED",
+      "src": "F = W (r_d + d/2) / (r_w + d/2): moments about the frictionless axle at steady speed (the law of the wheel and axle, any statics text; Archimedes' law of the lever). W = 7.85 kg (materials.mjs steel 7850 kg/m3 x 0.001 m3) x 9.81 = 77.0085 N; rope centreline radii: barrel 75 + 8 = 83 mm, crank wheel 300 + 8 = 308 mm (the kind's rope runs on the rope's centre line: the kept reference windlass-pine-wheel-and-axle.json keys 6.9692 N = 4.0192 kg x 9.81 x 36.5/206.5, which only fits r + d/2). F = 77.0085 x 83 / 308 = 20.752 N. Mechanical advantage 3.71."
+    },
+    "how": "the ring is drawn down, the rope takes up, the bucket lifts off the floor and rises at 5.39 mm/s; at 50 mm of rise the hauling rope carries W x 83/308 = 20.75 N (mean of 20 ms; crosshead + ring weight agreeing within 2%)",
+    "tolerance": {
+      "share": 0.03,
+      "is": "OURS",
+      "src": "under the 5% cap; the kept reference reads with 0.14% spread"
+    },
+    "independent": false,
+    "notIndependent": "the lever law is not in the engine (it has bodies, a frictionless pair of bearings and one rope tension; the 3.71 comes out of their balance), but the bucket's mass is the same materials.mjs steel density the engine weighs it by, and the rope's working radius (r + d/2) is the kind's own rope geometry, inferred from the kept reference's key rather than read in testkinds-machines.mjs"
+  },
+  "untested": [
+    "a real CRANK: the hand is a rope pulling straight down off a 300 mm wheel, always square to the arm. A real crank handle is pushed at a changing angle round the turn, so the effort swings from about W r_d/r_w up to far more where the hand pushes along the arm; the format has no crank-and-hand machine (a GAP, said plainly, not faked)",
+    "bearing friction: the kind's bearings are frictionless; a real wooden windlass in iron straps loses a few percent there",
+    "the rope's own stiffness and weight as it winds on and the barrel's rope layer growing with turns (50 mm of rise is a tenth of a turn: one layer)",
+    "the rope's stretch (the kind's rope is inextensible), and the break of the rope (14.2 kN), the stubs (about 118 kN) and the glue line (6.4 N m against a 100 x 100 mm PVA line): none is reached",
+    "letting the load down (the pawl and ratchet a real windlass has to hold the bucket) is not built",
+    "the posts and frame are the kind's bench posts, not the recipe's own timber frame"
+  ]
+}

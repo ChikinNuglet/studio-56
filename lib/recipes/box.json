@@ -1,0 +1,614 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "box: a nailed pine box, carried by its two end boards, holding a 20 kg steel block on its bottom with every corner closed",
+  "words": "box wooden box wood box pine box nailed box crate wooden crate packing crate storage box toy box tool box apple box chest bin tray carton corner corners butt joint butt-jointed nailed corners box bottom nailed bottom holds weight carry carrying handles pine boards 1x boards nails 8d nail joint recipe",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.4,
+      0.25,
+      0.3
+    ],
+    "is": "OURS",
+    "src": "outside size: 400 long (x), 250 high (y), 300 deep (z); the brief's 0.4 m is its longest side"
+  },
+  "mass": {
+    "kg": 4.51,
+    "is": "SOURCED",
+    "src": "pine 571 kg/m3 (materials.mjs, shelf row) x the five boards' volumes: 2 x 1.03282 (long walls) + 2 x 0.71061 (end walls) + 1.02328 (bottom) = 4.51015 kg; nails weigh nothing in the sim (joints)"
+  },
+  "says": "Five pine boards 19 mm thick (3/4 in) make a butt-jointed box. Two long walls (400 x 238) are nailed across the ends of two end walls (262 x 250) with three 8d nails at each corner, driven through the long wall into the end wall's end grain. The bottom (360 x 262) is set INSIDE the walls, 20 mm above the long walls' lower edge, and nailed through the two long walls into its own long edges, four nails a side; it stands 1 mm clear of each end wall. The box stands on the concrete floor on its two END walls only; the long walls end 10 mm above the floor. That is how a box hangs when it is carried by its end handles: a 20 kg steel block set on the bottom goes through the eight bottom nails into the long walls, through the twelve corner nails into the end walls, and down the end walls to the floor. Nothing else holds it. The sit test reads each end wall's push on the floor while the load is held, and the event fails if a nail lets go, a board moves 1 mm, the bottom tilts 1 deg, or anything but the two end walls carries the weight.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "not swept by the builder (no runner in this seat). A 20 kg block on 1 kg boards held by 20 stiff nail joints is the light-body-between-stiff-holds trap; the pegged stool needed 9600 Hz for tip. The checker must sweep it"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT a sweep result: a guess from the pegged stool's 9600 Hz minimum (FORMAT.md, tip of a build). run.mjs --sweep will say whether it holds; if it does not, raise it to the coarsest step that does and relabel it OURS with the sweep named"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 96,
+      "is": "GUESS",
+      "src": "four times the 24 default: twenty nail joints, a heavy block on light boards (stitch needed 384, the peg socket 384). Compare 96 against 384 passes as well as steps before trusting a pass"
+    }
+  },
+  "parts": [
+    {
+      "name": "front wall",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a long side of the box, grain along its length as a board is cut; it runs the full 400 mm and covers the end walls' ends. It stops 10 mm above the floor: the box is carried by its end boards",
+      "size": {
+        "mm": [
+          400,
+          238,
+          19
+        ],
+        "is": "OURS",
+        "src": "19 mm = a dressed 1x board (3/4 in, PS 20, RECALLED); 238 tall, 2 mm below the end walls' tops so no two faces meet exactly as wide and flush (FORMAT.md trap)"
+      },
+      "at": {
+        "mm": [
+          0,
+          129,
+          -140.5
+        ],
+        "is": "OURS",
+        "src": "x -200..200, y 10..248, z -150..-131"
+      }
+    },
+    {
+      "name": "back wall",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the other long side, the same board",
+      "size": {
+        "mm": [
+          400,
+          238,
+          19
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          129,
+          140.5
+        ],
+        "is": "OURS",
+        "src": "x -200..200, y 10..248, z 131..150"
+      }
+    },
+    {
+      "name": "left end wall",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "an end of the box, between the long walls, grain running across the box (horizontal, as a box end is cut); it stands on the floor and carries the box (where a hand would hold it)",
+      "size": {
+        "mm": [
+          19,
+          250,
+          262
+        ],
+        "is": "OURS",
+        "src": "262 = 300 outside less two 19 mm long walls"
+      },
+      "at": {
+        "mm": [
+          -190.5,
+          125,
+          0
+        ],
+        "is": "OURS",
+        "src": "x -200..-181, y 0..250 (on the floor), z -131..131"
+      }
+    },
+    {
+      "name": "right end wall",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "the other end, the same board",
+      "size": {
+        "mm": [
+          19,
+          250,
+          262
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          190.5,
+          125,
+          0
+        ],
+        "is": "OURS",
+        "src": "x 181..200, y 0..250, z -131..131"
+      }
+    },
+    {
+      "name": "bottom",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the box's bottom, set inside the walls and nailed through the long walls into its long edges; 1 mm short of each end wall (room for the wood to move, and no flush face as wide as the end wall's)",
+      "size": {
+        "mm": [
+          360,
+          19,
+          262
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          29.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "x -180..180, y 20..39 (20 mm above the floor, 10 mm above the long walls' lower edge), z -131..131 (touching both long walls)"
+      }
+    },
+    {
+      "name": "steel block",
+      "material": "steel",
+      "shape": "box",
+      "why": "the 20 kg load: a low, wide steel block set flat on the bottom (a tall weight rocks: FORMAT.md trap), clear of every wall",
+      "size": {
+        "mm": [
+          300,
+          34,
+          250
+        ],
+        "is": "OURS",
+        "src": "0.300 x 0.034 x 0.250 m x 7850 kg/m3 (materials.mjs steel) = 20.0175 kg"
+      },
+      "at": {
+        "mm": [
+          0,
+          56,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the bottom board's top (y 39); 31 mm clear of each end wall, 6 mm of each long wall"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "nail",
+      "name": "front-left corner, low",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "left end wall"
+      ],
+      "at": {
+        "mm": [
+          -190.5,
+          40,
+          -131
+        ],
+        "is": "OURS",
+        "src": "through the front wall 9.5 mm from its end, into the middle of the end wall's 19 mm end grain"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "front-left corner, middle",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "left end wall"
+      ],
+      "at": {
+        "mm": [
+          -190.5,
+          129,
+          -131
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "front-left corner, high",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "left end wall"
+      ],
+      "at": {
+        "mm": [
+          -190.5,
+          218,
+          -131
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "front-right corner, low",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "right end wall"
+      ],
+      "at": {
+        "mm": [
+          190.5,
+          40,
+          -131
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "front-right corner, middle",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "right end wall"
+      ],
+      "at": {
+        "mm": [
+          190.5,
+          129,
+          -131
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "front-right corner, high",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "right end wall"
+      ],
+      "at": {
+        "mm": [
+          190.5,
+          218,
+          -131
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "back-left corner, low",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "left end wall"
+      ],
+      "at": {
+        "mm": [
+          -190.5,
+          40,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "back-left corner, middle",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "left end wall"
+      ],
+      "at": {
+        "mm": [
+          -190.5,
+          129,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "back-left corner, high",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "left end wall"
+      ],
+      "at": {
+        "mm": [
+          -190.5,
+          218,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "back-right corner, low",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "right end wall"
+      ],
+      "at": {
+        "mm": [
+          190.5,
+          40,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "back-right corner, middle",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "right end wall"
+      ],
+      "at": {
+        "mm": [
+          190.5,
+          129,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "back-right corner, high",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "right end wall"
+      ],
+      "at": {
+        "mm": [
+          190.5,
+          218,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "bottom, front 1",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "bottom"
+      ],
+      "at": {
+        "mm": [
+          -135,
+          29.5,
+          -131
+        ],
+        "is": "OURS",
+        "src": "through the front wall 19.5 mm above its lower edge, into the middle of the bottom's 19 mm edge (side grain)"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "bottom, front 2",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "bottom"
+      ],
+      "at": {
+        "mm": [
+          -45,
+          29.5,
+          -131
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "bottom, front 3",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "bottom"
+      ],
+      "at": {
+        "mm": [
+          45,
+          29.5,
+          -131
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "bottom, front 4",
+      "size": "8d nail",
+      "between": [
+        "front wall",
+        "bottom"
+      ],
+      "at": {
+        "mm": [
+          135,
+          29.5,
+          -131
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "name": "bottom, back 1",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "bottom"
+      ],
+      "at": {
+        "mm": [
+          -135,
+          29.5,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "bottom, back 2",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "bottom"
+      ],
+      "at": {
+        "mm": [
+          -45,
+          29.5,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "bottom, back 3",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "bottom"
+      ],
+      "at": {
+        "mm": [
+          45,
+          29.5,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "name": "bottom, back 4",
+      "size": "8d nail",
+      "between": [
+        "back wall",
+        "bottom"
+      ],
+      "at": {
+        "mm": [
+          135,
+          29.5,
+          131
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "steel block",
+    "seat": "bottom",
+    "legs": [
+      "left end wall",
+      "right end wall"
+    ],
+    "build": [
+      "front wall",
+      "back wall",
+      "left end wall",
+      "right end wall",
+      "bottom"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the settle before the read"
+    },
+    "hold": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "held 1.5 s; sit reads the last 0.2 s"
+    }
+  },
+  "answer": {
+    "written": "the builder, BEFORE any run of this recipe (it has not been run in this seat at all), from the shelf densities and the sit event's own rule",
+    "key": {
+      "N": 120.308,
+      "is": "SOURCED",
+      "src": "the mean push of the two end walls on the floor = the whole load / 2. Box 4.51015 kg (pine 571 kg/m3, materials.mjs, x the boards' volumes) + steel block 20.0175 kg (steel 7850 kg/m3, materials.mjs, x 0.3 x 0.034 x 0.25 m) = 24.52765 kg; x 9.81 = 240.616 N; / 2 legs = 120.308 N a leg"
+    },
+    "how": "the box stands on its two end walls; the block's weight goes down the eight bottom nails into the long walls, across the twelve corner nails into the end walls, and down to the floor. Each end wall pushes about 120 N (the split between the two may lean either way a little; the mean is keyed). Nothing lets go, no board moves 1 mm, the bottom stays level: the box holds 20 kg and its corners stay closed. For scale (not keyed): each bottom nail carries (20.0175 + 1.0233) kg x 9.81 / 8 = 25.8 N sideways, each corner nail (120.31 - 6.97) / 6 = 18.9 N; an 8d common nail in a 3/4 in pine side member holds roughly 300-400 N sideways (NDS yield modes, RECALLED, not re-read), about 15x more",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "sit itself needs the legs to carry the whole build within 2%"
+    },
+    "independent": false,
+    "notIndependent": "as FORMAT.md says of every sit: if the event happens (the two legs carry the whole build within 2% and nothing else holds it), their mean IS the build's weight over two, so the key is bookkeeping, not physics. What this recipe really tests is the event: the twenty nails hold the 20 kg without letting go, no board drifts 1 mm (a corner opening would move a wall), the bottom stays level, and nothing but the two end walls touches the floor"
+  },
+  "untested": [
+    "the nails' SIDEWAYS hold. Every nail here is loaded sideways (shear), none along its line. FORMAT.md's nail row says a nail is 'held sideways' with no limit; if that is still true on the shelf, the audit lists twenty unlimited joints, the VERDICT reads FAIL 'joints with no limit in some direction', and this recipe CANNOT pass until the nail gets a lateral limit (as the screw has: EC5 (8.6) Johansen). That is a shelf GAP, not something to fake: swapping to screws would build a different box than the brief's",
+    "the corner GAP itself is not read: 'corners stay closed' rests on sit's own clauses (no leg moves 1 mm, the seat stays level, nothing breaks). A long wall could in principle rotate about its corner nails under that limit and nobody would measure the opening",
+    "a nail SPLITTING the board: the corner nails sit 9.5 mm from the long wall's end and in the end wall's end grain, the bottom nails 9.5 mm from each face of a 19 mm edge. Real boxes split there; splitting is not modelled",
+    "carrying it: the lift, the swing, setting it down hard, a drop. Only a still hold on the floor is tested",
+    "a load on the bottom's middle bending it: the bottom is one rigid piece, not a beam (pine, 360 mm span, 19 mm: about 1 mm of sag under 196 N spread, not read)",
+    "racking (pushing the top sideways) and a load on the rim: not run",
+    "the long walls standing 10 mm off the floor and 2 mm short of the end walls' tops are test geometry (the carried case, and the flush-faces trap); a box sitting on all four walls loads its corners far less",
+    "knots, moisture, nails driven crooked or set short: the boards are clear pine at 12%, the nails perfect"
+  ]
+}

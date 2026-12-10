@@ -1,0 +1,686 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "crate, bottom of a stack of three: a nailed pine slat crate with a board lid, carrying the two loaded crates above it",
+  "words": "crate crates wooden crate wood crate slatted crate slat crate pine crate nailed crate fruit crate apple crate produce crate vegetable crate packing crate shipping crate lug box wooden box storage crate stack stacked stacking stack of crates crate stack three high loaded crate full crate end board side slat bottom slat lid nails nailed",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A pine crate 500 x 300 x 286 mm, built the way a fruit crate is: two solid end boards (19 mm, grain across), three bottom slats nailed up into the end boards' bottom edges, two side slats a side nailed into the end boards' edges, and a one-board lid nailed down onto the end boards' tops. It stands on its bottom slats on the concrete floor. On its lid sits a low steel block with the mass of the two loaded crates that would be stacked above it (2 x (6.34 kg crate + 16 kg of fruit)). The load goes lid, end boards, bottom slats, floor. The sit test holds it there and checks that the three bottom slats carry the whole stack to the floor, nothing else holds it, no nail lets go, nothing slides and the lid stays level.",
+  "size": {
+    "m": [
+      0.5,
+      0.3,
+      0.286
+    ],
+    "is": "OURS",
+    "src": "500 long (x), 300 tall (y), 286 deep (z): a 1x12 board's width, the lid"
+  },
+  "mass": {
+    "kg": 6.341,
+    "is": "SOURCED",
+    "src": "pine 571 kg/m3 (materials.mjs) x the parts' volumes: bottom slats 3 x 0.48278, end boards 2 x 0.70492, side slats 4 x 0.48278, lid 1.55141 = 6.3407 kg (nails not counted: they are not bodies)"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT: the builder could not run run.mjs in this seat. 9600 is chosen because light pine pieces (0.48 kg slats) sit under a 44.7 kg block, the slow-converging case in the traps. The sweep must replace this with what it finds, or the recipe is not kept."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 96,
+      "is": "GUESS",
+      "src": "raised from 24: eighteen nails on 0.5-0.7 kg pieces under a 29:1 heavier lid load (trap: light bodies between stiff holds read soft). To be checked by comparing passes as well as steps"
+    }
+  },
+  "parts": [
+    {
+      "name": "bottom slat front",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "one of three bottom slats, a 1x4 lying flat on the floor; the end boards stand on it",
+      "size": {
+        "mm": [
+          500,
+          19,
+          89
+        ],
+        "is": "SOURCED",
+        "src": "1x4 dressed 3/4 x 3 1/2 in = 19 x 89 mm (American Softwood Lumber Standard PS 20, RECALLED); 500 long OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          9.5,
+          -98.5
+        ],
+        "is": "OURS",
+        "src": "on the floor; z -143..-54"
+      }
+    },
+    {
+      "name": "bottom slat middle",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the middle bottom slat",
+      "size": {
+        "mm": [
+          500,
+          19,
+          89
+        ],
+        "is": "SOURCED",
+        "src": "1x4 dressed (PS 20, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          9.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "on the floor; 9.5 mm gaps to the outer slats"
+      }
+    },
+    {
+      "name": "bottom slat back",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the back bottom slat",
+      "size": {
+        "mm": [
+          500,
+          19,
+          89
+        ],
+        "is": "SOURCED",
+        "src": "1x4 dressed (PS 20, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          9.5,
+          98.5
+        ],
+        "is": "OURS",
+        "src": "on the floor; z 54..143"
+      }
+    },
+    {
+      "name": "end board left",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "a solid end board, grain running across the crate as a real board is cut; it carries the stack down onto the bottom slats",
+      "size": {
+        "mm": [
+          19,
+          262,
+          248
+        ],
+        "is": "OURS",
+        "src": "19 mm stock; 262 tall = 300 less the lid and the bottom slats; 248 deep = 286 less the two side slats"
+      },
+      "at": {
+        "mm": [
+          -240.5,
+          150,
+          0
+        ],
+        "is": "OURS",
+        "src": "standing on all three bottom slats, outer face flush with the slat ends at x -250"
+      }
+    },
+    {
+      "name": "end board right",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "the other end board",
+      "size": {
+        "mm": [
+          19,
+          262,
+          248
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          240.5,
+          150,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "side slat front low",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a 1x4 side slat on edge, nailed to the end boards' front edges; it hangs on its nails 1 mm clear of the bottom slat",
+      "size": {
+        "mm": [
+          500,
+          89,
+          19
+        ],
+        "is": "SOURCED",
+        "src": "1x4 dressed (PS 20, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          64.5,
+          -133.5
+        ],
+        "is": "OURS",
+        "src": "y 20..109, z -143..-124, touching the end boards' edges"
+      }
+    },
+    {
+      "name": "side slat front high",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the upper front slat, its top 2 mm under the lid so the lid bears on the end boards only",
+      "size": {
+        "mm": [
+          500,
+          89,
+          19
+        ],
+        "is": "SOURCED",
+        "src": "1x4 dressed (PS 20, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          234.5,
+          -133.5
+        ],
+        "is": "OURS",
+        "src": "y 190..279"
+      }
+    },
+    {
+      "name": "side slat back low",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the lower back slat",
+      "size": {
+        "mm": [
+          500,
+          89,
+          19
+        ],
+        "is": "SOURCED",
+        "src": "1x4 dressed (PS 20, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          64.5,
+          133.5
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "side slat back high",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the upper back slat",
+      "size": {
+        "mm": [
+          500,
+          89,
+          19
+        ],
+        "is": "SOURCED",
+        "src": "1x4 dressed (PS 20, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          234.5,
+          133.5
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "lid",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a one-board lid (a 1x12), nailed down onto the end boards' tops; the crate above stands on it. One board, not slats, because the sit test needs the load on ONE seat part (see notes)",
+      "size": {
+        "mm": [
+          500,
+          19,
+          286
+        ],
+        "is": "SOURCED",
+        "src": "1x12 dressed 3/4 x 11 1/4 in = 19 x 286 mm (PS 20, RECALLED); 500 long OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          290.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 281..300, resting on the end boards"
+      }
+    },
+    {
+      "name": "two loaded crates above",
+      "material": "steel",
+      "shape": "box",
+      "why": "a low wide steel block standing in for the two crates stacked on this one, each 6.34 kg of crate and 16 kg of fruit: 2 x 22.34 = 44.68 kg wanted; this block weighs 44.688 kg. Low and wide (trap: a tall weight rocks)",
+      "size": {
+        "mm": [
+          400,
+          59.3,
+          240
+        ],
+        "is": "OURS",
+        "src": "sized so 7850 kg/m3 x 0.4 x 0.0593 x 0.24 m = 44.688 kg; the 16 kg of fruit a crate is a GUESS (a bushel of apples about 42 lb, RECALLED; this crate holds about 0.85 bushel)"
+      },
+      "at": {
+        "mm": [
+          0,
+          329.65,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the lid, bottom on the lid top at y 300"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "bottom slat front",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          19,
+          -98.5
+        ],
+        "is": "OURS"
+      },
+      "driven": "+y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "bottom slat front",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          19,
+          -98.5
+        ],
+        "is": "OURS"
+      },
+      "driven": "+y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "bottom slat middle",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          19,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "+y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "bottom slat middle",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          19,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "+y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "bottom slat back",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          19,
+          98.5
+        ],
+        "is": "OURS"
+      },
+      "driven": "+y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "bottom slat back",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          19,
+          98.5
+        ],
+        "is": "OURS"
+      },
+      "driven": "+y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "side slat front low",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          64.5,
+          -124
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "side slat front low",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          64.5,
+          -124
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "side slat front high",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          234.5,
+          -124
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "side slat front high",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          234.5,
+          -124
+        ],
+        "is": "OURS"
+      },
+      "driven": "+z"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "side slat back low",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          64.5,
+          124
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "side slat back low",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          64.5,
+          124
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "side slat back high",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          234.5,
+          124
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "side slat back high",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          234.5,
+          124
+        ],
+        "is": "OURS"
+      },
+      "driven": "-z"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "lid",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          281,
+          -80
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "lid",
+        "end board left"
+      ],
+      "at": {
+        "mm": [
+          -240.5,
+          281,
+          80
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "lid",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          281,
+          -80
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "lid",
+        "end board right"
+      ],
+      "at": {
+        "mm": [
+          240.5,
+          281,
+          80
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "two loaded crates above",
+    "seat": "lid",
+    "legs": [
+      "bottom slat front",
+      "bottom slat middle",
+      "bottom slat back"
+    ],
+    "build": [
+      "bottom slat front",
+      "bottom slat middle",
+      "bottom slat back",
+      "end board left",
+      "end board right",
+      "side slat front low",
+      "side slat front high",
+      "side slat back low",
+      "side slat back high",
+      "lid"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle: the block and the crate come to rest on the floor"
+    },
+    "hold": {
+      "s": 1,
+      "is": "OURS",
+      "src": "the legs are read over the last 0.2 s of it"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run: no run of this recipe has been made by me",
+    "key": {
+      "N": 166.865,
+      "is": "SOURCED",
+      "src": "the shelf's densities (materials.mjs: pine 571, steel 7850 kg/m3) x the parts' sizes, g 9.81: crate 6.3407 kg + block 44.6885 kg = 51.0292 kg; x 9.81 = 500.596 N; over 3 bottom slats = 166.865 N a slat (the mean: how three slats share on a rigid floor is indeterminate)"
+    },
+    "how": "the stack's weight goes lid -> end boards -> bottom slats -> floor; the three slats' floor pushes, averaged, are a third of the whole weight, with every nail holding, nothing sliding, the lid level",
+    "tolerance": {
+      "share": 0.03,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the key is bookkeeping forced by the sit event (if the legs carry the whole build within 2%, their mean is a third of it). What this run really tests is that the crate stands under two loaded crates with nothing else holding it and nothing giving; it does not test how much stack the crate could take."
+  },
+  "untested": [
+    "how high a stack it takes before something gives: nothing here is pushed to failure. By hand from the shelf, the first limit on the straight-down load is the end boards' bottom edges crushing across the grain (fc90 5.4 MPa x 2 x 19 x 229 mm = 47 kN, about 200 loaded crates): a real stack goes over sideways long before that",
+    "the stack racking or leaning sideways (the real way crate stacks fail): no sideways load is applied",
+    "nail strength: the nails carry only the side slats' own weight sideways; neither withdrawal nor lateral slip is reached or keyed (their numbers are in fasteners.mjs, not in this run's shelf list)",
+    "the side slats are nailed into the end boards' edges ALONG the end boards' grain (end grain): the engine halves that grip by an unsourced factor; and a nail 9.5 mm from both faces of a 19 mm board would split a real board, which is not modelled",
+    "this crate's own fruit: it would rest on the bottom slats, which rest on the floor; not built (sit allows one weight)",
+    "the crate above as a real crate: it is a steel block of the same mass, bearing on the lid over 400 x 240 mm, not on its own bottom slats",
+    "the lid bending (a rigid box here; by hand 1.8 MPa against MOR 88.3 MPa) and the bottom slats bending (they lie flat on the floor: none)"
+  ]
+}

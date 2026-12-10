@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "cork, the material test: a 100 mm cube of cork set on a scale and weighed (the bend and break half is a shelf GAP: cork has no E and no BREAK row)",
+  "words": "cork cork block cork cube corkwood cork bark cork oak bark Quercus suber wine cork bottle cork stopper bung cork stopper corkboard cork board pinboard notice board cork tile cork sheet cork mat coaster float light wood bark material test weigh weight density how heavy is cork",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's cube: 100 mm a side, one litre"
+  },
+  "mass": {
+    "kg": 0.225,
+    "is": "SOURCED",
+    "src": "materials.mjs cork row 225 kg/m3, as printed in 'The shelf today' at this run's start, x 0.001 m3 (the row's own source not re-read by this builder)"
+  },
+  "says": "A 100 mm cube of cork is set on the pan of a scale: a steel pan standing on the concrete floor, the shop's load cell, reading every push on it every substep. Nothing else touches the pan or the cube. The cube settles, and the scale's mean push over the read window, divided by g, is its mass. The second half of the material test (a 1 m cork beam bent by E and broken at its modulus of rupture) is NOT built: the shelf has no E for cork and no cork row in breaking.mjs BREAK, and no strength may be invented to pass. See the notes.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the weigh kind's minimum (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh-pine-cube.json holds at 2400). NOT yet found by this recipe's own step sweep: the builder could not run run.mjs in this seat. The checker must run --sweep --pull; if 2400 does not hold for a 225 g cube, raise it to the coarsest step that does and say so"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, under the pan"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale: a steel pan standing on the floor over its whole footprint. As a bench part it is the load cell the weigh kind reads (every push on it, every substep). 300 mm wide so the 100 mm cube sits well inside it (no flush-edge contact, FORMAT trap)",
+      "size": {
+        "mm": [
+          300,
+          20,
+          300
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "cork cube",
+      "material": "cork",
+      "shape": "box",
+      "why": "the thing weighed: one litre of cork, no grain named (cork is bark cells, not a grained timber; the weigh does not read grain)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: its bottom face on the pan's top face at y 20 (touching, not inside), centred"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "cork cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the cube starts at rest touching the pan, it only has to stop ringing"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the read: the mean push on the pan over half a second, once nothing moves faster than the settle limit"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room for the window to start late if the cube is still settling"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (cork material test), BEFORE any run of this recipe, from the shelf row printed at this run's start",
+    "key": {
+      "g": 225,
+      "is": "SOURCED",
+      "src": "m = rho x V = 225 kg/m3 (materials.mjs cork, as printed in 'The shelf today') x (0.1 m)^3 = 0.225 kg = 225.0 g"
+    },
+    "how": "the cube settles on the pan; the pan's mean push over the window, / g, reads 225 g. Nothing but the cube touches the pan, nothing joins the cube to anything",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine cube reference read 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube by the same materials.mjs density the key uses (225 kg/m3), so this checks the replay (the cube settles, the pan carries all of it, nothing else holds or touches it, the scale reads every substep), not that 225 kg/m3 is the right density for cork. Real cork runs roughly 120-240 kg/m3 by kind (natural bark vs agglomerated; RECALLED, not re-read)"
+  },
+  "untested": [
+    "BENDING: a 1 m cork beam on two supports bending by E. NOT BUILT: materials.mjs has no E for cork and breaking.mjs has no cork row, so the bend kind has nothing to key from and nothing to build the welds from. A shelf GAP, not a pass",
+    "BREAKING at the modulus of rupture: NOT BUILT, same gap (no cork MOR on the shelf). No strength was invented",
+    "CRUSHING: cork's real behaviour under a press is a long soft crush with almost no sideways bulge (Poisson's ratio near zero, RECALLED); no row, no kind for it, not tested",
+    "cork's spring-back (why it seals a bottle), its moisture, and the difference between natural and agglomerated cork: not tested",
+    "the density itself: the weigh reads the shelf's own number back (circular, see notIndependent)"
+  ]
+}

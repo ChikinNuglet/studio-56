@@ -9,7 +9,7 @@ new material is then tested as ONE change from clay, with a lump of clay beside 
 Plastilina No. 1) must leave a dent 22-28 mm deep that stays (NIJ Standard 0101.06, the body-armour clay calibration the US Army also
 uses; the Army's own write-up of a 1,452-drop study found the centre dent stays near 25 mm).
 
-**The studio's result:** the workshop's `lib/stock/control/clay-control-test.mjs` presses the ball slowly into a 16 x 10 x 16 cm block of
+**The studio's result:** `node lib/stock/control/clay-control-test.mjs` presses the ball slowly into a 16 x 10 x 16 cm block of
 studio clay, records the push-back, and finds the depth where the work the clay has absorbed equals the drop's energy m g (h + depth).
 With the measured clay setting (`STOCK.dent(clay, { real: 'modelling clay' })`) the dent is 25.8 mm and it stays after the ball lifts.
 

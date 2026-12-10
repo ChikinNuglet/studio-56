@@ -1,0 +1,256 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 2,
+  "name": "peg joint: two pine pieces joined by an oak dowel in drilled holes, pulled apart",
+  "words": "peg pegged dowel dowelled doweled dowel joint dowel pin wooden pin treenail trenail trunnel oak dowel drilled hole blind hole press fit friction fit dry fit unglued pine board block wood joint withdrawal pull out pulled apart joint recipe",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A pine board lies across two bench horses. A pine block hangs under its middle, held only by one 10 mm (northern red) oak dowel: 15 mm up into a blind hole drilled in the board's underside, 25 mm down into a blind hole in the block's top, each hole 0.05 mm smaller than the dowel (a snug fit, tapped home dry, no glue). The testing machine grips the block's bottom and pulls straight down until the dowel comes out of whichever hole grips less.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "step sweep Dec 1 round 2 (60 Hz frames, after the dowel's two holes were solved as one): 600 / 1200 / 2400 / 4800 / 9600 / 19200 Hz peak 595.1 / 595.3 / 596.8 / 597.9 / 601.3 / 598.4 N and out of the board at 1.787 / 1.782 / 1.781 / 1.781 / 1.781 / 1.781 s; below 2400 the load rises soft (peak at 0.81 / 0.43 s instead of ~0.31). What still changes with the step is the shape AFTER the peak: at 2400-4800 a smooth fall at the kinetic grip, at 19200 the block chatters on the load cell (stick-slip: the 1 kg block on the 10 kN/mm cell rings at ~2 ms, which a coarse step damps out and a fine one does not; the rig has no load-train damping on the shelf). See untested."
+    }
+  },
+  "parts": [
+    {
+      "name": "left horse",
+      "kind": "bench",
+      "material": "pine",
+      "shape": "box",
+      "why": "a bench horse (sawhorse): ground the board rests on",
+      "size": {
+        "mm": [
+          60,
+          200,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -150,
+          -100,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "right horse",
+      "kind": "bench",
+      "material": "pine",
+      "shape": "box",
+      "why": "the other horse",
+      "size": {
+        "mm": [
+          60,
+          200,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          150,
+          -100,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "board",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "size": {
+        "mm": [
+          400,
+          19,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          9.5,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "block",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "size": {
+        "mm": [
+          200,
+          100,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          -50,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "dowel",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "a 10 mm oak dowel, 40 mm long: 15 mm in the board, 25 mm in the block",
+      "size": {
+        "mm": [
+          10,
+          40,
+          10
+        ],
+        "is": "OURS",
+        "src": "10 mm is a common dowel size"
+      },
+      "at": {
+        "mm": [
+          0,
+          -5,
+          0
+        ],
+        "is": "OURS"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "peg",
+      "between": [
+        "board",
+        "dowel"
+      ],
+      "name": "dowel in the board",
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "a snug dry fit: the dowel 0.05 mm fatter than its hole (woodworkers drill to the nominal size; real dowels run a tenth or two over or under with the weather). Not measured."
+      }
+    },
+    {
+      "kind": "peg",
+      "between": [
+        "block",
+        "dowel"
+      ],
+      "name": "dowel in the block",
+      "fit": {
+        "mm": 0.05,
+        "is": "GUESS",
+        "src": "the same dowel, the same bit"
+      }
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "block",
+    "toward": "-y",
+    "at": {
+      "mm": [
+        0,
+        -50,
+        0
+      ],
+      "is": "OURS",
+      "src": "the middle of the block's underside"
+    },
+    "speed": {
+      "mm/s": 10,
+      "is": "OURS"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "the testing machine stands on the floor under the horses and pulls the block down: its frame pushes back on the floor, not on the horses",
+    "until": {
+      "s": 3,
+      "is": "OURS",
+      "src": "time to draw 15 mm at 10 mm/s, plus the rise"
+    }
+  },
+  "answer": {
+    "written": "2026-12-01 round 2, by the builder (joint-recipes). The key was re-worked by hand (python, from the re-read tables) after the dowel's tilt and pairing fixes had been run once (round-2 peaks 597-601 N seen): it is circular anyway (below).",
+    "load": {
+      "N": 595.1,
+      "is": "SOURCED",
+      "src": "worked from the press-fit method with the shelf's numbers, every wood number now re-read in the USDA Wood Handbook FPL-GTR-190 ch. 5 (tables 5-1, 5-2, 5-3a; Dec 1 2026, as reproduced by CED Engineering S04-019): E across = E_L x mean(E_R/E_L, E_T/E_L): loblolly pine 12300 x 0.0955 = 1174.7 MPa, northern red oak 12500 x 0.118 = 1475 MPa; nu across = mean(mu_RT, mu_TR): pine 0.372, red oak 0.426. p = 0.05 / (10 [1.372/1174.7 + 0.574/1475]) = 3.211 MPa (Lame shaft-in-plate, Shigley), under both crushing strengths across the grain (pine 5.4, red oak 7.0 MPa: not crushed). Grip in the board (15 mm, the shorter hole) = mu_s 0.40 x 3.211 x pi x 10 x 15 = 605.3 N; the crosshead reads that less the block and dowel's weight (10.1 N): 595.1 N. Still GUESS inside it: the fit 0.05 mm and the oak-on-pine friction 0.40 / 0.30 (touch.mjs). Only outside anchor: a US patent (6254301) saying unglued wooden dowels came out at 620-800 N, sizes not given."
+    },
+    "how": "peak about 0.60 kN when the dowel starts to slide out of the board (the shorter hole; the block's 25 mm hole grips 1009 N and never lets go), the dowel staying on its hole's line (no tilt); then it comes out at the crosshead's pace, out of the board after ~1.5 s, the load falling from the kinetic grip (~0.45 kN) toward nothing as the length left in shrinks. Whether that fall is smooth or chatters (stick-slip) is a damping question this rig does not have (see untested)",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the peg's grip IS this press-fit x friction formula with the same shelf numbers: the run checks the replay (load path, which hole lets go, static then kinetic friction, the shrinking grip, the dowel held on its line, the step), not the formula, and not the GUESS fit or friction",
+    "checks": [
+      {
+        "read": "end.peg.block.slid_mm",
+        "atMost": {
+          "mm": 0.01,
+          "is": "OURS",
+          "src": "the dowel never moves in the block's hole (the longer one)"
+        }
+      },
+      {
+        "read": "end.peg.block.maxTilt_deg",
+        "atMost": {
+          "deg": 1,
+          "is": "OURS",
+          "src": "a 10 mm dowel 25 mm deep in a snug hole cannot tip (round 2: the checker found 50.6 deg)"
+        }
+      },
+      {
+        "read": "end.peg.board.maxTilt_deg",
+        "atMost": {
+          "deg": 1,
+          "is": "OURS",
+          "src": "nor in the board's hole while it is still in it"
+        }
+      }
+    ]
+  },
+  "untested": [
+    "SIDEWAYS (round 3, recipe library, Dec 2): no longer unlimited. The peg now snaps (out of both holes) past its EC5 Johansen load for a wooden dowel: fh at 90 deg to the grain ((8.31)-(8.33)), My = the oak's MOR x pi d^3 / 32 (Wood Handbook table 5-3b MOR; the dowel equations are written for steel, so a wooden dowel is an extrapolation: OURS), no rope effect; 2088.6 N here. Not KEYED: a sideways pull on this rig jams the block into the horse, which slides first. The old line, kept for the record: \"SIDEWAYS: not tested. No sourced dowel bearing / lateral strength is on the shelf (GAP logged Dec 1: sideways strength for screws and dowels), so the hole wall holds the dowel sideways without any limit; a sideways pull will never fail it\"",
+    "THE SHAPE AFTER THE PEAK: the rig has no damping in the load train, so the 1 kg block rings on the 10 kN/mm load cell (~2 ms); a 2400-4800 Hz step damps it (smooth fall), a 19200 Hz step does not (stick-slip chatter). Only the peak, which hole lets go and when it is out are claimed",
+    "the fit (0.05 mm) and the oak-on-pine friction are GUESSES; a dry peg loosening over days, moisture, and glue are not modelled"
+  ]
+}

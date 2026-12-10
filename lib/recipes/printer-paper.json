@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "printer paper, the material test: one 1 m x 1 m sheet of 80 gsm copy paper laid flat on a platform scale and weighed",
+  "words": "printer paper copy paper office paper photocopy paper printing paper A4 paper letter paper bond paper 20 lb bond 80 gsm 75 gsm sheet of paper paper sheet ream grammage gsm grams per square metre basis weight paper weight weigh weighing scale platform scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "One square metre of printer paper (1000 x 0.1 x 1000 mm, 80 g/m2) lies flat on a steel platform scale whose pan stands on the concrete floor. Nothing holds the sheet: it rests on the pan under gravity alone. After it settles, the pan's push is averaged over a window and divided by g. That is its grammage, read as a weight. The drape from a rod and the tear are NOT in this recipe. A cloth part is one rigid box, so it cannot bend, and a single part has no bond inside it to break (see untested).",
+  "size": {
+    "m": [
+      1,
+      0.0001,
+      1
+    ],
+    "is": "OURS",
+    "src": "a 1 m x 1 m sheet (the layer's real size); 0.1 mm thick, the usual caliper of 80 gsm copy paper (RECALLED, about 100-110 um)"
+  },
+  "mass": {
+    "kg": 0.08,
+    "is": "RECALLED",
+    "src": "80 g/m2 x 1 m2. Must equal the shelf's printer-paper row in materials.mjs (see notes)"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, per studio rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT by this builder. Set to the weigh kind's reference minimum (weigh-pine-cube: a cube rattles at 600-1200 Hz). A 0.1 mm, 80 g sheet may need finer. The checker's --sweep must replace this with what holds."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the platform scale's pan (a load cell: weigh reads every push on it, every substep), standing on the floor over its whole footprint. It is wider than the sheet on every side, so the sheet's edges are never flush with the pan's edges (the 'two faces exactly as wide' trap)",
+      "size": {
+        "mm": [
+          1100,
+          20,
+          1100
+        ],
+        "is": "OURS",
+        "src": "a 1.1 m square platform-scale top, 20 mm steel"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "sheet",
+      "material": "printer paper",
+      "shape": "box",
+      "why": "one square metre of copy paper, lying flat. As a cloth (fabric form) part it weighs its g/m2 x its face (1 m2), not density x volume",
+      "size": {
+        "mm": [
+          1000,
+          0.1,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m; 0.1 mm caliper RECALLED for 80 gsm copy paper"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.05,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan's top (touching, no overlap), centred"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "sheet"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "the sheet starts touching and at rest; 1 s for any contact rattle to die"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "mean push over half a second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12, the builder (printer-paper layer), BEFORE any run, from the grammage and the sheet's face",
+    "key": {
+      "g": 80,
+      "is": "RECALLED",
+      "src": "80 g/m2, the common office copy grade (grammage as measured by ISO 536), x 1.000 m2 face = 80.0 g. Holds only if materials.mjs's printer-paper row says 80 g/m2. If it says otherwise (e.g. 75 g/m2 for US 20 lb bond), rewrite this key from that row BEFORE the first run, never after."
+    },
+    "how": "the pan's mean push over the window, divided by g, once the sheet has stopped moving and nothing but the sheet touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% TOL_CAP"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs a cloth part by the same g/m2 x face the key uses, so the number is circular. What the run really checks: the pan alone carries the whole sheet, a 0.1 mm, 80 g body does not sink through the pan or rattle off it, and nothing else holds it. Like sit, the key is bookkeeping and the event is the test."
+  },
+  "untested": [
+    "DRAPE: hung from a rod, the sheet should fold over it under 9.81 m/s2. A cloth part is ONE rigid box, so it cannot bend or fold, and the format has no drape kind. Not run; it cannot be expressed in the format as it stands.",
+    "TEAR: pulled, paper tears at its tensile strength (TAPPI T494 / ISO 1924). A single part has no bond inside it to break. A jaw-held strip pulled with nothing breakable in it would only test whether the jaw slips, not the paper. Splitting the sheet into two parts would need a joint whose limit is the paper's own tensile strength. The shelf has no such joint (stitch is thread, glue is wood glue), and none was invented. Not run.",
+    "HANGING FROM A ROD at all: a rod part could be made, but the sheet would balance on it as a stiff plank (or slide off), which is not what paper does. Not run.",
+    "machine direction vs cross direction: paper is stronger and stiffer along the machine direction. Nothing here depends on it.",
+    "moisture: grammage is reported conditioned at 23 C / 50% RH (ISO 187). This run is at 20 C with no humidity. A real sheet's weight moves a few percent with the air.",
+    "air: a real 1 m2 sheet set down flat floats on a cushion of air for a moment. The world is still air with no drag on parts."
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "cotton terry (the material test): a 1 m x 1 m sheet of terry towelling laid flat on a weighing pan, weighed for its gsm",
+  "words": "cotton terry terry cloth terrycloth terry towelling toweling towel towelling bath towel hand towel beach towel loop pile looped cotton pile fabric towel fabric washcloth flannel facecloth sheet of towel cloth weigh weight gsm grams per square metre fabric weight material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 1000 x 1000 mm sheet of cotton terry (the shelf's 550 g/m2 row), laid flat on a steel weighing pan (a load cell: a bench block standing on the concrete floor, 50 mm wider than the sheet on every side so no edge sits flush). Nothing holds the sheet but the pan it lies on. It settles, and the pan reads every push on it every substep; the weight is the mean push over the read window divided by g. Only the weighing is tested here: the drape and the tear cannot be put in the format as it stands (see untested).",
+  "size": {
+    "m": [
+      1,
+      0.004,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m as the brief asks; 4 mm thick is a GUESS for a heavy loop-pile towel (see the part)"
+  },
+  "mass": {
+    "kg": 0.55,
+    "is": "SOURCED",
+    "src": "materials.mjs cotton terry row, 550 g/m2 (the shelf today) x 1.000 m2"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "weigh's documented minimum (FORMAT.md trap: a weighing at 600-1200 Hz rattles and the stillness rule refuses it). NOT yet found by this recipe's own sweep: the builder did not run it in this seat. The checker must run --sweep --pull and raise it if 2400 does not hold."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing pan: a steel block standing on the concrete floor over its whole footprint (it stands; it is not in mid-air). 1100 mm square, so the 1000 mm sheet lies wholly on it with 50 mm spare each side (two faces exactly as wide, flush, are a degenerate contact: FORMAT.md trap)",
+      "size": {
+        "mm": [
+          1100,
+          50,
+          1100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          25,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 50"
+      }
+    },
+    {
+      "name": "terry sheet",
+      "material": "cotton terry",
+      "shape": "box",
+      "why": "the 1 m x 1 m sheet under test. A cloth part weighs its g/m2 x its face (the 1000 x 1000 side); its thickness only sets where it sits",
+      "size": {
+        "mm": [
+          1000,
+          4,
+          1000
+        ],
+        "is": "GUESS",
+        "src": "1000 x 1000 mm OURS (the brief); 4 mm thickness a GUESS for a heavy loop-pile bath towel (not read anywhere). It does not enter the key."
+      },
+      "at": {
+        "mm": [
+          0,
+          52,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan's top (y 50): touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "terry sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the sheet has settled on the pan (it starts touching, so there is no fall)"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s, as the reference weighings"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room for the settle limit to be met before the read"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (cotton-terry, layer materials), BEFORE any run of this recipe, from the shelf row only",
+    "key": {
+      "g": 550,
+      "is": "SOURCED",
+      "src": "m = gsm x area = 550 g/m2 (materials.mjs cotton terry, the shelf today) x (1.000 m x 1.000 m) = 550.0 g"
+    },
+    "how": "the pan reads the sheet's weight once nothing moves faster than the settle limit and nothing but the sheet touches the pan: the mean push over the window / g should be 550 g",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "the reference weighings read 0.000%; 2% leaves room for a thin, wide, light body to settle a little, well under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine gives the sheet its mass from the same 550 g/m2 row the key is written from. This checks that a thin 1 m2 cloth part lies still on a pan and is weighed whole (no corner hanging off, nothing else touching, the floor guard and the contacts read together), not that real terry weighs 550 g/m2. Where materials.mjs got 550 is that row's own src; it was not re-read for this recipe."
+  },
+  "untested": [
+    "THE DRAPE: not expressible in the format as it stands. A cloth part is ONE rigid box, so it cannot bend over a rod at all; no test kind drapes cloth (hang hangs a beam part along y from a bench with a weight under it, it is a rope test, and a sheet over a rod would need a rigid rod as a bench and a cloth that folds). A pin-free drape needs a bendable cloth body (a cloth solver or a sheet of stitched pieces) and a drape-coefficient read (BS 5058 / ISO 9073-9 drape meter): a STUDIO GAP, logged, not faked",
+    "THE TEAR: not expressible honestly. The shelf has NO strength row for cotton terry (no BREAK row, no grab or strip tensile strength, no tear strength), and a cloth part has no way to break in the engine (only beam parts, welds and the joint kinds break). A pull through the jaw kind would only test the jaw's grip. Needs a sourced row (e.g. ASTM D5034 grab tensile, or ISO 13934-1 strip, warp and weft, for terry) and a cloth that can tear: GAP, logged. Nothing invented to pass",
+    "the loops and their nap: terry is weighed as a flat sheet; how the pile changes thickness, friction or water uptake is not modelled (a wet towel weighs two to three times as much, not tested)",
+    "warp vs weft: the sheet has no grain direction here, so nothing direction-dependent is tested",
+    "the 4 mm thickness is a GUESS and is not checked: it moves where the sheet sits, not what it weighs"
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "see-saw: a 3 m oak plank on a steel fulcrum, a 25 kg steel weight 1 m out on one side, pushed down 1.4 m out on the other until the weight rises",
+  "words": "see-saw seesaw see saw teeter-totter teeter totter teeterboard teeter board tilt board playground see-saw balance plank balance board lever fulcrum pivot moments taking moments balancing moments law of the lever first class lever oak plank child on a see-saw weight and effort",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      3,
+      0.59,
+      0.4
+    ],
+    "is": "OURS",
+    "src": "plank 3000 mm long, its top 590 mm off the floor, fulcrum stand 400 mm deep"
+  },
+  "mass": {
+    "kg": 27,
+    "is": "OURS",
+    "src": "the plank only: oak 720 kg/m3 (materials.mjs) x 3.000 x 0.050 x 0.250 m = 27.0 kg. The fulcrum stand is the shop's steel bench and is not counted (benches weigh nothing in the sim)"
+  },
+  "says": "An oak see-saw plank (3000 x 50 x 250 mm, grain along it) lies across a 10 mm steel knife bolted to a steel stand on the concrete floor. The knife sits 5 mm toward the weight side, so its edge under the plank's middle is the pivot as soon as the plank tips. A low steel block (200 x 80 x 200 mm, 25.12 kg, the size of a small child's weight) sits on the plank 1000 mm out on one side; that end rests on a free steel rocker link on its own stand, so the plank starts level and still. A testing machine's crosshead is brought onto the plank's top 1400 mm out on the other side and pushes down at 1 mm/s. The plank's own weight is balanced on the pivot, so the push that lifts the weight off the link and raises it 3 mm is W x 1000 / 1400: the see-saw balancing by moments.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT: chosen before the first run because the plank is one rigid body (no welded chain, unlike the 2x4) and a body resting on a pan at 600-1200 Hz jitters (weigh's trap). The step sweep must confirm or raise it; if a coarser step holds it is lowered and relabelled with the sweep that found it"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; the build has no joints but the crosshead and the meter"
+    }
+  },
+  "parts": [
+    {
+      "name": "fulcrum stand",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "group": "fulcrum",
+      "why": "the see-saw's centre post, as one steel block standing on the floor; its footprint (150 x 400) is far wider than the knife",
+      "size": {
+        "mm": [
+          150,
+          500,
+          400
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -5,
+          250,
+          0
+        ],
+        "is": "OURS",
+        "src": "under the knife, bottom on the floor"
+      }
+    },
+    {
+      "name": "fulcrum knife",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "group": "fulcrum",
+      "joinedBy": {
+        "kind": "bolt",
+        "size": "M3",
+        "count": 2,
+        "t1": 40,
+        "t2": 6,
+        "is": "OURS",
+        "why": "a loose knife under a turning lever rides on its corner (the lift trap): bolted down through its 40 mm height into 6 mm of thread in the stand (>= 1 d). The 10 x 300 mm contact patch fits one row of M3 (edges 1.2 d0 = 4.1 mm each side of 10 mm)"
+      },
+      "why": "the pivot: a 10 mm steel bar on edge, 300 mm long so it is wider than the 250 mm plank (no flush faces of equal width). Its +x edge, at x = 0, is under the plank's middle: when the effort side goes down the plank turns on that edge",
+      "size": {
+        "mm": [
+          10,
+          40,
+          300
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -5,
+          520,
+          0
+        ],
+        "is": "OURS",
+        "src": "spans x -10..0, bottom on the stand's top (500), top at 540"
+      }
+    },
+    {
+      "name": "rest stand",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the stand under the weight end's rocker link, standing on the floor (on a playground this is the ground the child's end rests on)",
+      "size": {
+        "mm": [
+          100,
+          480,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -1450,
+          240,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "rocker link",
+      "material": "steel",
+      "shape": "box",
+      "why": "a free steel link the weight end rests on, so the plank starts level and still (lift's rig: the short end on a free rocker link). Nothing holds it; the plank lifts off it at the read",
+      "size": {
+        "mm": [
+          10,
+          60,
+          80
+        ],
+        "is": "OURS",
+        "src": "10 mm thick (not 4) so it stands on its own once the plank leaves it"
+      },
+      "at": {
+        "mm": [
+          -1450,
+          510,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the rest stand (480), top 540, level with the knife; 50 mm in from the plank's end"
+      }
+    },
+    {
+      "name": "oak plank",
+      "material": "oak",
+      "shape": "box",
+      "grain": "x",
+      "why": "the see-saw board: 3 m long, 250 mm wide, 50 mm thick, grain along its length",
+      "size": {
+        "mm": [
+          3000,
+          50,
+          250
+        ],
+        "is": "OURS",
+        "src": "a playground see-saw board, about 10 ft x 10 in x 2 in (RECALLED as typical)"
+      },
+      "at": {
+        "mm": [
+          0,
+          565,
+          0
+        ],
+        "is": "OURS",
+        "src": "its middle over the knife's +x edge (x 0), bottom on the knife and the link (540)"
+      }
+    },
+    {
+      "name": "child weight",
+      "material": "steel",
+      "shape": "box",
+      "why": "a low, wide steel block standing in for a sitting child (a tall weight rocks on a narrow bar: lift's trap)",
+      "size": {
+        "mm": [
+          200,
+          80,
+          200
+        ],
+        "is": "OURS",
+        "src": "0.0032 m3 of steel: 25.12 kg, about a 7-year-old"
+      },
+      "at": {
+        "mm": [
+          -1000,
+          630,
+          0
+        ],
+        "is": "OURS",
+        "src": "centre 1000 mm from the pivot, bottom on the plank's top (590)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "lift",
+    "lever": "oak plank",
+    "weight": "child weight",
+    "effort": {
+      "mm": [
+        1400,
+        25,
+        0
+      ],
+      "is": "OURS",
+      "src": "plank-local: the top face 1400 mm on the other side of the pivot, where the other rider would sit"
+    },
+    "speed": {
+      "mm/s": 1,
+      "is": "OURS",
+      "src": "slow: the plank + weight is ~23 kg at the effort point on a 10,000 N/mm cell (~105 Hz); the jump in speed when the weight end leaves the link rings ~v sqrt(k m) = 15 N at 1 mm/s, which the 20 ms read (2 periods) averages to under ~2.3 N (1.3%). At 5 mm/s it would ring 76 N"
+    },
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell, as the other recipes"
+    },
+    "until": {
+      "s": 6,
+      "is": "OURS",
+      "src": "start 0.5 + ~0.02 s to load the cell + 4.2 mm of effort travel (3 mm rise x 1400/1000) at 1 mm/s = 4.7 s, with room"
+    },
+    "rise": {
+      "mm": 3,
+      "is": "OURS",
+      "src": "the weight clearly off its link; the plank turns 0.003 rad, so the arms change by under 0.05%"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (see-saw), BEFORE the first run, by hand from the shelf rows printed in the brief",
+    "key": {
+      "N": 176.02,
+      "is": "SOURCED",
+      "src": "law of the lever (Archimedes, moments about the pivot): F = W a / b. W = steel 7850 kg/m3 (materials.mjs row) x 0.200 x 0.080 x 0.200 m = 25.12 kg x 9.81 = 246.43 N; a = 1000 mm, b = 1400 mm: F = 246.43 x 1000 / 1400 = 176.02 N. The plank's own 264.9 N sits on the pivot edge and adds no moment. Second order at 3 mm rise (theta 0.003 rad): the weight's centre is 90 mm above the pivot (arm -0.27 mm), the plank's 25 mm (+0.02 N m toward the effort), the effort point 50 mm (arm +0.15 mm): F = 175.94 N, -0.05%, left inside the tolerance"
+    },
+    "how": "the push on the crosshead (mean of the last 20 ms) when the weight has risen 3 mm off its link: before that the link carries the weight end; once the push passes W a / b the plank turns on the knife's edge and the weight goes up",
+    "tolerance": {
+      "share": 0.03,
+      "is": "OURS",
+      "src": "the 1.3% ring bound above plus the -0.05% tilt term, with room; under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the key and the engine share steel's density (7850) and g (9.81), so the weight W is the same number on both sides. The moment balance itself (a / b, the plank's weight cancelling on its pivot) is not put into the engine anywhere: the solver has to find it from the contacts at the knife and the crosshead"
+  },
+  "untested": [
+    "the plank's strength: it bends (oak E 12.5 GPa, ~0.2 mm under these loads) but is one rigid body here; snapping it under a heavy rider is a bend/break test, not run",
+    "a real see-saw turns on a pipe or bolt through a bearing, not on a knife edge; the knife is the testing rig's pivot (lift's rig), and pivot friction is left out",
+    "two moving riders, bouncing, the plank hitting the ground (the dynamics of play) are not tested: only the static balance by moments",
+    "the crush of the oak across its grain on the 10 mm knife edge (about 690 N on 10 x 250 mm = 0.28 MPa, far under oak's fc90 7 MPa): not modelled",
+    "sideways (z) the plank and the weight are held only by friction; nothing pushes them that way",
+    "the step minimum (4800 Hz) is a GUESS until the sweep is run"
+  ]
+}

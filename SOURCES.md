@@ -4,7 +4,7 @@ Studio 56 is built from free material only. This page lists every outside thing 
 and what you may do with it. Outside data is the answer key: it is what builds are checked against, or a material's own looked-up
 property with its source. It is never pasted in as a finished thing.
 
-## Copied into the workshop (whole files; this blueprints edition carries none of them)
+## Copied into the plugin (whole files)
 
 | what | where in the plugin | source | rights |
 |---|---|---|---|

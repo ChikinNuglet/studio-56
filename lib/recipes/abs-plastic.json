@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "abs plastic (the material test): a 100 mm ABS cube set on a scale pan and weighed",
+  "words": "abs abs plastic ABS acrylonitrile butadiene styrene plastic block plastic cube hard plastic toy brick plastic 3d printing filament plastic printer plastic moulded plastic injection moulded plastic plastic case plastic housing thermoplastic weigh weighing weight scale mass density how heavy is plastic one litre of plastic",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A solid cube of ABS plastic, 100 mm on a side (one litre), is set at rest on the pan of a scale. The pan is a steel plate standing on the concrete floor and is the load cell: every push on it is read every substep. Nothing else touches the pan, and nothing holds the cube but the pan under it. Once nothing moves, the mean push over the read window, divided by g, is the cube's mass. That is the shelf density times a litre. The bend and break halves of the material test are NOT built: the shelf has no BREAK row for abs plastic (see untested and the notes).",
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's 100 mm cube"
+  },
+  "mass": {
+    "kg": 1.05,
+    "is": "SOURCED",
+    "src": "materials.mjs 'abs plastic' density 1050 kg/m3 (the shelf as printed at this run's start) x 0.001 m3"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules set it"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the weigh kind's documented minimum (FORMAT.md traps / TESTS-A.md: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it). This is not yet confirmed by my own sweep of this recipe. The checker's --sweep --pull decides it; if 2400 does not hold, raise it and say so, do not tune"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell: a steel plate standing on the concrete floor over its whole 200 x 200 mm footprint. It is wider than the cube on every side (two faces exactly as wide as each other make a degenerate contact)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "abs cube",
+      "material": "abs plastic",
+      "shape": "box",
+      "why": "the material under test: a solid 100 mm cube of ABS. A thermoplastic has no grain, so none is given",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube (one litre)"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face on the pan's top (y 20): touching, not overlapping, at rest"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "abs cube"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle; the cube is set down at rest, so it has nothing to fall"
+    },
+    "window": {
+      "s": 0.25,
+      "is": "OURS",
+      "src": "the mean push is taken over the last quarter second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (materials layer, abs-plastic), BEFORE the first run of this recipe, by hand from the shelf row",
+    "key": {
+      "g": 1050,
+      "is": "SOURCED",
+      "src": "m = rho x V = 1050 kg/m3 (materials.mjs 'abs plastic', the shelf as printed at this run's start) x (0.100 m)^3 = 1.0500 kg = 1050.0 g. Sanity, not the key: typical ABS is 1.03-1.07 g/cm3 (RECALLED, not re-read), so 1030-1070 g; the shelf row lies inside that range"
+    },
+    "how": "the cube settles on the pan and nothing moves faster than the settle limit. The pan's mean push over the last 0.25 s, divided by g, reads about 1050 g. Only the cube touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine-cube weigh reference reads 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube as the same materials.mjs density x its box volume that the key uses. The run checks that the replay delivers that weight to a standing pan through contact alone: no hidden hold, no prop, no lost or gained force, at every frame rate and step. It does not check that 1050 kg/m3 is right for real ABS. The only check on that is the RECALLED 1.03-1.07 g/cm3 range in the key's src"
+  },
+  "untested": [
+    "BENDING (the stiffness half of the material test): materials.mjs lists E 2.3 GPa for abs plastic, but breaking.mjs has NO 'abs plastic' BREAK row, and the beam welds (beamRigid) and the bend kind read the BREAK row. A 1 m ABS beam cannot be built honestly today: a STUDIO GAP, not faked here",
+    "BREAKING (the strength half): no flexural strength (MOR), tensile strength or yield for ABS is on the shelf. It is not invented. Typical moulded ABS is roughly 40-50 MPa tensile and 65-75 MPa flexural (RECALLED, not re-read, NOT used). A sourced row (e.g. a manufacturer datasheet or a handbook table, with its test standard such as ISO 178 / ASTM D790) is needed first",
+    "crushing: ABS is not masonry or stone, so the material test does not ask for it; it is not modelled either way",
+    "creep under a lasting load, the glass transition (~105 C, RECALLED), temperature, UV ageing, impact toughness, 3D-printed layer weakness: none on the shelf, none tested",
+    "friction of ABS on steel: touch.mjs may have no exact 'abs plastic|steel' row and fill one in. A weighing at rest does not depend on it, but it is not checked"
+  ]
+}

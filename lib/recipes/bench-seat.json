@@ -1,0 +1,305 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "bench seat: a 1.5 m pine plank seat on four round pine stick legs pegged into its underside, three grown-ups sitting on it",
+  "words": "bench bench seat seat garden bench park bench kitchen bench picnic bench church pew pew form settle long seat plank seat stick bench windsor bench three seater three people sit sitting sat seating seated legs leg tenon socket pegged legs pine bench wooden bench wood seat",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A pine plank seat (1500 x 38 x 300 mm, grain along its length) stands 450 mm high on four round pine legs, 30 mm across and 437 mm long. Each leg's top end goes 25 mm up into a blind hole drilled into the underside of the seat, across the seat's grain, with a 0.1 mm press fit and no glue or wedge (a peg in ONE hole: fasteners.pegSocket). The legs stand on the concrete floor and are joined to nothing but the seat. Three people sitting side by side are one low steel block (1200 x 102 x 250 mm, 240.21 kg, about 80 kg a person) set on the seat's top. The sit test checks that the four feet carry the whole bench plus its sitters, and that nothing else holds it up. It also checks that no leg buckles, slides or crushes, no hole bottom crushes, no peg lets go, and the seat stays level.",
+  "size": {
+    "m": [
+      1.5,
+      0.45,
+      0.3
+    ],
+    "is": "OURS",
+    "src": "a three-seat bench: 1.5 m long (the brief's real size), seat top 450 mm off the floor (the usual seat height, RECALLED), 300 mm deep"
+  },
+  "mass": {
+    "kg": 10.47,
+    "is": "OURS",
+    "src": "the bench alone, from the shelf densities: seat, 571 x 1.5 x 0.038 x 0.3 = 9.764 kg, legs 4 x 571 x pi/4 x 0.03^2 x 0.437 = 0.706 kg (the drilled holes are not taken off: the rods overlap the seat there)"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT SWEPT. the builder could not run run.mjs from this seat. 9600 Hz is borrowed from the pegged-stool tip reference (feet creep at coarser steps). The sweep must find the real minimum and replace this label with OURS and the sweep it came from."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 384,
+      "is": "OURS",
+      "src": "FORMAT.md trap: a light peg held at two points against a heavy piece converges slowly. Each 0.18 kg leg sits under a 250 kg seat-plus-sitters, a mass ratio near 1400:1, and the peg-socket reference needs 384 passes"
+    }
+  },
+  "parts": [
+    {
+      "name": "seat",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the seat plank: a 2x12 laid flat (1.5 x 11.25 in dressed, about 38 x 286 mm; rounded up to 300 mm deep, OURS). Its grain runs along the bench, so the leg holes run ACROSS the grain, as pegSocket needs",
+      "size": {
+        "mm": [
+          1500,
+          38,
+          300
+        ],
+        "is": "OURS",
+        "src": "1.5 m long (the brief), 38 mm thick (a dressed 2x, PS 20, RECALLED), 300 mm deep"
+      },
+      "at": {
+        "mm": [
+          0,
+          431,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom 412 mm, top 450 mm off the floor"
+      }
+    },
+    {
+      "name": "leg front left",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "a round stick leg standing on the floor. Its top 25 mm is the tenon in the seat's blind hole (the rod's box overlapping the seat IS the hole). 30 mm is the most pegSocket allows (EC5 8.5.1.1(2), RECALLED)",
+      "size": {
+        "mm": [
+          30,
+          437,
+          30
+        ],
+        "is": "OURS",
+        "src": "30 mm across (the pegSocket cap), 437 mm long: 412 mm below the seat + 25 mm in the hole"
+      },
+      "at": {
+        "mm": [
+          -675,
+          218.5,
+          -90
+        ],
+        "is": "OURS",
+        "src": "75 mm in from the seat's end, 60 mm (2 d) in from its front edge; foot on the floor"
+      }
+    },
+    {
+      "name": "leg front right",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as leg front left",
+      "size": {
+        "mm": [
+          30,
+          437,
+          30
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          675,
+          218.5,
+          -90
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "leg back left",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as leg front left",
+      "size": {
+        "mm": [
+          30,
+          437,
+          30
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -675,
+          218.5,
+          90
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "leg back right",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "as leg front left",
+      "size": {
+        "mm": [
+          30,
+          437,
+          30
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          675,
+          218.5,
+          90
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "three sitters",
+      "material": "steel",
+      "shape": "box",
+      "why": "three people sitting side by side, stood in for by ONE low, wide steel block, because sit takes one weight piece. Low and wide so it cannot rock (FORMAT.md trap: a tall weight rocks). 240.21 kg = 80.07 kg a person",
+      "size": {
+        "mm": [
+          1200,
+          102,
+          250
+        ],
+        "is": "OURS",
+        "src": "sized so 7850 kg/m3 x 1.2 x 0.102 x 0.25 m = 240.21 kg: three adults of about 80 kg (a typical North American adult, RECALLED, not re-read)"
+      },
+      "at": {
+        "mm": [
+          0,
+          501,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the seat top (450 mm), centred, wholly over the seat"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "peg",
+      "name": "front left socket",
+      "between": [
+        "seat",
+        "leg front left"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "a snug hand-driven tenon. No glue or wedge is modelled (see untested)"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "front right socket",
+      "between": [
+        "seat",
+        "leg front right"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as front left"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "back left socket",
+      "between": [
+        "seat",
+        "leg back left"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as front left"
+      }
+    },
+    {
+      "kind": "peg",
+      "name": "back right socket",
+      "between": [
+        "seat",
+        "leg back right"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "GUESS",
+        "src": "as front left"
+      }
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "three sitters",
+    "seat": "seat",
+    "legs": [
+      "leg front left",
+      "leg front right",
+      "leg back left",
+      "leg back right"
+    ],
+    "build": [
+      "seat",
+      "leg front left",
+      "leg front right",
+      "leg back left",
+      "leg back right"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "the settle: the sitters are set on the seat at step 0 and the legs bed into their holes and onto the floor"
+    },
+    "hold": {
+      "s": 1,
+      "is": "OURS",
+      "src": "sit reads the last 0.2 s of the hold"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (bench seat), BEFORE any run. No run has been made: this seat has no runner.",
+    "key": {
+      "N": 614.79,
+      "is": "SOURCED",
+      "src": "the mean push of one foot on the floor = (sitters + seat + 4 legs) x g / 4 from materials.mjs densities (steel 7850, pine 571): sitters 7850 x 1.2 x 0.102 x 0.25 = 240.2100 kg; seat, 571 x 1.5 x 0.038 x 0.3 = 9.7641 kg; legs 4 x 571 x (pi/4 x 0.03^2) x 0.437 = 0.7055 kg (cylinders, as the rod shape weighs); total 250.6796 kg x 9.81 = 2459.167 N; / 4 = 614.79 N"
+    },
+    "how": "the three sitters' weight goes into the seat, then through the four hole bottoms into the four stick legs, then onto the floor. Each foot carries 614.79 N on average (the split between four legs on a rigid floor is indeterminate, so only the mean is keyed). Nothing gives way: per foot, the hole bottom holds about 3.8 kN plus its wall grip (pine fc90 5.4 MPa x pi 0.03^2/4), a leg buckles at about 6.3 kN (fixed-free, K = 2), and a leg crushes at about 34.6 kN (pine fc 49 MPa)",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "sit's own sum rule is 2%"
+    },
+    "independent": false,
+    "notIndependent": "the key is the build's weight over four, from the same densities the engine weighs the parts with. Sit's own event forces the legs to carry the whole build within 2%, so the keyed number is bookkeeping. What this run really tests is that the pegged stick legs hold three sitters with nothing else holding the bench up: no hole bottom crushes, no leg buckles, slides or crushes, no peg lets go, and the seat stays level within 1 deg."
+  },
+  "untested": [
+    "THREE PEOPLE ARE ONE STEEL SLAB: sit takes one weight piece. Three separate sitters, one person sitting on the very end, and the bench tipping when someone sits on an overhang are not run. The 75 mm overhang past the legs is short, so a person sitting there falls between the legs' line and the seat's end rather than tipping it, but that is not checked.",
+    "THE SEAT DOES NOT BEND: it is one rigid box. By hand, the plank as a simply supported beam over 1350 mm under 2356 N spread evenly: M = wL/8 = 397.6 N m, Z = 0.3 x 0.038^2 / 6 = 7.22e-5 m3, stress 5.5 MPa against pine MOR 88.3 (16 times short of snapping); sag 5wL^3/384EI = 4.5 mm (E 12.3 GPa). Three people standing in the middle, or a knot, are not checked.",
+    "PEOPLE SIT DOWN HARD: dropping onto a seat about doubles the push for a moment (GUESS). Only a dead load is run.",
+    "SIDEWAYS: leaning back, rocking, or sliding the bench along the floor loads the leg sockets in moment. pegSocket would limit that, but nothing pushes sideways in this test.",
+    "THE TENONS ARE BARE: real stick-bench legs are glued and wedged, splayed, and fatter below the seat (often 40-50 mm, tapering to the tenon). Here they are straight 30 mm rods, because pegSocket refuses a peg over 30 mm and parts start square to the world, so they cannot splay.",
+    "THE LEG SPLIT: four legs on a rigid floor share any way that sums right; only the mean is keyed."
+  ]
+}

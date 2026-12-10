@@ -1,0 +1,196 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "nail joint: two pine pieces, one 8d common nail, pulled straight out",
+  "words": "nail nailed nailing 8d common nail sixpenny eightpenny hammer board block pine plank wood joint withdrawal pull out pulled out pull test fastener recipe",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A pine board lies across two bench horses. A pine block hangs under its middle, held only by one 8d common nail driven down through the board into the block (side grain). The testing machine grips the block's bottom and pulls straight down until the nail comes out.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "Raised 1200 -> 2400 in recipe library round 2 (Dec 2, the builder): with breaches now summed over 50 ms (benchcheck PERSIST) and the rig required to stand still before the load (recipe.mjs SETTLE_V 5 mm/s), the 1200 Hz run is NOT clean (sweep scratch-b/sweep-r2.log: at 1200 the left horse sits past its tip limit 10 ms in 50 ms at 3.49 s and the board still moves 8.2 mm/s at the load start); 2400 / 4800 / 9600 pass. Old note kept: step sweep Dec 1 (60 Hz frames): 600 Hz never pulls the nail out and the block sinks 2 mm into the ground; 1200 / 2400 / 4800 / 9600 all land within 1% of the key and pull out by ~5 s. 1200 is the coarsest step that holds."
+    }
+  },
+  "parts": [
+    {
+      "name": "left horse",
+      "kind": "bench",
+      "material": "pine",
+      "shape": "box",
+      "why": "a bench horse (sawhorse): ground the board rests on",
+      "size": {
+        "mm": [
+          60,
+          200,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -150,
+          -100,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "right horse",
+      "kind": "bench",
+      "material": "pine",
+      "shape": "box",
+      "why": "the other horse",
+      "size": {
+        "mm": [
+          60,
+          200,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          150,
+          -100,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "board",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "size": {
+        "mm": [
+          400,
+          19,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          9.5,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "block",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "size": {
+        "mm": [
+          200,
+          100,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          -50,
+          0
+        ],
+        "is": "OURS"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "board",
+        "block"
+      ],
+      "name": "8d common",
+      "at": {
+        "mm": [
+          0,
+          0,
+          0
+        ],
+        "is": "OURS",
+        "src": "where the nail crosses from the board into the block"
+      },
+      "driven": "-y"
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "block",
+    "toward": "-y",
+    "at": {
+      "mm": [
+        0,
+        -50,
+        0
+      ],
+      "is": "OURS",
+      "src": "the middle of the block's underside"
+    },
+    "speed": {
+      "mm/s": 10,
+      "is": "OURS"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "the testing machine stands on the floor under the horses and pulls the block down: its frame pushes back on the floor, not on the horses",
+    "until": {
+      "s": 7,
+      "is": "OURS",
+      "src": "time to draw 44.5 mm at 10 mm/s, plus the rise"
+    }
+  },
+  "answer": {
+    "written": "2026-12-01, by the builder, BEFORE the first run of this recipe",
+    "load": {
+      "N": 1476,
+      "is": "SOURCED",
+      "src": "USDA Wood Handbook (FPL-GTR-190 ch. 8), maximum withdrawal load of a bright common wire nail driven into side grain of seasoned wood: p = 54.12 G^2.5 D L (N, mm) with G 0.51 (loblolly, materials.mjs), D 3.3 mm (8d common, 0.131 in), L 63.5 - 19 = 44.5 mm in the block: 1476 N. NOTE: the shelf nail's grip IS this formula, so this run tests the replay (load path, no other hold, step size, the slide-out), not the formula; real single nails scatter widely around it."
+    },
+    "how": "peak about 1.48 kN, then the nail slides out at about that load until it has come 44.5 mm and the block drops",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the nail's grip IS the Wood Handbook formula the key comes from: this run checks the replay (load path, no other hold, step, the slide-out), not the formula"
+  },
+  "untested": [
+    "SIDEWAYS (round 3, recipe library, Dec 2): no longer unlimited. The nail now yields sideways at its Eurocode 5 Johansen load (EN 1995-1-1 (8.6), My (8.14), fh (8.15), the woods' MEAN density: fasteners.mjs nailLateral; 1063.8 N for this 8d nail, pine into pine, mode d), slips at that load and is out at 15 mm of slip (EN 26891's slip limit, RECALLED). KEYED since round 2 (Dec 2) in nail-shear.json: a rig built to load the nail sideways (a board on the floor, the block nailed onto it, pulled along the board at its glue line): key 1232.6 N (EC5 mode f 1070.6 + rope 160.6 + friction 1.4), run within about 2%. Not keyed in THIS recipe (a sideways pull on this rig pushes the block into the right horse, which slides and tips first: the bench check fails it honestly). The old line, kept for the record: \"SIDEWAYS: not tested. No sourced lateral nail strength is on the shelf (GAP logged Dec 1: Wood Handbook / NDS yield model not reached), so the nail holds sideways without any limit; a sideways pull will never fail it\""
+  ]
+}

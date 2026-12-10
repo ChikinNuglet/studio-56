@@ -1,0 +1,148 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "cotton (the material test): a 1 m x 1 m cotton sheet laid flat on a platform scale, weighed for its grams per square metre",
+  "words": "cotton cloth fabric textile cotton sheet cotton fabric muslin calico sheeting quilting cotton plain weave woven cotton unbleached cotton gsm g/m2 grams per square metre fabric weight cloth weight basis weight areal density oz per square yard yardage weigh weighing scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 1000 x 1000 mm sheet of the shelf's cotton (materials.mjs, fabric form, 130 g/m2) lies flat on a steel weighing pan. The pan is a bench and a load cell, 1100 x 40 x 1100 mm. It stands on the concrete floor over its whole footprint and is 50 mm wider than the sheet on every side. Nothing holds the sheet: there are no joints, no pins and no press. It settles under 9.81 m/s2, and the pan reads every push on it every substep. The key is the shelf row's g/m2 times ONE face of the sheet (1 m2, gsm in the ASTM D3776 sense) = 130 g. The row was read from 'The shelf today' (cotton | fabric | 130 g/m2). The 130 g the engine reads settles the face question: the engine counts one face, not both big sides summed (that would read 260 g and fail). So this test checks that the replay delivers the shelf's weight to the pan, all of it and nothing else, counted once. It does not check that 130 g/m2 is right for real cotton.",
+  "size": {
+    "m": [
+      1,
+      0.00035,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m sheet as the brief asks. 0.35 mm thick is a light woven cotton (RECALLED). The thickness does not enter the weight: in round 1, 0.35 mm (A) and 0.30 mm (B) both read 130 g"
+  },
+  "mass": {
+    "kg": 0.13,
+    "is": "SOURCED",
+    "src": "materials.mjs cotton row, 130 g/m2, as printed in 'The shelf today' (generated from the studio code at this run's start), x one face of 1 m2 = 0.130 kg. That listing does not show the row's own label and src, so they are not copied here. For a real cotton: 1 m2 of light woven cotton (muslin or quilting cotton) is about 100-150 g (RECALLED), and 130 g lies inside that band"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules set"
+    },
+    "substepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "set AT the declared minimum on purpose. The runner's frame-rate sweep (30/60/120/240 Hz) then runs at 2400 Hz: 80, 40, 20 and 10 substeps a frame. The sweeps in round 2 and round 3 both passed at all four"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "FITTED",
+      "src": "From the step sweep at 60 Hz frames, in round 2 and repeated by the studio in round 3. The evidence is the EVENT, not the audit. At 600 Hz and 1200 Hz the weigh event 'DID NOT HAPPEN': the sheet did not come still on the pan inside the stillness rule. This is the format's weigh trap, a body on a pan rattling at 600-1200 Hz. The sink there was also 0.027 / 0.007 mm, against 0.002 mm or less from 2400 Hz up. At 2400, 4800, 9600 and 19200 Hz the event happened, with a spread of 0.000%. The runs below the minimum also printed 'audit clean=false'. Its notClean reason has not been printed (no --json run from this seat). If that reason is only the belowMinStep flag, it would be circular, so it is NOT cited here. The minimum matches the weigh kind's own 2400 Hz floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints to solve"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, under the pan"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "a platform scale's pan and load cell. It stands on the floor over its whole footprint and is 50 mm wider than the sheet on every side, so no edge is flush (format trap: equal flush faces squirt)",
+      "size": {
+        "mm": [
+          1100,
+          40,
+          1100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          20,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 40"
+      }
+    },
+    {
+      "name": "cotton sheet",
+      "material": "cotton",
+      "shape": "box",
+      "why": "the cloth under test. As a cloth part it weighs the shelf's g/m2 x its face (format, Parts), not density x volume. The read (130 g from a 130 g/m2 row) shows that 'face' is the one x-by-z face, 1 m2",
+      "size": {
+        "mm": [
+          1000,
+          0.35,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m as the brief asks; 0.35 mm thick (light woven cotton, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          40.175,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan top (40 + 0.175): touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "cotton sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the sheet has settled onto the pan"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the read is the mean push over this window, divided by g"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "HISTORY, kept honest. Round 1 (Dec 2, the builder): keyed 150 g from memory, BEFORE the run; the run read 130.000 g everywhere. Round 2: re-keyed to 130 g AFTER that run, labelled FITTED, because the shelf row could not be read from this seat. Round 3: the shelf printout ('The shelf today', generated from the studio code) showed 'cotton | fabric | 130 g/m2'. The formula row x ONE face = 130 g/m2 x 1.000 m2 = 130 g equals the frozen key. Round 4 (Dec 3, the builder): relabelled SOURCED under the checker's KEY FIX A. The number 130 is unchanged; only the label and src changed. The formula comes from the shelf row, but the number was first written after a run, and that is said here.",
+    "key": {
+      "g": 130,
+      "is": "SOURCED",
+      "src": "materials.mjs cotton row, 130 g/m2 ('The shelf today', this run) x ONE x-by-z face of 1.000 m2 (gsm per ASTM D3776, RECALLED by name) = 130 g"
+    },
+    "how": "The read is the mean push on the pan over the last 0.2 s, divided by 9.81. It is taken once nothing moves faster than the settle limit and only the sheet touches the pan. Against the row (130 g/m2), the read also says how the engine counts a cloth's face. 130 g means one face, which is correct for gsm. 260 g would mean both sides summed, a doubling bug, and that read would fail this key.",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% TOL_CAP. A replay of a still rigid box reads to 0.000% (rounds 1-3), so 2% is generous"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR. The engine weighs the sheet with the same shelf row the key comes from (cotton, 130 g/m2, x face). A pass shows four things: the replay delivers that weight to the pan; no part is lost or hidden; nothing else is on the scale; and the face is counted ONCE. If the engine summed both big sides, the read would be 260 g against this key's 130 g, and the run would fail. It says nothing about whether real cotton weighs 130 g/m2. History: the number was first fitted to a run in round 2. The shelf row x 1 m2, read in round 3, gives the same 130 g, and the key was relabelled SOURCED in round 4 under KEY FIX A."
+  },
+  "untested": [
+    "DRAPE (asked by the brief): not expressible. A cloth part is one rigid box; it cannot hang over a rod and fold. A 'drape' built from it would be a stiff plate balanced on a bar. Gap: the shelf has no flexible cloth body",
+    "TEAR (asked by the brief): not expressible. The shelf has no sourced cloth tensile strength (grab test ASTM D5034, strip test ASTM D5035, RECALLED by name). 'stitch' breaks the thread, not the cloth, and 'jaw' only slips. A 'tear' built from these would test a seam or a grip. Gap: no cloth strength row and no breakable cloth body",
+    "whether the shelf's cotton gsm is right for real cotton: the key is circular. 130 g/m2 would be a muslin or light quilting cotton, about 3.83 oz/yd2. Real cottons range widely (lawn about 60-80, sheeting about 110-150, denim 300+, RECALLED)",
+    "the shelf row's own label and src: 'The shelf today' prints the value (130 g/m2) but not where it came from. So the key's SOURCED means 'from the shelf listing', not 'from a datasheet', and this recipe cannot say whether the row itself is SOURCED or RECALLED",
+    "the real instrument: a 1.1 m platform scale with a capacity of hundreds of kg resolves roughly 20-100 g (RECALLED) and could not read 130 g to 2%. Real gsm is weighed by die-cutting a 100 cm2 specimen and putting it on a balance (ASTM D3776, RECALLED). The sim's pan is a perfect load cell",
+    "air buoyancy: the sheet displaces 1 m2 x 0.35 mm = 0.35 L of air. At 1.204 kg/m3 (20 C, sea level, RECALLED) that is 0.42 g, so a real scale would read 0.32% light. The engine has no air, so the run reads the full 130 g",
+    "moisture: cotton picks up about 8% of its dry weight in water at the standard 65% RH conditioning (moisture regain, RECALLED). The run's still air at 20 C has no humidity, and the shelf row's moisture state is unknown",
+    "the sheet's thickness: it does not enter the weight (round 1, 0.35 vs 0.30 mm both read 130 g), so the recipe tests no bulk density"
+  ]
+}

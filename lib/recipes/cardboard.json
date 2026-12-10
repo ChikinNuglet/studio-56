@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "cardboard (the material test): a 1 m x 1 m sheet of cardboard laid flat on a steel scale pan and weighed",
+  "words": "cardboard card board corrugated cardboard corrugated board box board boxboard carton board paperboard kraft board brown board cardboard sheet sheet of cardboard flattened box moving box packing board shipping box board gsm grammage basis weight weigh weighing scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 1000 x 1000 mm sheet of the shelf's cardboard (materials.mjs, fabric form, 544 g/m2; 4 mm thick, a guess for single-wall board) is laid flat, at rest, on a 1200 x 1200 x 20 mm steel scale pan standing on the concrete floor. Nothing holds it but the pan under it. The pan is the load cell: every push on it is read every substep, and the mean over the last half second, divided by g, is what the sheet weighs. The drape (hung from a rod) and the tear (pulled until it parts) asked for in the brief are NOT in this recipe: the shelf has no kind that drapes a sheet and no strength row for cardboard (see untested and the notes).",
+  "size": {
+    "m": [
+      1,
+      0.004,
+      1
+    ],
+    "is": "OURS",
+    "src": "the brief's 1 m x 1 m sheet; the 4 mm thickness is a GUESS (single-wall C-flute board, RECALLED as about 4 mm) and does not change the weight: a fabric part weighs gsm x its face"
+  },
+  "mass": {
+    "kg": 0.544,
+    "is": "SOURCED",
+    "src": "materials.mjs cardboard row, 544 g/m2, x 1.000 m2 (the shelf listing printed at this run's start; the row's own source was not re-read by me)"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, the studio rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "taken from the weigh kind's documented minimum (FORMAT.md weigh trap: a part on a pan at 600-1200 Hz rattles past the stillness rule; weigh-pine-cube's minimum 2400 Hz). NOT yet found by this recipe's own sweep: the builder did not run it from this seat. The checker must run --sweep --pull and raise it if 2400 Hz does not hold"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing scale's pan, a steel plate standing on the concrete floor over its whole footprint. It is 100 mm wider than the sheet on every side (two faces exactly as wide as each other make a degenerate contact: FORMAT.md trap)",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "cardboard sheet",
+      "material": "cardboard",
+      "shape": "box",
+      "why": "the sheet under test: 1 m x 1 m, laid flat (big faces up and down), centred on the pan. A cloth-form part: it weighs its g/m2 x its face, 544 g",
+      "size": {
+        "mm": [
+          1000,
+          4,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1000 x 1000 mm is the brief's size; 4 mm thick is a GUESS (single-wall corrugated, RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          22,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face (y 20) on the pan's top face: touching, not inside"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "cardboard sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "it starts at rest on the pan; half a second for any contact ringing to die"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last half second"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room past the window"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row only",
+    "key": {
+      "g": 544,
+      "is": "SOURCED",
+      "src": "materials.mjs cardboard 544 g/m2 x the sheet's face 1.000 m x 1.000 m = 1.000 m2: m = 544.0 g (push on the pan 0.544 x 9.81 = 5.337 N)"
+    },
+    "how": "the sheet settles flat on the pan; the pan's mean push over the last 0.5 s divided by g is 544 g, with nothing but the sheet touching the pan in the window and nothing moving faster than the settle limit",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the clay ball and the cloth weighings read 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine makes the sheet's mass from the same 544 g/m2 x face the key uses. The run checks that the scale reads what lies on it (the pan carries the whole sheet, nothing else holds it or touches the pan, the sheet comes to rest), not that 544 g/m2 is right for real cardboard"
+  },
+  "untested": [
+    "THE DRAPE: no test kind drapes a sheet over a rod. A cloth part is one rigid box in the engine: hung over a rod it would balance or tip off as a flat plank, never fold. Faking it with hang (a rope kind) would test something else. Not built: a GAP (a bendable sheet / shell model and a drape kind are needed)",
+    "THE TEAR: the shelf has no BREAK row for cardboard (no tensile strength, no tear, no burst, no edge crush), so a pull has no limit to reach and would run 'unlimited'. Not built: a GAP (needs a sourced tensile row, e.g. a TAPPI T494-style tensile index for kraft liner, and a way for a cloth part to part)",
+    "crushing flat (flat crush), edge crush (ECT), bending stiffness, puncture: none on the shelf",
+    "the flute direction (machine vs cross direction): the sheet has no grain in this recipe",
+    "water and humidity: real board loses most of its strength wet and gains weight; the sheet is dry at 20 C",
+    "the thickness (4 mm) is a guess and does not enter the weight; any thickness reads the same 544 g"
+  ]
+}

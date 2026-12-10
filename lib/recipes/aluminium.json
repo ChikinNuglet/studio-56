@@ -1,0 +1,148 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "aluminium (the material test): a 100 mm aluminium cube set on a scale pan and weighed",
+  "words": "aluminium aluminum alu ali metal light metal block cube billet bar stock weight weigh weighing how heavy heaviness density mass kilogram kilo scale balance pan 6061 alloy aluminium cube one litre",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the brief: a 0.1 m cube (one litre)"
+  },
+  "mass": {
+    "kg": 2.7,
+    "is": "SOURCED",
+    "src": "materials.mjs aluminium 2700 kg/m3 x 0.001 m3 (the shelf row; the same number pure aluminium and 6061 are usually given, 2.70 g/cm3, RECALLED)"
+  },
+  "says": "A 100 mm cube of aluminium (materials.mjs 'aluminium', 2700 kg/m3) is set down flat on the pan of a scale: a steel bench plate 200 x 20 x 200 mm standing on the concrete floor, wider than the cube on every side so no two faces meet flush edge to edge. Nothing else touches the pan and nothing holds the cube but the pan under it. The weigh kind reads every push on the pan every substep, and once nothing moves faster than the settle limit it takes the mean push over the window and divides by g. That is the cube's weight in grams. The bending half of the brief (a 1 m beam bending by E and yielding) is NOT in this recipe: see the notes and 'untested'.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "FORMAT.md weigh trap: a cube on a pan at 600-1200 Hz rattles about 8 mm/s and the stillness rule refuses it, so weigh's minimum is 2400 Hz (found on the 0.571 kg pine cube). This cube is 4.7x heavier on a steel pan. The sweep must confirm 2400 holds for it. If it does not, raise this and say so; do not tune anything else"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan, a load cell: a steel plate standing flat on the concrete floor over its whole footprint. It is the only bench part, and the weigh kind reads every push on it every substep",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS",
+        "src": "50 mm wider than the cube on every side (FORMAT trap: two faces exactly as wide as each other, flush, make a degenerate contact)"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), top at 20 mm"
+      }
+    },
+    {
+      "name": "aluminium cube",
+      "material": "aluminium",
+      "shape": "box",
+      "why": "the thing being weighed: one litre of aluminium",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the brief: a 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face resting on the pan top (20 mm) at step 0, centred, so it starts touching and is not dropped"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "aluminium cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the cube starts touching and at rest, so 0.5 s leaves time for the contact to stop ringing"
+    },
+    "window": {
+      "s": 0.25,
+      "is": "OURS",
+      "src": "the read: the mean push over the last quarter second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room for the stillness rule to be met before the window"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run, by hand from the shelf row",
+    "key": {
+      "g": 2700,
+      "is": "SOURCED",
+      "src": "m = rho x V = 2700 kg/m3 (materials.mjs aluminium, the shelf row printed in 'The shelf today') x (0.100 m)^3 = 2.700 kg = 2700 g. Hand check: 2.7 g/cm3 x 1000 cm3 = 2700 g"
+    },
+    "how": "the mean push of the cube on the pan over the window, divided by g, once nothing moves faster than the settle limit and nothing but the cube touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap. The pine cube reference reads 0.000%, and 2% leaves room only for a contact still ringing"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine gives the cube its mass from the same materials.mjs density (2700 kg/m3) the key uses. A pass shows the replay carries the whole weight through the pan and nothing else (no prop, no second toucher, no rattle, no sink). It does not show that 2700 is aluminium's real density. That rests on the shelf row's own source."
+  },
+  "untested": [
+    "BENDING AND YIELD (the brief's 1 m beam): not in this recipe. The bend and break kinds build the beam from breaking.mjs BREAK rows (beamRigid), and 'The shelf today' has NO aluminium BREAK row: no yield, no ft, no fs. materials.mjs gives aluminium E 69 GPa, but a beam needs its strength row too, and writing a yield strength into a recipe would be inventing it. A shelf gap: a sourced aluminium row (an alloy named, e.g. 6061-T6 with E, Fy, fu and its source) must go into breaking.mjs first. Then bend (sag = P L^3 / 48 E I) and break (ductile: 4 Fy Zp / L, as break-flat-bar.json) can be keyed from it",
+    "which alloy: materials.mjs says only 'aluminium'. 2700 kg/m3 fits pure aluminium and 6061 (RECALLED); 7075 (about 2810) or cast alloys weigh more",
+    "the density is at room temperature. Thermal expansion is not modelled (the studio's 20 C)",
+    "air buoyancy (about 1.2 g on a litre, 0.04%) is not modelled. A real scale would read 2698.8 g",
+    "the pan is a perfect load cell (the kind reads the engine's pushes): a real scale's calibration, creep and drift are not tested",
+    "aluminium on steel friction: the cube is set down level and never slides, so whatever touch.mjs gives this pair is not tested"
+  ]
+}

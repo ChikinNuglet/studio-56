@@ -1,0 +1,110 @@
+{
+ "system": "steel-ball-cooling",
+ "about": "a 50 mm steel ball at 80 C cooling in still 20 C air for one hour (Biot about 0.002: the lumped law holds)",
+ "sources": {
+  "shelf": {
+   "cite": "Studio 56 lib/stock/materials.mjs: steel density 7850 kg/m3",
+   "url": "",
+   "tag": "READ",
+   "record": "read off the shelf"
+  },
+  "recalled": {
+   "cite": "carbon steel specific heat about 490 J/(kg K) at room temperature (common handbook value)",
+   "url": "",
+   "tag": "RECALLED",
+   "record": "from memory"
+  },
+  "convection": {
+   "cite": "still-air free convection h about 2-25 W/(m2 K) (Incropera & DeWitt, table 1.1); 10 picked inside it",
+   "url": "",
+   "tag": "GUESS",
+   "record": "a pick inside a recalled range"
+  },
+  "ours": {
+   "cite": "the example's own choices (size, temperatures, step, length)",
+   "url": "",
+   "tag": "GUESS",
+   "record": "chosen for the example"
+  }
+ },
+ "constants": {
+  "one": {
+   "v": 1,
+   "unit": "",
+   "src": "ours"
+  },
+  "D": {
+   "v": 0.05,
+   "unit": "m",
+   "src": "ours",
+   "note": "ball diameter"
+  },
+  "rho_steel": {
+   "v": 7850,
+   "unit": "kg/m3",
+   "src": "shelf"
+  },
+  "cp_steel": {
+   "v": 490,
+   "unit": "J/(kg K)",
+   "src": "recalled"
+  },
+  "h_air": {
+   "v": 10,
+   "unit": "W/(m2 K)",
+   "src": "convection"
+  },
+  "T_air": {
+   "v": 20,
+   "unit": "C",
+   "src": "ours"
+  },
+  "T_start": {
+   "v": 80,
+   "unit": "C",
+   "src": "ours"
+  },
+  "dt": {
+   "v": 0.1,
+   "unit": "s",
+   "src": "ours"
+  },
+  "T_run": {
+   "v": 3600,
+   "unit": "s",
+   "src": "ours"
+  }
+ },
+ "grid": {
+  "segs": "one",
+  "sides": 1
+ },
+ "populations": {
+  "Ball": {
+   "single": "one",
+   "gap_in": false,
+   "families": [
+    {
+     "use": "newton-cooling",
+     "with": {
+      "h": "h_air",
+      "area": "pi*D^2",
+      "rho": "rho_steel",
+      "vol": "pi*D^3/6",
+      "cp": "cp_steel",
+      "Tair": "T_air",
+      "T0": "T_start"
+     }
+    }
+   ]
+  }
+ },
+ "energy": {
+  "reserve": "0",
+  "flows": []
+ },
+ "run": {
+  "dt_s": "dt",
+  "T_s": "T_run"
+ }
+}

@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "canvas (the material test): a 1 m x 1 m sheet of canvas laid flat on a scale pan, weighed against its gsm",
+  "words": "canvas cotton canvas duck cotton duck duck cloth sailcloth tarp tarpaulin tent cloth heavy cloth heavy fabric sheet of canvas canvas sheet square metre of canvas gsm grams per square metre fabric weight cloth weight weigh weighing scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "One square metre of canvas (1000 x 1000 mm, about 0.6 mm thick) is laid flat on a steel scale pan that stands on the concrete floor. Nothing holds the sheet: it rests on the pan under its own weight. The pan is a load cell (the weigh test kind reads every push on it, every substep). Once the sheet has stopped moving, the mean push over the read window divided by g is its weight, which should be the shelf's 342 g/m2 times 1.000 m2. The sheet is ONE flat box here, as the shelf models cloth for weighing; it does not drape or tear in this recipe (see untested).",
+  "size": {
+    "m": [
+      1,
+      0.0006,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m is the brief's sheet; the 0.6 mm thickness is a GUESS for a 342 g/m2 canvas (it does not change the weight: a fabric weighs gsm x its face)"
+  },
+  "mass": {
+    "kg": 0.342,
+    "is": "SOURCED",
+    "src": "materials.mjs canvas 342 g/m2 (the shelf row as printed in 'The shelf today', Dec 2026) x 1.000 m2; the row's own source was not re-read by me"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate; twice weigh's known minimum"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "taken from FORMAT.md's weigh trap (a part on a pan at 600-1200 Hz rattles ~8 mm/s and the stillness rule refuses it; weigh's minimum 2400 Hz). NOT yet confirmed by this recipe's own sweep: the checker must run run.mjs --sweep --pull and raise this if 2400 does not hold for a thin, light sheet"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan (a load cell under it): a steel plate standing on the concrete floor, 100 mm wider than the sheet each way so the sheet lies wholly on it and no edge hangs over (FORMAT trap: faces exactly as wide as each other are a degenerate contact)",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "canvas sheet",
+      "material": "canvas",
+      "shape": "box",
+      "why": "one square metre of canvas, laid flat; a cloth part weighs its g/m2 x its face (the box's two big sides, 1000 x 1000 mm)",
+      "size": {
+        "mm": [
+          1000,
+          0.6,
+          1000
+        ],
+        "is": "GUESS",
+        "src": "1000 x 1000 is the brief (OURS); 0.6 mm thick is a GUESS for a ~10 oz/yd2 cotton duck (RECALLED, not re-read): the weight does not use it"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.3,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face on the pan's top (y 20), centred on the pan"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "canvas sheet"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the sheet has settled on the pan (it starts touching it, at rest)"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last half second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row and the sheet's area",
+    "key": {
+      "g": 342,
+      "is": "SOURCED",
+      "src": "materials.mjs canvas 342 g/m2 (shelf row) x 1.000 m x 1.000 m = 342.0 g"
+    },
+    "how": "the sheet lies still on the pan; the pan reads its push, every substep; mean push over the last 0.5 s / 9.81 = the sheet's mass in grams. Nothing but the sheet touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% cap; a rigid flat box at rest on a fixed pan has no reason to read off by more than the settle jitter"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine gives the sheet its mass from the same 342 g/m2 row the key uses. This checks that the replay carries the weight onto the pan whole (no hidden support, no lost push, no sinking, settled at every frame rate and step), not that 342 g/m2 is the right weight for canvas. A real canvas is sold from about 200 to 600 g/m2 (7 to 18 oz/yd2 duck, RECALLED): the row names one weight, not every canvas"
+  },
+  "untested": [
+    "THE DRAPE IS NOT TESTED (a GAP, not a pass): the brief asks for the sheet hung from a real rod, draping under 9.81 with no pin. No test kind on the shelf drapes a cloth: 'hang' hangs a beam part of a material with a BREAK row (a rope) and keys its stretch, and canvas has no BREAK row; a cloth part is one rigid flat box, which cannot fold over a rod. Faking it (stitching strips to a rod, or a rope standing in for the sheet) would test the thread or the rope, not canvas. It needs a cloth-bending test kind and a canvas bending stiffness row (e.g. a cantilever drape-length test, ASTM D1388) on the shelf first",
+    "THE TEAR IS NOT TESTED (a GAP, not a pass): there is no canvas row in breaking.mjs, sewing.mjs or anywhere on the shelf with a tensile or tearing strength, and the rules forbid inventing one. A pull in the 'jaw' would only read the jaw slipping (the cloth box has no way to tear): that tests the jaw, not canvas. It needs a sourced row (grab or strip tensile strength, ASTM D5034 / D5035, warp and weft separately; tearing strength, ASTM D2261) and a cloth-tearing mechanism in the engine",
+    "the gsm row itself: the key and the engine share it (see notIndependent); a different canvas (lighter artist's canvas, heavier duck) weighs differently",
+    "the sheet's thickness (0.6 mm, GUESS) is not read by the weight; it only sets the box's contact height",
+    "moisture: cotton canvas takes up water and weighs more when damp; the row is taken as conditioned cloth at 20 C"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "rubber ball dropped 1 m onto concrete: how high it bounces back (the rubber material test)",
+  "words": "rubber rubber ball solid rubber ball bouncy ball bounce bounces bouncing rebound rebound height drop dropped drop test ball on concrete ball on the floor coefficient of restitution restitution how high does a ball bounce rubber material test elastic",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A solid rubber ball, 50 mm across, is let go from rest with its bottom 1000 mm above the concrete floor. Nothing holds it: it falls, hits the floor, and bounces back up. The test reads the top of its first rebound. Beside the drop stands a steel gauge post, the rule you would read the height against. The ball never touches it. It is there because the runner needs one box part it builds.",
+  "size": {
+    "m": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "is": "OURS",
+    "src": "the brief: a 50 mm ball"
+  },
+  "mass": {
+    "kg": 0.06218,
+    "is": "SOURCED",
+    "src": "materials.mjs rubber 950 kg/m3 x pi d^3 / 6 = 950 x 6.545e-5 m3 = 0.062177 kg"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "GUESS",
+      "src": "NOT swept by me (the builder could not run run.mjs this seat). Set high so the 600-2400 Hz runs fall below it and are only reported; the checker's --sweep says whether 4800 holds and whether it can come down"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "gauge post",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the rule the rebound is read against, standing on the floor 200 mm to one side of the drop line. The ball never reaches it (the drop kind's touch watch fails the event if it does). Kept because a recipe with round parts must keep one part recipe.mjs builds",
+      "size": {
+        "mm": [
+          40,
+          1100,
+          40
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          200,
+          550,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), 200 mm from the ball's centre line: 175 mm clear of its side"
+      }
+    },
+    {
+      "name": "rubber ball",
+      "material": "rubber",
+      "shape": "ball",
+      "why": "the material under test: a solid rubber ball",
+      "size": {
+        "mm": [
+          50,
+          50,
+          50
+        ],
+        "is": "OURS",
+        "src": "the brief: a 50 mm ball"
+      },
+      "at": {
+        "mm": [
+          0,
+          1025,
+          0
+        ],
+        "is": "OURS",
+        "src": "centre 1025 mm up, so its bottom is h0 = 1000 mm above the floor"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "drop",
+    "part": "rubber ball",
+    "until": {
+      "s": 1.6,
+      "is": "OURS",
+      "src": "fall sqrt(2 h0 / g) = 0.4515 s, rise to ~555 mm sqrt(2 x 0.555 / 9.81) = 0.336 s: rebound top at ~0.79 s, with room for the parabola's frames after it"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (materials layer, slug rubber), BEFORE any run of this recipe, by hand from h1 = e^2 h0 and the shelf's concrete|rubber bounce row",
+    "read": "bounce.rebound_mm",
+    "key": {
+      "mm": 555.03,
+      "is": "SOURCED",
+      "src": "h1 = e^2 x h0 = 0.745^2 x 1000 mm = 0.555025 x 1000 = 555.025 mm. e = 0.745 is the touch.mjs 'concrete|rubber' row that carries bounce (FORMAT.md: ITF tennis-ball rebound band, the same row the drop-rubber-ball reference keys from); h0 = 1000 mm, this recipe's drop height. No air: still air and the engine has no drag on a free ball"
+    },
+    "how": "the ball falls 1000 mm, meets the concrete at sqrt(2 g h0) = 4.429 m/s, leaves at e x that = 3.300 m/s, and rises e^2 h0 = 555 mm. The read is the top of that first rebound, after a real landing",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS",
+      "src": "the studio cap (TOL_CAP)"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR. The engine's bounce uses the same e = 0.745 row the key squares. This run checks that the drop REPLAYS e honestly at every frame rate and step: the fall, the landing found within a frame, no spin, no energy from nowhere, the touch watch. It does not check that 0.745 is right for solid rubber. The g and the 1000 mm are the only other numbers, and both are shared too."
+  },
+  "untested": [
+    "THE SQUASH. The brief says 'squash and bounce'. The format cannot test the squash for rubber, so it is not faked. The drop kind's ball is a rigid sphere and never flattens. clay-drop squashes only mpm.mjs CLAY rows (plasticine), and there is no rubber row. The shelf lists no E for rubber, so even a Hertz hand estimate of the flat spot has nothing sourced to stand on. GAP: a rubber E (and an MPM or Hertz squash read) is needed before the squash can be keyed",
+    "whether 0.745 is SOLID rubber's restitution at all: the row comes from the ITF tennis-ball band (a pressurised, felted, hollow ball dropped 100 in onto concrete, rebound 53-58 in, e about 0.73-0.76). Real solid rubber balls run from about 0.6 (cheap) to about 0.9 (a polybutadiene 'super ball'). RECALLED, not re-read; the material's own e is a GAP",
+    "speed dependence: the ITF drop meets the floor at about 7.1 m/s, this one at 4.4 m/s; real rubber's e rises a little at lower speed. The shelf has one e for every speed",
+    "air drag (still air is assumed; the engine adds none to a free ball): for a 62 g, 50 mm ball over 1 m it would take a few millimetres off the rebound, under 1%. Not modelled",
+    "heat, wear, temperature: cold rubber bounces lower; 20 C only",
+    "the second and later bounces, and spin: only the first rebound is read",
+    "the floor's give: the concrete plane is rigid; a real slab on soil is near enough"
+  ]
+}

@@ -1,0 +1,1628 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "shelf unit: a 1.8 m pine bookcase, five shelves on screwed cleats, standing on the floor with a row of books on a shelf",
+  "words": "shelf unit shelving unit bookcase book case bookshelf bookshelves shelves shelf rack shelving storage shelves standing shelf etagere display shelf pine bookcase wooden shelves cleat cleats shelf cleat screwed shelf books on a shelf layer things",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.8,
+      1.8,
+      0.286
+    ],
+    "is": "OURS",
+    "src": "800 mm wide outside (two 16 mm sides, 768 mm between them), 1800 mm tall, 286 mm deep (a 1x12 board, 11 1/4 in, RECALLED)"
+  },
+  "mass": {
+    "kg": 35.641,
+    "is": "SOURCED",
+    "src": "materials.mjs pine 571 kg/m3 x the parts as built: sides 9.40643 + shelves 9.44754 + cleats 16.7874 = 35.64136 kg (books not counted)"
+  },
+  "says": "A 1.8 m pine bookcase. Two 16 x 286 mm pine sides stand on the concrete floor, 768 mm apart. Five 16 mm pine shelves (766 x 270 mm, 1 mm of play at each end) each rest on two pine cleats (140 x 84 x 250 mm), one against each side. Each cleat is screwed to its side by three #8 wood screws in a triangle, driven through the side. Each shelf end is screwed down into its cleat by three more #8 screws in a triangle. That is 60 screws, all point holds. Three holds not on one line fix a body in all six ways, so every side+cleat group and every shelf+cleat group is one rigid piece. The frame is therefore a frame, not a parallelogram: last round's shelf ends were two screws on one line along z, which is a hinge. A row of books stands on the middle shelf: an MDF block of a book's density, 740 x 230 x 200 mm, 25.5 kg. The two sides must carry the unit and the books, with nothing else holding anything, nothing sliding and nothing buckling.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "GUESS",
+      "src": "NOT SWEPT: the builder's seat could not run run.mjs this round. 4800 is the sit references' order of step, not a finding. The sweep from 600 Hz up must set it, and the 96 vs 384 jointIters comparison must be shown at it"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor; no bench in this recipe"
+    },
+    "jointIters": {
+      "count": 96,
+      "is": "OURS",
+      "src": "60 screw holds on 17 bodies, solved one after another: 4x the default, by the stitch / peg traps. Owed: the same run at 384 to show it has converged"
+    }
+  },
+  "parts": [
+    {
+      "name": "left side",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "the left upright: a 1x12 pine board on its end, standing on its 16 mm edge on the floor",
+      "size": {
+        "mm": [
+          16,
+          1800,
+          286
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -392,
+          900,
+          0
+        ],
+        "is": "OURS",
+        "src": "inner face at x -384, bottom on the floor"
+      }
+    },
+    {
+      "name": "right side",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "the right upright, the mirror of the left",
+      "size": {
+        "mm": [
+          16,
+          1800,
+          286
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          392,
+          900,
+          0
+        ],
+        "is": "OURS",
+        "src": "inner face at x +384"
+      }
+    },
+    {
+      "name": "block L1",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 1's left cleat: 140 wide so two screw rows fit along the shelf's grain (15 d from the shelf end, 10 d apart) clear of the side screws' tips (x -350); 84 tall so two side-screw rows fit 7 d from its faces; 250 long so screws at z +-60 keep 15 d from its ends (grain z)",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -314,
+          77,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 35..119; against the left side's inner face"
+      }
+    },
+    {
+      "name": "block R1",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 1's right cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          314,
+          77,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "block L2",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 2's left cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -314,
+          488,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 446..530"
+      }
+    },
+    {
+      "name": "block R2",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 2's right cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          314,
+          488,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "block L3",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 3's left cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -314,
+          899,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 857..941"
+      }
+    },
+    {
+      "name": "block R3",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 3's right cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          314,
+          899,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "block L4",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 4's left cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -314,
+          1310,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 1268..1352"
+      }
+    },
+    {
+      "name": "block R4",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 4's right cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          314,
+          1310,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "block L5",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 5's left cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -314,
+          1721,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 1679..1763"
+      }
+    },
+    {
+      "name": "block R5",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "shelf 5's right cleat",
+      "size": {
+        "mm": [
+          140,
+          84,
+          250
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          314,
+          1721,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "shelf 1",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the bottom shelf, 1 mm of play at each end against the sides (no end contact)",
+      "size": {
+        "mm": [
+          766,
+          16,
+          270
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          127,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 119..135, resting on blocks L1 / R1"
+      }
+    },
+    {
+      "name": "shelf 2",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a shelf; 411 mm pitch",
+      "size": {
+        "mm": [
+          766,
+          16,
+          270
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          538,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 530..546"
+      }
+    },
+    {
+      "name": "shelf 3",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the middle shelf, the one loaded with books",
+      "size": {
+        "mm": [
+          766,
+          16,
+          270
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          949,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 941..957"
+      }
+    },
+    {
+      "name": "shelf 4",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a shelf",
+      "size": {
+        "mm": [
+          766,
+          16,
+          270
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          1360,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 1352..1368"
+      }
+    },
+    {
+      "name": "shelf 5",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the top shelf, 20 mm under the sides' tops",
+      "size": {
+        "mm": [
+          766,
+          16,
+          270
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          1771,
+          0
+        ],
+        "is": "OURS",
+        "src": "y 1763..1779"
+      }
+    },
+    {
+      "name": "row of books",
+      "material": "MDF",
+      "shape": "box",
+      "why": "a row of books along a shelf, as one block. There is no book material on the shelf (a GAP); MDF's 750 kg/m3 lies inside a book's ~600-900 (paper ~800, printer paper 80 g/m2 at ~0.1 mm, RECALLED). Its 230 mm height stays clear of block L4/R4 above (1187 < 1268)",
+      "size": {
+        "mm": [
+          740,
+          230,
+          200
+        ],
+        "is": "OURS",
+        "src": "740 mm of ordinary hardbacks, 230 mm tall, 200 mm deep"
+      },
+      "at": {
+        "mm": [
+          0,
+          1072,
+          0
+        ],
+        "is": "OURS",
+        "src": "standing on shelf 3's top (957), centred"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "screw",
+      "name": "side L1 a",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L1"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          65,
+          -60
+        ],
+        "is": "OURS",
+        "src": "65 from the side's bottom end (>= 15 d = 63), 30 from the block's bottom (>= 7 d = 29.4)"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L1 b",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L1"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          65,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L1 c",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L1"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          89,
+          0
+        ],
+        "is": "OURS",
+        "src": "the triangle's apex: not on the a-b line, so the cleat cannot turn about it"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L2 a",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L2"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          476,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L2 b",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L2"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          476,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L2 c",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L2"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          500,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L3 a",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L3"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          887,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L3 b",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L3"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          887,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L3 c",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L3"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          911,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L4 a",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L4"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          1298,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L4 b",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L4"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          1298,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L4 c",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L4"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          1322,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L5 a",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L5"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          1709,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L5 b",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L5"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          1709,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side L5 c",
+      "size": "#8 wood screw",
+      "between": [
+        "left side",
+        "block L5"
+      ],
+      "at": {
+        "mm": [
+          -384,
+          1733,
+          0
+        ],
+        "is": "OURS",
+        "src": "67 from the side's top end (>= 63)"
+      },
+      "driven": "+x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R1 a",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R1"
+      ],
+      "at": {
+        "mm": [
+          384,
+          65,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R1 b",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R1"
+      ],
+      "at": {
+        "mm": [
+          384,
+          65,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R1 c",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R1"
+      ],
+      "at": {
+        "mm": [
+          384,
+          89,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R2 a",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R2"
+      ],
+      "at": {
+        "mm": [
+          384,
+          476,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R2 b",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R2"
+      ],
+      "at": {
+        "mm": [
+          384,
+          476,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R2 c",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R2"
+      ],
+      "at": {
+        "mm": [
+          384,
+          500,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R3 a",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R3"
+      ],
+      "at": {
+        "mm": [
+          384,
+          887,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R3 b",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R3"
+      ],
+      "at": {
+        "mm": [
+          384,
+          887,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R3 c",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R3"
+      ],
+      "at": {
+        "mm": [
+          384,
+          911,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R4 a",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R4"
+      ],
+      "at": {
+        "mm": [
+          384,
+          1298,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R4 b",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R4"
+      ],
+      "at": {
+        "mm": [
+          384,
+          1298,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R4 c",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R4"
+      ],
+      "at": {
+        "mm": [
+          384,
+          1322,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R5 a",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R5"
+      ],
+      "at": {
+        "mm": [
+          384,
+          1709,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R5 b",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R5"
+      ],
+      "at": {
+        "mm": [
+          384,
+          1709,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "side R5 c",
+      "size": "#8 wood screw",
+      "between": [
+        "right side",
+        "block R5"
+      ],
+      "at": {
+        "mm": [
+          384,
+          1733,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-x"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 1 L a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 1",
+        "block L1"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          119,
+          -60
+        ],
+        "is": "OURS",
+        "src": "64 from the shelf end (>= 15 d = 63), 65 into the block from its -x face, 65 from its z ends"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 1 L b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 1",
+        "block L1"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          119,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 1 L c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 1",
+        "block L1"
+      ],
+      "at": {
+        "mm": [
+          -275,
+          119,
+          0
+        ],
+        "is": "OURS",
+        "src": "44 along the shelf's grain from a and b (>= 10 d = 42), 31 from the block's +x face (>= 29.4): the third point, off the a-b line, so the shelf end cannot hinge about z"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 1 R a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 1",
+        "block R1"
+      ],
+      "at": {
+        "mm": [
+          319,
+          119,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 1 R b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 1",
+        "block R1"
+      ],
+      "at": {
+        "mm": [
+          319,
+          119,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 1 R c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 1",
+        "block R1"
+      ],
+      "at": {
+        "mm": [
+          275,
+          119,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 2 L a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 2",
+        "block L2"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          530,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 2 L b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 2",
+        "block L2"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          530,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 2 L c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 2",
+        "block L2"
+      ],
+      "at": {
+        "mm": [
+          -275,
+          530,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 2 R a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 2",
+        "block R2"
+      ],
+      "at": {
+        "mm": [
+          319,
+          530,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 2 R b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 2",
+        "block R2"
+      ],
+      "at": {
+        "mm": [
+          319,
+          530,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 2 R c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 2",
+        "block R2"
+      ],
+      "at": {
+        "mm": [
+          275,
+          530,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 3 L a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 3",
+        "block L3"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          941,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 3 L b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 3",
+        "block L3"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          941,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 3 L c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 3",
+        "block L3"
+      ],
+      "at": {
+        "mm": [
+          -275,
+          941,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 3 R a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 3",
+        "block R3"
+      ],
+      "at": {
+        "mm": [
+          319,
+          941,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 3 R b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 3",
+        "block R3"
+      ],
+      "at": {
+        "mm": [
+          319,
+          941,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 3 R c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 3",
+        "block R3"
+      ],
+      "at": {
+        "mm": [
+          275,
+          941,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 4 L a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 4",
+        "block L4"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          1352,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 4 L b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 4",
+        "block L4"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          1352,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 4 L c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 4",
+        "block L4"
+      ],
+      "at": {
+        "mm": [
+          -275,
+          1352,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 4 R a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 4",
+        "block R4"
+      ],
+      "at": {
+        "mm": [
+          319,
+          1352,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 4 R b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 4",
+        "block R4"
+      ],
+      "at": {
+        "mm": [
+          319,
+          1352,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 4 R c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 4",
+        "block R4"
+      ],
+      "at": {
+        "mm": [
+          275,
+          1352,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 5 L a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 5",
+        "block L5"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          1763,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 5 L b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 5",
+        "block L5"
+      ],
+      "at": {
+        "mm": [
+          -319,
+          1763,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 5 L c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 5",
+        "block L5"
+      ],
+      "at": {
+        "mm": [
+          -275,
+          1763,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 5 R a",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 5",
+        "block R5"
+      ],
+      "at": {
+        "mm": [
+          319,
+          1763,
+          -60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 5 R b",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 5",
+        "block R5"
+      ],
+      "at": {
+        "mm": [
+          319,
+          1763,
+          60
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    },
+    {
+      "kind": "screw",
+      "name": "shelf 5 R c",
+      "size": "#8 wood screw",
+      "between": [
+        "shelf 5",
+        "block R5"
+      ],
+      "at": {
+        "mm": [
+          275,
+          1763,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "row of books",
+    "seat": "shelf 3",
+    "legs": [
+      "left side",
+      "right side"
+    ],
+    "build": [
+      "left side",
+      "right side",
+      "block L1",
+      "block R1",
+      "block L2",
+      "block R2",
+      "block L3",
+      "block R3",
+      "block L4",
+      "block R4",
+      "block L5",
+      "block R5",
+      "shelf 1",
+      "shelf 2",
+      "shelf 3",
+      "shelf 4",
+      "shelf 5"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the unit has settled on the floor"
+    },
+    "hold": {
+      "s": 2,
+      "is": "OURS",
+      "src": "the legs' pushes read over the last 0.2 s of it"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (shelf unit, round 4), BEFORE any run of this recipe. No run was made in this seat",
+    "key": {
+      "N": 300.046,
+      "is": "SOURCED",
+      "src": "statics: each side carries half the whole weight (the books are centred, the unit is symmetric). Masses from materials.mjs densities x the parts as built: sides 2 x 0.016 x 1.8 x 0.286 x 571 = 9.40643 kg; shelves 5 x 0.766 x 0.016 x 0.270 x 571 = 9.44754 kg; cleats 10 x 0.140 x 0.084 x 0.250 x 571 = 16.7874 kg; books 0.740 x 0.230 x 0.200 x 750 (MDF) = 25.53 kg; total 61.17136 kg x 9.81 = 600.091 N; / 2 = 300.046 N"
+    },
+    "how": "the unit stands on its two sides with a row of books on shelf 3. Each side pushes the floor with half of everything, about 300 N, far under its Euler load: I = 0.286 x 0.016^3 / 12 = 9.762e-8 m4, K = 2 (no stretcher joined to both sides), pi^2 x 12.3e9 x I / 3.6^2 = 914 N. Each shelf end hangs on its three screws and its cleat, and each cleat on three screws in the side. Nothing slides, nothing breaks, nothing moves",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "the event already demands the legs carry everything within 2%"
+    },
+    "independent": false,
+    "notIndependent": "the key uses the same densities the engine weighs the parts with, and with two legs carrying everything (an event clause) their mean IS half the weight: the number is bookkeeping. What this run really tests is the event: the unit stands still on its own two sides; no screw lets go; no hidden hold; no side slides 1 mm or buckles; the books' push on shelf 3 is their weight; shelf 3 stays level within 1 deg"
+  },
+  "untested": [
+    "books on EVERY shelf at once: sit takes one weight on one seat and refuses any other free part, so one row is tested, on shelf 3. Every shelf is built the same (same span, cleats and screws), so the one stands for each, but the sides' load with five rows (about 425 N a side) is NOT run. The Euler margin there is 914 N",
+    "the shelf BOARD bending under its books: the shelves are rigid boxes here. A 16 mm pine board over a ~490 mm clear span between cleats sags under books in life; the kept shelf / plank recipes or a bend test of the board are where that lives",
+    "racking: a sideways shove at the top. The screw triangles are the only thing against it, as there is no back panel; not loaded here",
+    "tipping forward when a loaded top shelf is pulled (a real bookcase is tied to the wall); not run",
+    "the screws' own limits (grip 108.25 G^2 D L, EC5 sideways) are far from reached: the worst screw carries order 50-80 N against kN-class holds",
+    "books are an MDF block of a book's density, not books (no book material on the shelf: GAP)"
+  ]
+}

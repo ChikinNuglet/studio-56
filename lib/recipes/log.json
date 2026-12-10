@@ -1,0 +1,143 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "log: a cut green pine log, sawn square, 1 m long, let go on still water to see how deep it floats",
+  "words": "log logs cut log sawn log squared log hewn log timber baulk balk cant beam log float floating log floats driftwood raft log green wood green pine fresh cut pine wet wood unseasoned wood lumber log in water buoyancy draft draught waterline how deep it floats",
+  "home": "Studio 56 water tank (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.2,
+      0.25
+    ],
+    "is": "OURS",
+    "src": "a 1 m length sawn square from a green pine log about 320 mm across (the 250 x 200 face fits inside its circle: diagonal 320 mm)"
+  },
+  "mass": {
+    "kg": 42.5,
+    "is": "OURS",
+    "src": "shelf density times our size: materials.mjs green pine 850 kg/m3 x 1.000 x 0.200 x 0.250 m = 42.5 kg"
+  },
+  "says": "A 1 m length of green pine, cut from a log and sawn square to 250 mm wide by 200 mm deep, grain along its length. It is let go level and at rest with its bottom on the still clean water of the float tank and nothing else holding it. The water pushes up on each of its 8 x 8 columns by rho g times the wet length and drags its wet bottom. It sinks, bobs, and settles. The read is how deep its bottom sits below the surface once it has come to rest with its top dry. It is a SAWN log, not a round one: the float kind builds a box's columns, and a box of the same area as the round section would float at the wrong depth. The roll this thing is also known for is not tested here (see untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT by this builder (no run in this seat). Picked because one floating box with an 8 x 8 column buoyancy has no stiff joints and heaves at about 1.2 Hz, far below any step. run.mjs --sweep --pull must confirm it holds at 2400 / 4800 / 9600, or it is raised and relabelled with the sweep that found it"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, the tank's bottom"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "green pine log",
+      "material": "green pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a cut length of fresh, unseasoned pine sawn square (a cant). Wider (250 mm) than deep (200 mm) so it floats flat with a clear margin: across its width GM = d/2 + b^2/(12 d) - h/2 = 85.15 + 30.58 - 100 = +15.7 mm (a 200 x 200 square would have only +4.7 mm)",
+      "size": {
+        "mm": [
+          1000,
+          200,
+          250
+        ],
+        "is": "OURS",
+        "src": "1 m long (the brief's real size), 200 deep, 250 wide"
+      },
+      "at": {
+        "mm": [
+          0,
+          700,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred over the tank, its bottom (700 - 100 = 600 mm) exactly on the water surface at tank.level 600 mm, as the float kind asks"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "float",
+    "part": "green pine log",
+    "tank": {
+      "water": "clean",
+      "level": {
+        "mm": 600,
+        "is": "OURS",
+        "src": "deep enough that the log, overshooting on its first plunge to about 260-340 mm, never reaches the tank floor"
+      },
+      "inside": {
+        "mm": [
+          2000,
+          1000
+        ],
+        "is": "OURS",
+        "src": "twice the log's length and four times its width: it can bob and drift a little without touching a wall"
+      }
+    },
+    "settle": {
+      "s": 120,
+      "is": "OURS",
+      "src": "worked by hand: heave stiffness rho g A = 998.2 x 9.81 x 0.25 = 2448 N/m, mass 42.5 kg, about 1.2 Hz; quadratic flat-plate drag (c = 0.5 rho Cd A, about 146 kg/m) shrinks the bob as a(t) = 1 / (1/a0 + 11 t /m): about 1 mm at 90 s, 0.75 mm at 120 s, under the kind's 2 mm rest rule. 60 s was not enough on paper (about 1.5 mm, 3 mm peak to peak)"
+    },
+    "until": {
+      "s": 130,
+      "is": "OURS",
+      "src": "10 s of reading after the settle"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, by hand from the shelf rows below",
+    "read": "float.draft_mm",
+    "key": {
+      "mm": 170.307,
+      "is": "SOURCED",
+      "src": "Archimedes for a flat-floating box: d = (rho_log / rho_water) x h = (850 / 998.2) x 200 mm = 0.851533 x 200 = 170.307 mm. 850 kg/m3: materials.mjs 'green pine' (shelf row). 998.2 kg/m3: clean fresh water at 20 C (standard water-density tables, the same value the float-pine-block reference keys with). Freeboard left dry: 29.69 mm"
+    },
+    "how": "let go on the water it plunges, overshoots past its waterline, bobs at about 1.2 Hz, and the water's drag brings it to rest floating level with 170.3 mm under the surface and 29.7 mm of its top dry",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% cap; a box floating flat has no shape error in Archimedes, so anything off by 2% is the replay"
+    },
+    "checks": [
+      {
+        "read": "float.tilt_deg",
+        "atMost": {
+          "deg": 2,
+          "is": "OURS",
+          "src": "it is let go level and is stable across its width (GM +15.7 mm) and along its length (GM about +405 mm): it should still be level at rest"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the engine's buoyancy uses the same green pine density (850) and the same clean-water density as the key, and Archimedes is the rule it applies column by column: this checks that the replay comes to rest at the right waterline (columns summed right, the drag settling it, nothing else holding it), not that green pine really weighs 850 kg/m3"
+  },
+  "untested": [
+    "ROLLING. A log is known for rolling, and this recipe does not test it. The roll kind's cylinder 'does not roll honestly yet' (FORMAT.md: it rocks between its two rim edges on a tilted plane, 18% slow at 2,400 Hz, free energy at 9,600), and a box does not roll at all. Keying a roll on a cylinder would be keying a known engine fault: a GAP, not a recipe.",
+    "A ROUND log floating. The float kind pushes on a box's 8 x 8 columns; a round section's draft is not linear in its weight (the wet area is a circular segment), and a box of equal area floats at a different depth. So this is a SAWN log (a cant). A round log floats in neutral balance about its axis, which is exactly why logs roll over in water; that is not tested either.",
+    "green pine's density as ONE number (850 kg/m3): real green pine varies with heartwood vs sapwood and moisture, and it soaks up water and floats lower over days. No soaking is modelled",
+    "bark, knots, checks and the cut end grain: none are modelled",
+    "the water's added mass and wave making: the kind models buoyancy and bottom drag only, so the bob's timing is not keyed, only the waterline at rest",
+    "strength: nothing loads it past its own weight on water; the green pine BREAK row is not read"
+  ]
+}

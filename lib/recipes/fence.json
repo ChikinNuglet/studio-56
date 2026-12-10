@@ -1,0 +1,167 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "fence post in a gale: a pine 4x4 fence post standing 2 m out of its concrete footing, swaying in steady Beaufort 8 wind (the rails are left off: the sway test holds one beam, see untested)",
+  "words": "fence fence post fencepost post picket fence garden fence boundary fence wooden fence timber fence rail fence post and rail 4x4 four by four pine post fence in wind wind load gale storm sway swaying wobble wobbly fence post footing post in concrete cantilever stands in wind",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      2,
+      0.089,
+      0.089
+    ],
+    "is": "OURS",
+    "src": "the post as tested: 2 m standing out of the footing (a 2 m fence), a dressed 4x4 (89 x 89 mm, PS 20 dressed size, RECALLED)"
+  },
+  "mass": {
+    "kg": 9.0458,
+    "is": "OURS",
+    "src": "571 kg/m3 (materials.mjs pine) x 2.000 x 0.089 x 0.089 m = 9.0458 kg"
+  },
+  "says": "One pine fence post (89 x 89 mm, 2000 mm out of the ground) let into a concrete footing block that stands on the concrete floor, and held ONLY by that footing (the sway kind's clamped root weld). The sway rig can only build a beam along x, so the post is laid on its side, cantilevered from the footing's +x face. Steady Beaufort 8 wind from the wind bench blows on its 89 mm face along +z, pushing every piece every substep. The post is cut into 10 welded pine pieces (breaking.mjs beamRigid, pine's E and section); it bends in the wind and rings at its first cantilever mode. The read is that ring: the first natural frequency of a clamped-free 4x4 post, 2 m long. A check says it stood: the mean tip sway stays under the sway at which the root reaches pine's modulus of rupture. The rails are not in the test: anything nailed to the post is a joint from the tested beam to outside it, which voids the sway event.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 19200,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT FOR THIS POST. Taken from the sway reference (sway-pine-strip.json: a welded cantilever is soft at coarse steps, 398 mm at 600 Hz, 14.84 at 9,600, 14.82 at 19,200). The sweep must confirm or move it before this is kept."
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "footing",
+      "kind": "bench",
+      "material": "concrete",
+      "shape": "box",
+      "why": "the post's concrete footing and the ground round it, as one block standing on the floor: the sway kind's root. 345.6 kg of concrete, so the post's own weight 1 m out (88.8 N m) and the wind's push cannot tip it (the bench check reads that every substep)",
+      "size": {
+        "mm": [
+          600,
+          400,
+          600
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -300,
+          200,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), +x face at x 0 where the post comes out"
+      }
+    },
+    {
+      "name": "fence post",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a 4x4 pine fence post, the part of it standing out of the ground (2 m: a 2 m fence), laid along x because the sway rig builds its beam along x only",
+      "beam": {
+        "segments": {
+          "count": 10,
+          "is": "OURS",
+          "src": "10 pieces of 200 mm, as the bend reference's 10-piece chain"
+        },
+        "along": "x"
+      },
+      "size": {
+        "mm": [
+          2000,
+          89,
+          89
+        ],
+        "is": "SOURCED",
+        "src": "a dressed 4x4 is 3.5 x 3.5 in = 89 x 89 mm (American Softwood Lumber Standard PS 20 dressed size, RECALLED); 2000 mm out of the footing (OURS)"
+      },
+      "at": {
+        "mm": [
+          1000,
+          200,
+          0
+        ],
+        "is": "OURS",
+        "src": "its -x end on the footing's +x face (x 0), centred on it; its bottom 155.5 mm off the floor, far more than its ~1.4 mm sag under its own weight"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "sway",
+    "part": "fence post",
+    "root": "footing",
+    "wind": {
+      "beaufort": {
+        "count": 8,
+        "is": "OURS",
+        "src": "a gale (Beaufort 8), the same wind as the sway reference, so its numbers come from the same wind.mjs row"
+      },
+      "dir": "+z"
+    },
+    "settle": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "about 8 periods of the 16.7 Hz first mode before the read starts"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "1.5 s of read: about 25 up-crossings at 16.7 Hz"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (fence), BEFORE the first run, by hand from the shelf rows (pine: E 12.3 GPa, density 571 kg/m3, MOR 88.3 MPa)",
+    "read": "sway.freq_Hz",
+    "key": {
+      "Hz": 16.682,
+      "is": "SOURCED",
+      "src": "first mode of a clamped-free beam (Euler-Bernoulli; beta1 L = 1.875104, Timoshenko / Blevins, RECALLED): f1 = (1.875104^2 / 2 pi) sqrt(E I / (rho A L^4)). For a square section E I / (rho A) = E h^2 / (12 rho) = 12.3e9 x 0.089^2 / (12 x 571) = 14,218.96 m4/s2, sqrt = 119.243; / L^2 (2.000^2 = 4) = 29.811; x 0.559597 = 16.682 Hz. The same formula gives the sway reference's 7.4975 Hz for its 1000 x 40 x 10 strip (hand-checked: 7.497)."
+    },
+    "how": "the post, bent sideways by the steady wind, rings about its bent mean at its first natural frequency; up-crossings of the mean give 16.68 Hz",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "sway.tip_mm",
+        "atMost": {
+          "mm": 159.9,
+          "is": "SOURCED",
+          "src": "the post STOOD: the mean tip sway under any spread wind load stays below the sway at which the root's bending stress reaches pine's MOR. For a uniform load, tip = w L^4 / 8EI and root stress = (w L^2 / 2) c / I, so tip at rupture = sigma L^2 / (4 E c). sigma left for the wind = MOR 88.3 MPa (BREAK pine) minus the root stress from the post's own weight laid flat (w = 9.0458 x 9.81 / 2 = 44.37 N/m, M = 88.74 N m, Z = 0.089^3 / 6 = 1.17495e-4 m3, 0.755 MPa) = 87.545 MPa; tip = 87.545e6 x 2.0^2 / (4 x 12.3e9 x 0.0445) = 0.15994 m = 159.9 mm"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the welds are made from the same E, section and density the key uses: the frequency checks that the 10-piece welded chain and its root clamp reproduce a clamped-free beam's first mode at every step and rate, not that pine's E is right. The tip check is a ceiling, not a keyed sway: the wind's drag on the post is not keyed at all (wind.mjs is not in the shelf rows this recipe may key from)."
+  },
+  "untested": [
+    "THE RAILS AND BOARDS: a real fence catches most of its wind on its rails and boards and hands it to the posts; here the wind pushes only on the post's own 89 mm face. The sway kind holds ONE beam by its root weld; a rail nailed or screwed to the post is a joint from the tested beam to outside it (jointsOutside) and voids the event, and a rail touching the post fails the touch watch. A post-and-rail panel in wind is not expressible in the format as it stands: GAP",
+    "how far it sways under the wind: the drag per metre comes from wind.mjs, whose rows are not in the shelf list this recipe may key from, so the tip is only bounded (it stood), not keyed",
+    "the post standing UP: the sway rig builds its beam along x only, so the post lies on its side and its own weight bends it across the wind (about 1.4 mm sag, 0.76 MPa at the root), which a standing post never feels; in a linear beam the two bendings do not mix, but the root stress check counts it",
+    "the footing as a perfect clamp: real soil lets a post's foot turn and a concrete collar crack; the 600 mm or so buried in the ground is not modelled",
+    "gusts: the wind is steady; a real gale's gusts and the post's own vortex shedding are not tested",
+    "breaking: the wind at Beaufort 8 is far from breaking a 4x4; the post's break in a storm is not reached, and knots, rot at the ground line and grain slope (where real posts fail) are not modelled (clear wood)"
+  ]
+}

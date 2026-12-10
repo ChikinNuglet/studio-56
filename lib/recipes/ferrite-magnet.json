@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "ferrite magnet (the material test): a 100 mm cube of hard ferrite set on a scale pan and weighed",
+  "words": "ferrite magnet ferrite ceramic magnet hard ferrite strontium ferrite barium ferrite fridge magnet material speaker magnet block magnet grey magnet magnet block magnet cube weigh weighing weight how heavy mass density scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the layer's test size: a 100 mm cube (the 1 m beam is NOT built, see untested: the shelf has no E and no BREAK row for ferrite)"
+  },
+  "mass": {
+    "kg": 4.95,
+    "is": "SOURCED",
+    "src": "materials.mjs 'ferrite magnet' 4950 kg/m3 (the shelf row) x 0.001 m3"
+  },
+  "says": "A 100 mm cube of ferrite magnet material (sintered hard ferrite, the dark grey stuff of fridge and speaker magnets) is set on the steel pan of a scale. The pan is the scale's load cell: a bench part standing on the concrete floor that reads every push on it every substep. Nothing else touches the cube. Once nothing moves, the mean push over the read window divided by g is its mass. That is the whole test. The bend and break half of this layer's test is NOT built: the shelf has no stiffness (E) and no BREAK row for ferrite, and a recipe may not supply its own strength.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "the weigh kind's own floor (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh's minimum is 2400 Hz). NOT yet found by a sweep of THIS recipe. The cube is 8.7 x heavier than the pine reference, so the sweep must confirm this before it is kept."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default (no joints in this build)"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell as one steel plate standing on the floor. 200 mm square, so the 100 mm cube sits well inside it (no two faces flush and equal: the FORMAT.md trap). Steel because scale pans are steel. A real magnet would pull on a steel pan, but that pull is inside the pan and magnet pair and changes no reading of the pan's load cell. The sim has no magnetism either way.",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at 20 mm"
+      }
+    },
+    {
+      "name": "ferrite cube",
+      "material": "ferrite magnet",
+      "shape": "box",
+      "why": "the material under test: a 100 mm cube, 1 litre",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the layer's test size"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: bottom at 20 mm (the pan's top), touching and not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "ferrite cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the cube has settled on the pan"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean over the last 0.2 s"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (ferrite-magnet material test), BEFORE any run of this recipe, from the shelf's density row and the cube's size",
+    "key": {
+      "g": 4950,
+      "is": "SOURCED",
+      "src": "materials.mjs 'ferrite magnet' density 4950 kg/m3 (the shelf today) x (0.100 m)^3 = 4.950 kg = 4950 g. Plausibility, not the key: sintered hard ferrite is about 4.8 to 5.1 g/cm3 (RECALLED, magnet makers' data sheets, not re-read), and the row sits inside that band."
+    },
+    "how": "the cube sits still on the pan; the pan's load cell reads its weight m g = 48.56 N; divided by g it reads 4950 g",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; a still cube on a rigid pan should weigh to well under 1%"
+    },
+    "independent": false,
+    "notIndependent": "the engine makes the cube's mass from the SAME materials.mjs density the key uses, so this checks the replay (the cube comes to rest on the pan, the pan's load cell carries all of it and nothing else, the read is the weight at every frame rate and step). It does not check that 4950 kg/m3 is right for ferrite. That rests on the shelf row's own source."
+  },
+  "untested": [
+    "BENDING and BREAKING (the beam half of this layer's test) are NOT built. The shelf has no E for ferrite magnet (materials.mjs lists none) and no BREAK row (breaking.mjs: no ft, fs or fc), and a recipe may not bring its own strength. A GAP for the shelf: a sourced ferrite row (a sintered hard ferrite's flexural strength, compressive strength and Young's modulus from a magnet maker's data sheet, labelled) is needed before a bend or break recipe can be keyed. Even then, a 1 m ferrite beam is not a real thing: sintered ferrite is pressed in blocks of tens of mm, and a real bend test of it is a small ceramic bar (a 3-point flexure coupon), not a 1 m beam",
+    "crushing (compression): no fc row for ferrite, so not built",
+    "magnetism: the sim has no magnetic force. A magnetised cube's pull on the steel pan is inside the pan and magnet pair and does not change the reading, but a magnet near any OTHER steel in a real shop would",
+    "brittleness and chipping: a real ferrite cube chips at its edges if set down hard. Here it is set down still",
+    "whether a 100 mm ferrite cube can even be made in one piece (real sintered blocks crack when pressed this thick); this weighs 1 L of the material as a shape, it does not claim a shop sells one",
+    "the density itself: circular, as said in notIndependent"
+  ]
+}

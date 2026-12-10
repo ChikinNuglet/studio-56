@@ -1,0 +1,152 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "water reed thatch, weighed: one square metre of laid reed coat set flat on a steel scale pan",
+  "words": "water reed thatch thatching thatched roof reed thatch Norfolk reed Phragmites reed bed reeds reed bundles bunch of reed thatch coat roof covering roofing reed weight of thatch thatch per square metre kg per m2 gsm heavy roof",
+  "other names": [
+    "Norfolk reed",
+    "Phragmites australis",
+    "reed thatch",
+    "thatch coat"
+  ],
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.3,
+      1
+    ],
+    "is": "OURS",
+    "src": "a 1 m x 1 m patch of laid coat (the brief's size); 0.3 m thick is a typical water reed coat as laid on a roof (RECALLED, not re-read): the shelf's 34,000 g/m2 is a per-area figure for a laid coat, so the thickness only shapes the box, it does not change the weight"
+  },
+  "mass": {
+    "kg": 34,
+    "is": "SOURCED",
+    "src": "shelf row 'water reed thatch | fabric | 34000 g/m2' (materials.mjs, as printed in 'The shelf today') x 1 m2 = 34.0 kg. The row's own label and source line were not seen by this builder. Check on the number: 34 kg in 0.3 m3 = 113 kg/m3 bulk, which is about right for a compressed reed coat (RECALLED)"
+  },
+  "says": "A one-metre square of water reed thatch, laid as a 300 mm coat, is set flat on a steel scale pan that stands on the concrete floor. Nothing holds it but the pan under it. Once it has settled, the pan reads every push on it every substep, and the mean push over the read window divided by g is its weight: the shelf's 34,000 g/m2 times 1 m2. This recipe tests only the weight. The drape over a rod and the tear are NOT tested (see untested): the shelf has no drape test kind and no strength row for thatch.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "weigh's documented minimum (FORMAT.md trap: a weighing at 600-1200 Hz rattles and the stillness rule refuses it; the pine cube's minimum is 2400 Hz). NOT yet swept for THIS recipe by the builder (no run was made here): the first --sweep must confirm it holds or raise it"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing scale's pan: a steel plate standing on the floor over its whole footprint, 100 mm wider than the thatch on every side so no two faces are flush (FORMAT.md trap). It is the load cell: weigh reads every push on it",
+      "size": {
+        "mm": [
+          1200,
+          40,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          20,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at 40 mm"
+      }
+    },
+    {
+      "name": "reed coat",
+      "material": "water reed thatch",
+      "shape": "box",
+      "why": "one square metre of laid water reed coat, lying flat. A fabric-form part weighs its g/m2 x its face (the two big sides, 1 m x 1 m), so it weighs 34.0 kg whatever its thickness",
+      "size": {
+        "mm": [
+          1000,
+          300,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m (the brief), 300 mm a typical coat thickness (RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          190,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan's top (40 mm): touching, not inside, so it starts at rest"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "reed coat"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle: a 34 kg block set exactly on a steel plate has nothing to fall"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last half second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, by the builder (water reed thatch), BEFORE any run of this recipe, from the shelf row only",
+    "key": {
+      "g": 34000,
+      "is": "SOURCED",
+      "src": "shelf row 'water reed thatch | fabric | 34000 g/m2' (materials.mjs) x the face 1.000 m x 1.000 m = 34,000 g"
+    },
+    "how": "the pan carries the coat's whole weight once it is still; the mean push over the last 0.5 s, divided by g, is 34,000 g",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "under the 5% cap; the kept cotton weighs read 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the coat its mass from the same shelf gsm the key uses (gsm x face). So the run checks the build, not the number: that the pan alone carries it (nothing else touching the pan or the coat, no hidden hold), that it settles, and that the fabric-form weight rule reads gsm x the right face. Whether real water reed thatch weighs 34 kg/m2 is the shelf row's claim, not tested here."
+  },
+  "untested": [
+    "THE DRAPE ('hung from a real rod it drapes under 9.81 without a pin'): NOT TESTED. There is no drape test kind on the shelf. 'hang' takes a rope beam stacked along y with a dead weight on a jack, not a sheet over a rod; and a fabric part in the rigid world is one stiff box, it cannot fold. Faking it with a hang or a pull would test something else, so it is left out. Also a plain physical point: a laid reed coat is stiff stems tied in bundles; over a rod it would not drape like cloth, the stems would slide out of the coat. A real drape test needs a cloth/bundle solver for reed (GAP).",
+    "THE TEAR ('pulled, it tears at its sourced strength'): NOT TESTED. The shelf has no BREAK row for water reed thatch and no sourced tensile strength of a reed coat, and none may be invented. A thatch coat does not tear as a sheet: it is held to the battens by sways and crooks or wire, and fails by bundles pulling out from under them (or by the fixings). That needs a sourced pull-out strength per fixing (GAP), then it could be a pull with the coat's fixings as joints.",
+    "moisture: wet reed is heavier than the row's figure (rain soaks the coat); the row is taken as dry/as laid",
+    "the coat's thickness: 300 mm is RECALLED; the weight does not depend on it in the engine, only the box shape",
+    "the coat's sideways grip on the pan: it is only friction, and nothing pushes it sideways in this test",
+    "fire, rot, wind lift, birds"
+  ]
+}

@@ -1,12 +1,11 @@
 {
   "name": "studio-56",
   "displayName": "Studio 56",
-  "version": "0.1.0",
-  "description": "Studio 56: it builds things and tests them like the real world. The blueprints: the method, the handbook, the swatch book and the plan index; the building happens in the free Studio 56 Workshop.",
+  "version": "0.2.0",
+  "description": "Studio 56: the whole studio. Real materials, a deterministic physics engine, physical laws, workshop tools, a recipe library, a math library, a practical effects book, a bookshelf of public-domain plans and a test bench: it builds things and tests them like the real world.",
   "author": {
     "name": "ChikinNuglet"
   },
-  "homepage": "https://thursdaypotato.com/studio56/",
   "repository": "https://github.com/ChikinNuglet/studio-56",
   "license": "MIT",
   "keywords": [
