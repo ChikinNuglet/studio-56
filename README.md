@@ -6,6 +6,9 @@ A make-anything workshop for AI agents (and people). Free, local, Node (plus Pyt
 
 Everything shown here was made by one person on one Mac, with free tools. A larger team with more computing power could do much more with it.
 
+**Two editions, one repository.** This is the picture edition, on branch `full`: every word, plan and book picture, plus
+`AGENTS.md` for any AI that runs commands. The `main` branch holds the directory edition: every word and plan, books as text.
+
 ![Duck it: the starter shelf run whole under and over its nail line, drawn from where the physics put each piece](handbook/duck-it.png)
 
 Pick **what a thing has to do**, say **what it's made of**, and Studio 56 gives it that material's real weight and behaviour.

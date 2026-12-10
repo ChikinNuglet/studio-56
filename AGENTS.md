@@ -17,7 +17,7 @@ and run anywhere; only the page's shell lines are bash.
 
 ## Get it
 ```bash
-git clone https://github.com/ChikinNuglet/studio-56.git studio-56
+git clone -b full https://github.com/ChikinNuglet/studio-56.git studio-56
 cd studio-56
 ```
 Every command below is run from that folder (the plugin folder). The tools read the plugin and write only into `./studio56/` in the
