@@ -50,7 +50,7 @@
 "handbook/wind-on-trees.md":"f9c9ca19a43176443383edf842a53e9b9cb1382cb8cb452ea35d0e1239b1439a",
 "lib/bookshelf/INDEX.json":"011a6340c39f8c264257d05bffe73292120c9aafd2c1142f486206085c7e261e",
 "lib/bookshelf/LICENSE-GUTENBERG.txt":"925206845ddf8cec2af34f5b0f13445ff2594344516f45f18b37f2d4692141fb",
-"lib/bookshelf/README.md":"8077e6f348d3c83156056a682984d672308ff411c9d655c13920ff5cb562c13b",
+"lib/bookshelf/README.md":"7d0d087ffc50e5d04aaf28721e3426f2b2f2fb702cb0d3024eddecc0a35edf72",
 "lib/dresser/README.md":"3239403702bbcc606942e87da990ba04e3db0edd3eb697eb359404b01e0d28f9",
 "lib/dresser/dresser.mjs":"09068e9f1513896389925baebb1b06083d75fe48bf02745381027307f7a7c709",
 "lib/dresser/lookups.json":"3c241b60284bae24e0070d5d7f1b6e58c8d2c3af7a2a466e333df09e27468b92",
@@ -344,7 +344,7 @@
 "pages":{
 "directory":{
 "LICENSE":"c611be531c95e4259333ecc66b82ceb089d2c4c68ba74b0105812d05af6c3e82",
-"README.md":"e49a941a77fc300f4fe2caadb0147ca0dfa9d8a2b4dedb1f4cb95a16ede83693",
+"README.md":"4ba9125f16304a364d3b9555dc6ca65b300f4628bcac03c938e41790c2b9cb4f",
 "SOURCES.md":"a030f98964c73fe94cf17d954556b42f32cdb6dd97ef415c4216973a85dab931",
 ".claude-plugin/icon.png":"a87e33797f4b21e9711a28eadcd20e0f727519be3066577b04ae7a554a8ef621",
 ".claude-plugin/marketplace.json":"0c21a70b5ebc6b3df7d4eaee4a7697dbc680b5c4ece2003b3f05fab303f4cd79",
@@ -376,9 +376,9 @@
 "lib/bookshelf/services/25269/25269-h/25269-h.htm":"4727e31f0b9b8a335e2015052419dea4c6c24e211749f429edff27ecf329b675",
 "lib/bookshelf/services/50846/50846-h/50846-h.htm":"01b3114d3216ebf1ee2b3c2862e49016338a88d3daa2eb8c2820e9acd67cc71b"},
 "github":{
-"AGENTS.md":"40bbfec153b3db714a6141bc342e5fb0d3255bb02089d228a63072e50777347e",
+"AGENTS.md":"cdeb1339eedb91421fff6598c170179a52a311515e8f37f8756774faec564fcd",
 "LICENSE":"c611be531c95e4259333ecc66b82ceb089d2c4c68ba74b0105812d05af6c3e82",
-"README.md":"4ce8fa120b15096df240200b4859d3c7d48ff99a75b81ac76b50f08cf46ea8bf",
+"README.md":"f988fec12286645c0f8f7ac74f86d8f149ab85170d66f56b5958ae768ca4b4f2",
 "SOURCES.md":"312bda7745ad2ed1f0627823cf541ca5e0a56b97a4198db0c05532e43ec2e26c",
 ".claude-plugin/icon.png":"a87e33797f4b21e9711a28eadcd20e0f727519be3066577b04ae7a554a8ef621",
 ".claude-plugin/marketplace.json":"0c21a70b5ebc6b3df7d4eaee4a7697dbc680b5c4ece2003b3f05fab303f4cd79",

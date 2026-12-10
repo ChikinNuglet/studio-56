@@ -4,7 +4,7 @@ Real plans written for people, so a builder can see how a real one is made, its 
 from the studio's own materials. Find a plan by any word: `node bin/find.mjs --in bookshelf <word>`.
 
 Every book is public domain in the USA (published before 1930, or a US government work) and is copied as published by Project Gutenberg,
-with the full Project Gutenberg licence inside each file (and in LICENSE-GUTENBERG.txt). Studio 56 comes in two editions: the GitHub edition carries every word, plan and picture;
+with the full Project Gutenberg licence inside each file (and in LICENSE-GUTENBERG.txt). Studio 56 comes in two editions: the picture edition (branch `full` on GitHub) carries every word, plan and picture;
 the directory edition carries every word and plan, and marks each picture where it stood ("picture left out"; the original is at Project Gutenberg, numbers below).
 Outside the USA, check your own country's rules before reusing a book.
 

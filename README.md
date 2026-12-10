@@ -6,6 +6,10 @@ A make-anything workshop for AI agents (and people). Free, local, Node (plus Pyt
 
 Everything shown here was made by one person on one Mac, with free tools. A larger team with more computing power could do much more with it.
 
+**Two editions, one repository.** This is the directory edition, on branch `main`: every word and plan, books as text.
+The picture edition (every book picture, plus `AGENTS.md` for any AI that runs commands) is on branch `full`:
+`git clone -b full https://github.com/ChikinNuglet/studio-56.git studio-56`
+
 ![Duck it: the starter shelf run whole under and over its nail line, drawn from where the physics put each piece](handbook/duck-it.png)
 
 Pick **what a thing has to do**, say **what it's made of**, and Studio 56 gives it that material's real weight and behaviour.
@@ -33,7 +37,7 @@ A build with no checker is not finished. The method: `skills/studio-56/SKILL.md`
 | Measuring: clay as the control (the steel-ball drop), the testing box, calculators, the test bench | `control/clay-control-test.mjs`, `testbox.mjs`, `frame2d.mjs`, `sweep.mjs`, `hoist.mjs`, `rubegoldberg.mjs`, `lib/stock/control/` |
 | The swatch book: every material, its weight, colour and source | `bin/swatch.mjs` |
 | The handbook: what the studio has learned (duck it, the clay control, the ruler, open findings) | `handbook/` |
-| The bookshelf: 24 public-domain books of real plans with their teaching pictures, 2,522 plans indexed | `lib/bookshelf/` |
+| The bookshelf: 24 public-domain books of real plans, as text (each picture is marked where it stood), 2,522 plans indexed | `lib/bookshelf/` |
 | The recipe library: 100 saved builds (joints, furniture, machines), each with its own real-world test, and the recipe engine | `lib/recipes/`, `bin/recipe.mjs`, `lib/stock/recipe.mjs` |
 | The math library: laws as plain JSON formulas, run deterministically (example: Newton's cooling) | `lib/mathlib/` |
 | The dresser: a word -> the nearest finished studio material and its colour; the sourced drawing log | `bin/dresser.mjs`, `lib/dresser/` |
@@ -55,11 +59,6 @@ claude plugin install studio-56@studio-56
 ```
 
 Then ask Claude to build something with Studio 56, or run `/studio-56:starter`. The `studio-56` skill teaches the method.
-<!-- any-ai -->
-
-**Not using Claude?** Any AI agent (or person) that can run commands can use Studio 56 with Node and Python alone: `AGENTS.md`
-has what to install, how to get it, and every command to copy.
-<!-- /any-ai -->
 By hand:
 
 ```bash
