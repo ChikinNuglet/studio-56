@@ -1,0 +1,156 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "nail joint pulled sideways: a pine block nailed flat onto a pine board with one 8d common nail, slid along the board until the nail gives",
+  "words": "nail sideways nail shear lateral nail load nail bent nail yield johansen eurocode single shear nailed lap joint nail slip block slides nail lateral test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 35 mm pine block lies flat on a 38 mm pine board and is nailed down into it with one 8d common nail (28.5 mm of point in the board). A small testing machine bolted to the board's end (its frame IS the board) pulls the block along the board at the height of the joint line, so the nail is loaded straight across itself: nothing else is in the way (no horse to shove: the Checker's round 2). The nail bends, the wood under it crushes, and the block slides until 15 mm of slip.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "Raised 1200 -> 2400 in recipe library round 2 (Dec 2, the builder): with breaches now summed over 50 ms (benchcheck PERSIST) and the rig required to stand still before the load (recipe.mjs SETTLE_V 5 mm/s), the 1200 Hz run is NOT clean (sweep scratch-b/sweep-r2.log: at 1200 the audit fails, peak +0.36%); 2400 / 4800 / 9600 pass. Old note kept: step sweep Dec 1 (60 Hz frames): 600 Hz never pulls the nail out and the block sinks 2 mm into the ground; 1200 / 2400 / 4800 / 9600 all land within 1% of the key and pull out by ~5 s. 1200 is the coarsest step that holds."
+    }
+  },
+  "parts": [
+    {
+      "name": "board",
+      "kind": "bench",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the board the block is nailed to, lying flat on the concrete floor; the testing machine's frame is clamped to it (load.reactsOn), so the pull and the push-back meet in the board and only the board's own weight presses it on the floor (benchcheck.mjs checks it every substep)",
+      "size": {
+        "mm": [
+          600,
+          38,
+          200
+        ],
+        "is": "OURS",
+        "src": "a 2x8 offcut, 600 mm long"
+      },
+      "at": {
+        "mm": [
+          0,
+          19,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "block",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the piece nailed on: 35 mm thick so the nail's point goes 63.5 - 35 = 28.5 mm into the board, at least the 8 d = 26.4 mm EC5 8.3.1.2(1) asks of a smooth nail's point side",
+      "size": {
+        "mm": [
+          200,
+          35,
+          90
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          55.5,
+          0
+        ],
+        "is": "OURS"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "block",
+        "board"
+      ],
+      "name": "8d common",
+      "at": {
+        "mm": [
+          0,
+          38,
+          0
+        ],
+        "is": "OURS"
+      },
+      "driven": "-y"
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "block",
+    "toward": "+x",
+    "at": {
+      "mm": [
+        0,
+        -17.5,
+        0
+      ],
+      "is": "OURS",
+      "src": "the middle of the block's underside: ON the joint line, so the pull loads the nail straight across and does not lever the block up"
+    },
+    "speed": {
+      "mm/s": 10,
+      "is": "OURS"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell"
+    },
+    "reactsOn": "board",
+    "reactsWhy": "a small tester clamped to the board's end: its frame pushes back on the board, at the crosshead's line",
+    "until": {
+      "s": 3,
+      "is": "OURS",
+      "src": "the rise and 15 mm of slip at 10 mm/s, with room"
+    }
+  },
+  "answer": {
+    "written": "2026-12-02 round 2, by the builder, BEFORE the first run of this recipe, from Eurocode 5 by hand and checked with fasteners.mjs nailLateral",
+    "load": {
+      "N": 1232.6,
+      "is": "SOURCED",
+      "src": "EN 1995-1-1 (8.6), one 8d common nail (d 3.3 mm) in single shear, pine to pine: fh = 0.082 x 571 x 3.3^-0.3 = 32.73 N/mm2 both sides ((8.15), MEAN density: OURS), My = 0.3 x 600 x 3.3^2.6 = 4012.4 N mm ((8.14)), t1 35, t2 28.5 mm. Modes a 3779.9, b 3077.9, c 1647.9, d 1656.8, e 1403.4, f 1070.6 + rope effect min(Fax / 4 = 945.5 / 4, 15 % x 1070.6) = 160.6 (8.2.2(2), Fax the nail's Wood Handbook grip in the board) -> mode f 1231.2 N. Plus the block sliding on the board: 3.53 N x 0.40 (touch.mjs pine|pine) = 1.4 N. Key 1232.6 N."
+    },
+    "how": "the load rises to about 1.23 kN, the nail yields (two plastic hinges, mode f) and the block slides along the board at that load; at 15 mm of slip the nail is out",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the nail's sideways yield IS the same EC5 formula (fasteners.mjs nailLateral), so the run checks the replay (the load path straight across the nail, nothing else holding, the slip to 15 mm, the board staying put), not Eurocode 5. Real single nails scatter round it, and EC5's design values use the 5 % density, lower than this"
+  },
+  "untested": [
+    "the nail's real bent shape and the wood crushing under it: the joint is a rule (hold up to the EC5 load, then slip), not a bent wire in crushed fibres",
+    "the 15 mm slip-out is EN 26891's test limit as remembered (RECALLED); real nails keep some load past it",
+    "the (8.27) mix of pull and sideways load is checked, but this rig pulls along the joint line, so it is barely exercised here"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "oak, weighed (the oak material test's first leg): a 100 mm oak cube set on a steel scale pan",
+  "words": "oak oak wood Quercus hardwood timber lumber oak block oak cube wood cube wooden block density how heavy is oak weight of oak weigh weighing scale pan mass kilogram litre one litre of oak material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "a 100 mm cube: one litre of oak"
+  },
+  "mass": {
+    "kg": 0.72,
+    "is": "SOURCED",
+    "src": "720 kg/m3 x 1.000e-3 m3. 720 kg/m3 is the materials.mjs oak row, 'oak | solid | 720 kg/m3', as printed in 'The shelf today' (generated from the studio code at this run's start), read by the builder."
+  },
+  "says": "A 100 mm cube of oak (grain up) is set on a steel scale pan, and nothing else touches it. The pan is a 200 x 20 x 200 mm steel block standing on the concrete floor (the shop's bench, read as a load cell every substep). The cube settles, and its push on the pan over the last half second, divided by g, is its weight. This is only the first leg of the oak material test (density x 1 L). It weighs whatever oak the materials.mjs row means; the shelf's printout does not name a species. The bend and break legs (a beam bending by E and snapping at MOR) are not in this recipe: see 'untested'.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate (above the swept minimum)"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the studio sweeps of this recipe (60 Hz frames), rounds 2 and 3: 600 Hz and 1200 Hz fail the stillness rule (the cube rattles, sink 0.007 / 0.002 mm, the event does not happen). 2400, 4800, 9600 and 19200 Hz (round 3) and 38400 Hz (round 2) all have the event happen, 0 mm sink, a clean audit and the same read (720 g, 0.000% spread). 2400 Hz is the coarsest step that holds, the same as the kept pine weigh's trap."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a steel plate standing on the floor, twice as wide as the cube each way (two faces exactly as wide as each other, flush, make a degenerate contact). The weigh kind reads every push on it, every substep.",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "oak cube",
+      "material": "oak",
+      "shape": "box",
+      "grain": "y",
+      "why": "one litre of oak, grain up, as a block sawn from a board's end would sit",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan's top (y 20): bottom face touching, centred, no overlap"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "oak cube"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle: a 0.72 kg cube set on steel stops moving well inside a second (still at every step from 2400 Hz up, rounds 2 and 3)"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean over the last half second, as long as the stillness rule holds"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-02, the builder (oak material test, round 2), BEFORE the first run of this recipe, as 755 g RECALLED. Rekeyed in round 4, BEFORE this round's run, under the checker's literal 'KEY FIX B:' line only: 720 g from the materials.mjs oak row. The value is the row's, not fitted to a run, though the round 2-3 runs had already read 720 g (said plainly in notIndependent).",
+    "key": {
+      "g": 720,
+      "is": "SOURCED",
+      "src": "materials.mjs oak row, 'oak | solid | 720 kg/m3', as printed in The shelf today (generated from the studio code at this run's start); m = 720 kg/m3 x (0.100 m)^3 = 0.720 kg = 720 g"
+    },
+    "how": "the cube's settled push on the pan over the last 0.5 s, divided by g, with nothing moving faster than the settle limit and nothing but the cube touching the pan; key 720 g",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% cap; a settled block on a plate has no reason to read further off than this. Unchanged when the key moved."
+    },
+    "independent": false,
+    "notIndependent": "the sim gives the cube its mass from the same materials.mjs density row the key is taken from (720 kg/m3). This run checks that the scale rig reports the whole build's weight: contacts, floor, settle, and nothing else on the pan. It does not check that the row's density is oak's true density (real oak runs about 600-900 kg/m3 by species, growth and moisture). Also: the key was moved to 720 g after earlier runs had read 720 g; it is taken from the row, but it is not a blind prediction."
+  },
+  "untested": [
+    "BEND and BREAK legs (a 1 m oak beam bending by E and snapping at MOR): NOT BUILT HERE. A recipe carries one test, so this file is the weigh leg only. The shelf's BREAK.oak row (northern red oak, 12% MC, Wood Handbook FPL-GTR-190 table 5-3a: E 12.5 GPa, MOR 99 MPa, shear 12.3 MPa, crushing 46.6 MPa) is there for their own recipes: bend PL^3/48EI with E 12.5 GPa, break P = 4 MOR Ze / L (= 2 MOR b h^2 / 3L) with MOR 99 MPa read as ft.",
+    "species: the BREAK row is northern red oak; the materials.mjs density row (720 kg/m3) does not name its species in the shelf printout, so whether the cube weighed here and the oak that would bend are the same species is not confirmed",
+    "oak's real density: the key and the sim share one number; species, moisture content and the sample's own scatter are not tested",
+    "the pan's own stiffness and the scale's electronics: the pan is a bench (a perfect load cell), not a modelled scale",
+    "anything about strength, stiffness, grain or splitting: a cube sitting still carries only its own weight"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "barrel head board: the centre board of a 0.9 m oak barrel's bottom head, across its croze span, carrying the water's share of a full barrel (a bend at the water's load, nothing breaks)",
+  "words": "barrel head barrel head board barrel bottom head board heading cooperage cooper croze croze span oak head board oak board water load water weight hydrostatic pressure full barrel bottom bend sag deflection stiffness three point bend",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.61111,
+      0.027,
+      0.12
+    ],
+    "is": "OURS",
+    "src": "what the replay builds: the head board, 611.1 x 27 x 120 mm (the real board is about 560 mm, its bevelled ends 5 mm into the croze; the extra length is half a piece past each support). The whole barrel it belongs to is 0.9 m tall, 0.69 m at the bilge, 0.56 m at the head (the brief; close to a 225 L barrique, RECALLED). The barrel itself is NOT built (see untested)"
+  },
+  "mass": {
+    "kg": 1.4256,
+    "is": "SOURCED",
+    "src": "oak 720 kg/m3 (materials.mjs) x 0.61111 x 0.027 x 0.120 m = 1.4256 kg, the board the run builds. The whole empty barrel would be about 51 kg (staves 34.4 + heads 9.6 + six 40 x 2 mm steel hoops 7.5, worked from the sizes, GUESS; a real barrique about 45 kg, RECALLED): not built"
+  },
+  "says": "The format cannot build a barrel holding water (no test kind puts water inside a vessel, there is no hoop joint, and a ring of leaning staves cannot be set up: see untested). This recipe tests the one piece that carries the water's weight, carrying that weight. Standing on end, a full barrel's bottom head hangs in the croze groove of its staves, and the water's pressure over the head goes to the staves through the head boards in bending. Here the bottom head's centre board (oak, 120 mm wide, 27 mm thick, grain across the head) lies across the bend rig's steel knife and rocker 550 mm apart, the inside diameter at the croze. A crosshead pushes its middle down slowly; the sag is read at 255.3 N, the midspan point load that puts the same peak moment in the board as the water's even 510.6 N over it when the barrel is full (p = rho g h, h = 0.79 m). The event: it carries it, nothing breaks. The board is cut into 10 pieces welded by oak's own E and section (breaking.mjs beamRigid).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "this same board, swept last round under 'break' (Dec 4, run.mjs --sweep --pull, 60 Hz frames): 600 / 1200 / 2400 Hz failed (no snap, rocker link sank 1.3-4.2 mm); 4800 Hz snapped at 3.38 s against 1.96 s (about 31 mm of crosshead travel against 16.6 mm: the board about 2x too soft, its peak hid it); 9600 Hz at 2.05 s (about 5% soft); 19200, 38400 and 153600 Hz all at 1.967 s, peaks within 0.062%. 19200 Hz is the coarsest step whose STIFFNESS is right, which is what this bend reads. To be confirmed by this recipe's own sweep"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    }
+  },
+  "parts": [
+    {
+      "name": "head board",
+      "material": "oak",
+      "shape": "box",
+      "grain": "x",
+      "why": "the centre board of the barrel's bottom head. Heads are 4-6 oak boards dowelled edge to edge, the grain running across the head (RECALLED). The centre board is the longest and carries the most. It is taken here as a strip with free edges (its dowels to its neighbours are not counted): the safe side",
+      "beam": {
+        "segments": {
+          "count": 10,
+          "is": "OURS",
+          "src": "61.11 mm pieces (550 / 9): a weld at midspan, where the moment peaks, and each support under the MIDDLE of a piece (pine-beam.json's trap: a support under a weld caught two corners). Same cut as last round's swept run"
+        },
+        "along": "x"
+      },
+      "size": {
+        "mm": [
+          611.11,
+          27,
+          120
+        ],
+        "is": "GUESS",
+        "src": "27 mm thick (barrique heads and staves are about 22-28 mm, RECALLED) and 120 mm wide (a 560 mm head in 5 boards, OURS). 611.1 mm long so that it overhangs each support by half a piece; the overhang carries no moment"
+      },
+      "at": {
+        "mm": [
+          0,
+          123.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the rig, lying flat, its bottom at 110 mm where the rig's supports have their tops (accepted by the loader last round)"
+      }
+    }
+  ],
+  "test": {
+    "kind": "bend",
+    "on": "head board",
+    "span": {
+      "mm": 550,
+      "is": "OURS",
+      "src": "the barrel's inside diameter at the croze (head 560 mm less two 5 mm croze seats, RECALLED/OURS): the free span of the head between its seats"
+    },
+    "load": {
+      "N": 255.3,
+      "is": "RECALLED",
+      "src": "the water's share, by hand: p = rho g h (hydrostatics, OpenStax University Physics Vol. 1 section 14.2, CC BY 4.0), rho = 998.2 kg/m3 (water at 20 C, RECALLED), h = 0.79 m (900 mm less two chimes and croze seats, OURS): p = 998.2 x 9.81 x 0.79 = 7,735.9 Pa. On this board Q = p b L = 7,735.9 x 0.120 x 0.550 = 510.6 N, spread evenly: M = Q L / 8. One midspan point load with the same peak moment is P = Q / 2 = 255.3 N"
+    },
+    "speed": {
+      "mm/s": 2,
+      "is": "OURS",
+      "src": "slow, so the read is static: the board's first mode is (pi/2)(1/L^2) sqrt(EI/m) = 169 Hz; the fit range 0.5-1.5 x load is about 0.38 mm of crosshead travel, about 0.19 s at 2 mm/s, about 32 cycles of the mode (the flat bar's trap: a thin beam pushed fast reads its wobble)"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell (as pine-beam.json)"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "3.4 mm of crosshead travel: past 1.5 x 255.3 N (about 0.58 mm) with room for any gap, and far under the snap (last round's run: 10,552 N at about 16.6 mm)"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04 round 2, the builder (barrel), BEFORE any run of this bend, under the checker's KEY FIX B (key it from the water's own load), from the formula and the shelf's oak BREAK row",
+    "key": {
+      "mm": 0.3597,
+      "is": "SOURCED",
+      "src": "d = P L^3 / 48 E I. P = 255.3 N (the water's share, test.load). L = 0.550 m. E = 12.5 GPa (breaking.mjs / materials.mjs oak: northern red oak, 12%, Wood Handbook FPL-GTR-190 table 5-3a; an apparent bending E, as the bend kind reads it). I = b h^3 / 12 = 0.120 x 0.027^3 / 12 = 1.96830e-7 m4. 48 E I = 118,098 N m2. 255.3 x 0.166375 / 118,098 = 3.597e-4 m = 0.3597 mm"
+    },
+    "how": "the board's midspan sag at 255.3 N, fitted over every substep from 0.5 to 1.5 x that load, with nothing broken: the board carries the full barrel's water over it. For scale (by hand, not read): the even water load itself would sag it 5 W L^3 / 384 E I = 0.450 mm; the board snaps near 10.5 kN (last round's break run read 10,552 N, +0.52% of 4 MOR Ze / L), 41x the water's share, a 32 m column of water. The whole bottom head carries p x pi x 0.275^2 = 1,838 N of the full barrel's 2,252 N of water (230 L by pi h (2D^2 + d^2) / 12, inside sizes 0.79 / 0.636 / 0.55 m); the other 414 N presses on the staves below the bilge",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the welds are made from the same E and I the key uses, so the sag checks that the pieces REPRODUCE beam theory at every step and rate (the cut, the solver, the knife and rocker), not that oak's 12.5 GPa or the board's sizes are right. The LOAD (255.3 N, the water's share) is independent hand hydrostatics; the sag at it is not"
+  },
+  "untested": [
+    "THE WHOLE BARREL HOLDING WATER IS NOT RUN. No test kind puts water INSIDE a vessel ('float' pushes on a part's outside). The shelf has no hoop or band joint (a steel ring in tension, gripping tapered staves by friction as it is driven down). Parts start square to the world, so a ring of leaning, bevelled staves cannot be set up. A croze groove cannot be cut into a box. So there are no staves and no steel in this run, only the head board",
+    "the steel hoops: not tested at all. By hand, the water's push at the bottom is p r = 7,736 Pa x 0.30 m = 2.3 kN per metre of height, about 350 N on a hoop every 150 mm, against a 40 x 2 mm A36 hoop's 32 kN (400 MPa x 80 mm2). Their real load is the driving preload, which is not sourced (GAP)",
+    "leaking: a barrel holds water because its staves swell tight in their joints. The shelf's oak is NORTHERN RED OAK, whose open pores leak. Real tight cooperage is white oak (GAP: no white oak row)",
+    "the head as a plate: its boards are dowelled edge to edge and seated all round in the croze, so they share the load (a simply supported plate's centre moment is about 2.4x lower than this strip's). The strip with free edges is the safe side",
+    "the even water load is replaced by one midspan point load of the same peak moment. The deflection shape differs: the even load's own sag (0.450 mm) is worked by hand, not read",
+    "shear deflection: the bend kind reads oak's apparent E (as pine); a separate shear term (P L / 4 kGA, about 0.012 mm here, 3%) is not added to the key, and the welds' own hinges are known to add about +2.5% on a 10-piece chain (pine-beam.json): the read may sit a few percent soft",
+    "the board's strength: not keyed this round (last round's break run read 10,552 N against 10,497.6 N by 4 MOR Ze / L; quoted in 'how' only)",
+    "crushing across the grain under the crosshead and in the croze seats (oak fc90 7 MPa): not modelled",
+    "the staves carrying the barrel down to the floor on its chime, and the barrel lying on its bilge: not run",
+    "knots, checks, grain slope, moisture: a wet head board is softer and weaker than the 12% row (green oak E 8.6 GPa: the water's share would sag it about 0.52 mm; MOR 57 MPa: snap about 6,040 N, still 24x the water's share)"
+  ]
+}

@@ -1,0 +1,13 @@
+# Keep every text file with LF line endings on every computer (a Windows checkout would otherwise turn them into CRLF,
+# which changes the bytes the tests and the word audit read). Pictures and other binaries are never touched.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.woff binary
+*.woff2 binary

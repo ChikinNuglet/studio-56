@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio 56: the box</title>
+<link rel="stylesheet" href="box.css">
+</head>
+<body>
+<main class="shop">
+  <header class="sign">
+    <h1>Studio 56</h1>
+    <p class="sign-sub">say a thing. the shelf answers, or says it hasn't got one.</p>
+  </header>
+
+  <form class="counter" id="ask" autocomplete="off">
+    <label class="sr" for="q">what should the studio build?</label>
+    <input id="q" name="q" type="text" placeholder="rustic chair, wheel, rope..." spellcheck="false" autofocus>
+    <button id="go" type="submit">Build</button>
+  </form>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="card" id="sec-parts" hidden>
+    <h2><span class="num">1</span> the parts list</h2>
+    <div id="parts"></div>
+  </section>
+
+  <section class="card" id="sec-build" hidden>
+    <h2><span class="num">2</span> the build</h2>
+    <div id="build"></div>
+  </section>
+
+  <section class="card" id="sec-preview" hidden>
+    <h2><span class="num">3</span> the preview <span class="hint">drag to turn it</span></h2>
+    <div id="preview"></div>
+  </section>
+
+  <section class="card" id="sec-receipt" hidden>
+    <h2><span class="num">4</span> the receipt</h2>
+    <div id="receipt"></div>
+  </section>
+
+  <footer class="foot">works offline. nothing here is fetched from outside this computer.</footer>
+</main>
+<script type="module" src="box.js"></script>
+</body>
+</html>

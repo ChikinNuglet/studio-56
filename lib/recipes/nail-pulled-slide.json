@@ -1,0 +1,195 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "nail let go, then the bare boards grip: a steel slab on a 6 mm pine plate, held a hair off a pine board by one 8d nail, pulled sideways until the nail is out",
+  "words": "nail let go nail pulled out sideways then slides friction after release grip after release stick slip slab on plate plate on board nailed plate guard nail guard bare boards",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "a thin pine plate is nailed to a pine board with one 8d nail, a pine slab sits on top of the plate, and a spring pulls the plate sideways slowly. the nail bends and slips until it lets go at about 648 N. after it lets go, only plain rubbing is left between the plate and the board, so the grip there must never beat what friction allows (mu_s times the press).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate; set to the declared minimum"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "measured at cell 12000 (gb-job17.log): at and above 9600 the live peak is +1.61% to +2.53% (spread 0.93%) and every live row passes. The sweep also runs 2x and 8x (19200, 76800). 4800 passes too; 9600 kept as the declared minimum."
+    }
+  },
+  "parts": [
+    {
+      "name": "board",
+      "kind": "bench",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a thick pine block lying on the concrete floor; the plate is nailed down into it and the tester's frame is clamped to its end",
+      "size": {
+        "mm": [
+          600,
+          89,
+          300
+        ],
+        "is": "OURS",
+        "src": "89 mm thick so the 8d nail's 57.5 mm of point stays inside it"
+      },
+      "at": {
+        "mm": [
+          0,
+          44.5,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "plate",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the 6 mm pine plate the nail goes through; it starts 0.15 mm above the board, held there by the nail, so nothing but the nail holds it sideways until the nail is out",
+      "size": {
+        "mm": [
+          300,
+          6,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          92.15,
+          0
+        ],
+        "is": "OURS",
+        "src": "board top 89.0 + gap 0.15 + half the plate 3"
+      }
+    },
+    {
+      "name": "slab",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weight that presses the plate on the board once the nail is out: 7850 x 0.3 x 0.21 x 0.2 = 98.91 kg",
+      "size": {
+        "mm": [
+          300,
+          210,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          200.15,
+          0
+        ],
+        "is": "OURS",
+        "src": "plate top 95.15 + half the slab 105.0"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "nail",
+      "size": "8d nail",
+      "between": [
+        "plate",
+        "board"
+      ],
+      "name": "8d common",
+      "at": {
+        "mm": [
+          0,
+          89,
+          0
+        ],
+        "is": "OURS",
+        "src": "where the nail crosses from the plate into the board: the board's top face, the middle"
+      },
+      "driven": "-y"
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "plate",
+    "toward": "+x",
+    "at": {
+      "mm": [
+        0,
+        -3,
+        0
+      ],
+      "is": "OURS",
+      "src": "the middle of the plate's underside: on the joint line, so the pull loads the nail straight across"
+    },
+    "speed": {
+      "mm/s": 0.5,
+      "is": "OURS"
+    },
+    "start": {
+      "s": 2,
+      "is": "OURS",
+      "src": "after the rig settles: in m1 at start 0.3 the plate landed on the board at 0.9-1.4 s while the nail was already loaded, and that spike set the peak (gb-job10)"
+    },
+    "cell": {
+      "N/mm": 12000,
+      "is": "OURS",
+      "src": "a stiff load train (a spring link between the crosshead and the jaw), the way a stick-slip friction rig is pulled; 12000, not 16000: at 16000 the nail's own slip overshoot reached +5.19% at 240 Hz frames (gb-job15b), at 12000 +1.66% (gb-job16)"
+    },
+    "reactsOn": "board",
+    "reactsWhy": "a small tester clamped to the board's end: its frame pushes back on the board, at the crosshead's line",
+    "until": {
+      "s": 33.7,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-09 by the builder (Hands Off, Still Counting), before the first run of this file",
+    "load": {
+      "N": 648,
+      "is": "SOURCED",
+      "src": "EN 1995-1-1 (EC5) 8.2.2 mode (a): L = fh * t1 * d, fh = 0.082 * rho_k * d^-0.3 (8.15); rho = 571 kg/m3 (touch.mjs pine), d = 3.3 mm, t1 = 6 mm"
+    },
+    "how": "L = 0.082 x 571 x 3.3^-0.3 (= 32.726 N/mm2) x 6 mm x 3.3 mm = 647.98 N. Peak press before the let-go should equal L.",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the engine's nail uses the same EC5 formula, so the peak key checks the wiring, not EC5. The real guard is the release check.",
+    "checks": [
+      {
+        "read": "end.release.gripVsMuS",
+        "atMost": {
+          "share": 1.1,
+          "is": "OURS",
+          "src": "honest band at cell 12000: live 0.39-0.99 (gb-job17.log), never-joined control (no nail, same scene) up to 0.998 (ck-job2); friction alone cannot exceed 1.0; + 0.10 margin for frame-rate noise. Old reads 0.877-1.456 at and above the minimum (60 Hz frames and up)."
+        }
+      }
+    ]
+  },
+  "untested": [
+    "ROWS IT CATCHES: on the old engine the release check fails at 120/9600 (1.336), 240/9600 (1.143) and 60/19200 (1.456), and MISSES 60/9600, the declared minimum (1.023), and 60/76800 (0.877). It is blind at 30 Hz frames (0.958): there both engines stay under mu_s N after the let-go. The library verdict on the old engine is still FAIL, because a pass needs every row (gb-job17.log).",
+    "one scene only: a neighbouring scene (m2) showed the old fault does not always appear, so a different scene may not catch it",
+    "the never-joined control on this scene was run at 9600 and 19200 substeps only (0.313 / 0.998, both roots), at cell 16000",
+    "the peak key is the engine's own EC5 formula, so it checks the wiring, not EC5",
+    "the catch depends on the scene: changing the cell from 16000 to 12000 moved which rows catch the old fault (gb-job15b.log vs gb-job17.log)",
+    "the catch is short: on each catching row the worst frame is the let-go frame or just after it (120/9600: the let-go frame, mu_s N budget 18 N; 60/19200: the let-go frame, 127 N; 240/9600: 0.02 s later, 319 N; ck-job1.log, ck-job4.log), not a long stretch of over-grip",
+    "the guard does not cover fix 3 (welds) or fix 5 (ties, ropes, bearings, coils); it only sees a nail letting go"
+  ],
+  "status": "in the library Dec 9 2026: the guard for engine fixes 4 (custom joints that let go stop counting as joined), read by the grip-after-release reading; the checker PASS after the label fixes the studio's notes (not shipped), Re-check)"
+}

@@ -1,0 +1,326 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 2,
+  "name": "stitch seam: two cotton strips sewn with a polyester-core lockstitch, pulled apart across the seam",
+  "words": "stitch stitched stitching sew sewn sewing seam seams lockstitch lock stitch 301 sewing machine thread cotton cloth fabric strip strips hem join two cloths seam strength seam test pulled apart tear apart joint recipe polyester thread core-spun thread strip test jaw grips tensile tester",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "Two 50 mm wide strips of quilting cotton overlap by 10 mm and are sewn across their full width with one row of 301 lockstitch at 2.5 mm a stitch (about 10 to the inch, a home machine's default), in T-24 core-spun thread (a polyester core wrapped in cotton: the everyday all-purpose thread, and the only one with a sourced seam table). The upper strip's top 25 mm is squeezed between the two steel plates of the testing machine's fixed upper jaw, which stands on its frame on the floor; the machine's lower jaw grips the lower strip's free end and pulls straight down, across the seam, until the seam lets go (the idea of a seam strip test, ISO 13935-1 / ASTM D1683). If the strip slips in the jaw the test is void and the run says so.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "jointIters": {
+      "count": 384,
+      "is": "OURS",
+      "src": "round 2: the cause of the checker's step-dependent seam stiffness. Two 0.65 g strips sit between stiff holds (the jaw, the seam, the crosshead); solved one after another, each pass hands the load on only a little, so with too few passes the seam reads SOFT and fails late (the stitches' 1 mm stretch looks like several). At 4800 Hz: 24 passes fail at 0.754 s, 96 at 0.473, 384 at 0.4477; at 19200 Hz 24 / 96 passes 0.4476 s. Converged = 0.4476 s; the strength (370.7-370.9 N) never moved"
+    },
+    "floor": {
+      "mm": -200,
+      "is": "OURS",
+      "src": "the machine's base, under the frame"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "step sweep Dec 2 at 384 passes (60 Hz frames): 2400 Hz fails at 0.4725 s (soft, 5.6% late; strength right), 4800 / 9600 Hz at 0.4477 / 0.4476 s, the converged answer. 4800 is the coarsest that has converged"
+    }
+  },
+  "parts": [
+    {
+      "name": "left back column",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the testing machine's frame: a column from the floor up to the jaw, beside the strips",
+      "size": {
+        "mm": [
+          30,
+          295,
+          20
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -65,
+          -52.5,
+          -10
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "left front column",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the testing machine's frame: a column from the floor up to the jaw, beside the strips",
+      "size": {
+        "mm": [
+          30,
+          295,
+          20
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -65,
+          -52.5,
+          10.3
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "right back column",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the testing machine's frame: a column from the floor up to the jaw, beside the strips",
+      "size": {
+        "mm": [
+          30,
+          295,
+          20
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          65,
+          -52.5,
+          -10
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "right front column",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the testing machine's frame: a column from the floor up to the jaw, beside the strips",
+      "size": {
+        "mm": [
+          30,
+          295,
+          20
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          65,
+          -52.5,
+          10.3
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "back jaw plate",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the fixed upper jaw's back plate, standing on the two back columns, its face on the strip's back",
+      "size": {
+        "mm": [
+          160,
+          25,
+          20
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          107.5,
+          -10
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "front jaw plate",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the jaw's front plate, standing on the two front columns, its face on the strip's front: the squeeze",
+      "size": {
+        "mm": [
+          160,
+          25,
+          20
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          107.5,
+          10.3
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "upper strip",
+      "material": "cotton",
+      "shape": "box",
+      "grain": "y",
+      "why": "the upper strip, its top 25 mm (y 95-120) in the fixed jaw",
+      "size": {
+        "mm": [
+          50,
+          100,
+          0.3
+        ],
+        "is": "OURS",
+        "src": "50 mm wide (the strip-test width); 0.3 mm is materials.mjs cotton cal"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0.15
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "lower strip",
+      "material": "cotton",
+      "shape": "box",
+      "grain": "y",
+      "size": {
+        "mm": [
+          50,
+          100,
+          0.3
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          -20,
+          0.45
+        ],
+        "is": "OURS",
+        "src": "in front of the upper strip, overlapping its lowest 10 mm (y 20..30)"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "jaw",
+      "between": [
+        "upper strip",
+        "back jaw plate"
+      ],
+      "front": "front jaw plate",
+      "name": "fixed upper jaw",
+      "pushes": "-z",
+      "squeeze": {
+        "N": 2000,
+        "is": "OURS",
+        "src": "a pneumatic textile grip's squeeze: a few kN on 50 mm of cloth (our pick); with raw cotton on steel mu 0.25 x 2 faces it holds 1000 N, 2.7 x the seam"
+      }
+    },
+    {
+      "kind": "stitch",
+      "between": [
+        "upper strip",
+        "lower strip"
+      ],
+      "name": "301 lockstitch row",
+      "stitch": {
+        "mm": 2.5,
+        "is": "OURS",
+        "src": "2.5 mm a stitch: a home machine's default, about 10 stitches to the inch"
+      },
+      "from": {
+        "mm": [
+          -25,
+          25,
+          0.3
+        ],
+        "is": "OURS",
+        "src": "across the full width, in the middle of the 10 mm overlap, on the strips' shared face"
+      },
+      "to": {
+        "mm": [
+          25,
+          25,
+          0.3
+        ],
+        "is": "OURS"
+      },
+      "normal": "+z",
+      "thread": "T-24 core-spun polyester/cotton"
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "lower strip",
+    "toward": "-y",
+    "at": {
+      "mm": [
+        0,
+        -50,
+        0
+      ],
+      "is": "OURS",
+      "src": "the middle of the lower strip's free end, where the lower jaw grips it"
+    },
+    "speed": {
+      "mm/s": 5,
+      "is": "RECALLED",
+      "src": "300 mm/min, the usual textile tensile speed (ASTM D1683 / ISO 13935; not re-read)"
+    },
+    "start": {
+      "s": 0.2,
+      "is": "OURS"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "the testing machine's frame stands on the floor; the lower jaw is its own bench part, the upper crosshead pulls up: the frame pushes back on the floor",
+    "until": {
+      "s": 1,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-01 round 1, by the builder, BEFORE the first run; round 2 (Dec 2) changed only the rig (a real jaw on a frame) and named the thread, the key unchanged",
+    "load": {
+      "N": 373.6,
+      "is": "SOURCED",
+      "src": "American & Efird seam-engineering bulletin (found Dec 1 by web search, as copied on Scribd 'selecting SPI'): a 301 lockstitch seam is about SPI x thread strength (lb) x 1.5 per inch; their table for T-24 core-spun thread (2.8 lb) gives 25/34/42/50 lb at 6/8/10/12 SPI. At 2.5 mm (10.16 SPI): 10.16 x 2.8 x 1.5 = 42.67 lb per inch = 7.47 N/mm, x 50 mm = 373.7 N (less the bottom strip's 0.006 N). The shelf's sewing.mjs seamStrengthPerCm is that table's straight line, 0.8% under the formula, so the model should read about 370.6 N. The thread is that T-24 core-spun polyester/cotton, named in the recipe (sewing.mjs THREADS); 100% cotton thread has no sourced seam table (GAP). The bulletin holds only 'as long as the fabric doesn't rupture' first: quilting cotton's own strip strength was NOT checked (it may tear near this load)."
+    },
+    "how": "the load climbs to about 0.37 kN with the cloth hardly moving (the stitches are stiff ties), then the stitches snap together and the seam lets go all at once: the lower strip comes away free",
+    "tolerance": {
+      "share": 0.03,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the seam's strength IS the A&E table line the key comes from: the run checks the replay (the load path through the jaw, all stitches sharing, the step), not the table"
+  },
+  "untested": [
+    "THE CLOTH TEARING: not modelled. Cotton cloth is rigid and cannot tear here, and no sourced strip-tear strength for quilting cotton is on the shelf (GAP logged Dec 1: cloth tearing strength); a real strip may tear beside the needle holes near this load before the seam goes",
+    "the jaw is a friction grip as a rule (weld + mu x squeeze), not cloth squeezed by contact; the stitches' stretch (1 mm at their share) is a GUESS that sets how soon it fails, not how hard",
+    "the seam pulled sideways or peeled: the bolt-row signs were checked by the round-1 checker (off-centre jaw 122 N vs a hand 113 N)"
+  ]
+}

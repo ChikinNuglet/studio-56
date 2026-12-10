@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "ice (the material test): a 100 mm cube of clear ice weighed on a steel scale pan",
+  "words": "ice ice cube ice block block of ice frozen water water ice clear ice ice Ih freezer ice weigh weighing weight mass density how heavy is ice scale kitchen scale pan one litre 1 L material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 100 x 100 x 100 mm cube of clear ice (one litre) is set level on the pan of a scale: a steel plate standing on the concrete floor, the pan being the load cell. Nothing else touches the pan and nothing holds the cube. After it settles, the scale reads the mean push on the pan over half a second, divided by g. That is the cube's mass, density x 1 L. This is the half of the material test the shelf can key today. The bending and breaking half is NOT built: the shelf has no E and no BREAK row for ice. See untested and the notes.",
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's 100 mm cube"
+  },
+  "mass": {
+    "kg": 0.917,
+    "is": "SOURCED",
+    "src": "materials.mjs 'ice' 917 kg/m3 (shelf row as printed at this run's start) x 0.001 m3"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "the weigh kind's known floor (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh's minimum 2400 Hz). NOT yet swept for ice by me: the first --sweep --pull must confirm it holds, or raise it"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell: a steel plate standing on the concrete floor over its whole footprint, wider than the cube on every side (two flush faces of equal width are a degenerate contact, FORMAT.md trap)",
+      "size": {
+        "mm": [
+          300,
+          20,
+          300
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at 20 mm"
+      }
+    },
+    {
+      "name": "ice cube",
+      "material": "ice",
+      "shape": "box",
+      "why": "one litre of clear ice, set square and centred on the pan, resting (its bottom exactly on the pan's top)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom at 20 mm, on the pan top; centre 50 mm above it"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "ice cube"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle (the cube starts resting, so only contact settling)"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over half a second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "the builder (ice material test), BEFORE any run of this recipe, from the shelf row and the cube's size",
+    "key": {
+      "g": 917,
+      "is": "SOURCED",
+      "src": "m = rho V = 917 kg/m3 (materials.mjs 'ice', as printed in 'The shelf today') x (0.100 m)^3 = 0.917 kg = 917.0 g. By hand: 0.1 x 0.1 x 0.1 = 0.001 m3; 917 x 0.001 = 0.917 kg. Ice Ih at 0 C is about 0.9167 g/cm3 (CRC Handbook, RECALLED, not re-read), so the row agrees with the book to 0.04%"
+    },
+    "how": "the cube settles on the pan; the pan's mean push over the read window divided by g is its mass. The event: nothing moving faster than the settle limit, and nothing but the cube touching the pan",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "tighter than the 5% cap: a weighing has nothing to scatter (weigh-pine-cube reads 0.000%)"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the same materials.mjs density the key uses (917 kg/m3 x 1 L). This checks that the replay puts the cube's whole weight through the pan and nowhere else, that it comes to rest, and that the step and frame rate do not change it. It does not check that 917 is right for real ice."
+  },
+  "untested": [
+    "BENDING (E) and BREAKING (modulus of rupture) of a 1 m ice beam on two supports: NOT built. materials.mjs 'ice' lists no E, and breaking.mjs has no 'ice' BREAK row, so the bend and break kinds have no shelf number to key from. A strength may not be invented in the recipe. SHELF GAP: a sourced ice row is needed in breaking.mjs (E, flexural strength, and the temperature and loading rate they hold for)",
+    "CRUSHING at compressive strength: no fc for ice on the shelf (same gap). Real ice's crushing strength depends strongly on rate and temperature, so a row needs both stated",
+    "MELTING: the world is 20 C. A real 1 L cube in still 20 C air loses only a little of its mass over the ~2 s of this run, but the sim has no heat at all. A long hold or a slow bend test in this world would be a test of nothing real, because real ice beams are tested in cold rooms (well below 0 C), outside the studio's 20 C rule",
+    "CLOUDY ICE: freezer ice full of air bubbles is lighter than 917 kg/m3. The key is clear, bubble-free ice",
+    "SLIPPERINESS: the ice-on-steel friction under the cube is whatever touch.mjs gives that pair (possibly its geometric-mean filler, not a sourced ice|steel row). A level weighing does not load it sideways, so it is not tested here",
+    "a wet film from melting at the contact, thermal shock cracking, and creep under its own weight are not modelled"
+  ]
+}

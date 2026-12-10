@@ -1,0 +1,148 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "hard maple (the material test): a 100 mm cube of hard maple weighed on a scale pan",
+  "words": "hard maple maple sugar maple rock maple Acer saccharum hardwood maple wood maple block maple cube butcher block cutting board wood chopping block bowling pin wood baseball bat wood maple flooring gym floor workbench top rolling pin wood weigh weight how heavy density mass scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's 100 mm cube (1 L)"
+  },
+  "mass": {
+    "kg": 0.705,
+    "is": "SOURCED",
+    "src": "materials.mjs 'hard maple' row as printed in 'The shelf today' at this run's start: 705 kg/m3 x 0.001 m3"
+  },
+  "says": "A cube of hard maple, 100 mm on every side (one litre), is set on the pan of a scale. The pan is a steel bench plate standing on the concrete floor and reading every push on it each substep. Nothing else touches the pan. The cube settles under its own weight. Then the scale's mean push over a 0.2 s window, divided by g, is its mass. This is the material test's first half, the weighing. The beam half (bend by E, break at MOR) is NOT in this recipe: the shelf has no E and no BREAK row for hard maple, and the notes say so.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "taken from the weigh kind's stated minimum (FORMAT.md trap: 'A WEIGHING at a coarse step jitters (a cube on a pan at 600-1200 Hz rattles 8 mm/s): the stillness rule refuses it. weigh's minimum 2400 Hz'), found on the 571 g pine cube; this 705 g maple cube is the same shape and pan. NOT yet swept for this recipe: the checker's --sweep --pull confirms it or it gets raised"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell: a steel plate standing on the floor over its whole footprint, twice as wide as the cube each way (two flush faces of the same width make a degenerate contact: FORMAT.md trap)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "hard maple cube",
+      "material": "hard maple",
+      "shape": "box",
+      "grain": "y",
+      "why": "the material sample: one litre of hard maple, grain upright (grain does not change its weight)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: bottom at y 20 (the pan top), centred over it, touching and not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "hard maple cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the cube starts touching the pan, so it only has to come to rest"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over 0.2 s, as the pine cube reference"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room for the stillness rule to be met before the window"
+    }
+  },
+  "answer": {
+    "written": "the builder (hard maple, layer materials), BEFORE the first run of this recipe, from the shelf row printed in 'The shelf today' and a hand sum",
+    "key": {
+      "g": 705,
+      "is": "SOURCED",
+      "src": "m = rho x V = 705 kg/m3 (materials.mjs 'hard maple', shelf print at this run's start) x (0.100 m)^3 = 0.705 kg = 705.0 g. For the record, RECALLED and not re-read: The Wood Database gives hard maple (Acer saccharum) an average dried weight of 705 kg/m3 at 12% moisture; the Wood Handbook's specific gravity 0.63 (oven-dry volume) is consistent with it"
+    },
+    "how": "the scale's mean push over the window, divided by g, once nothing moves faster than the settle limit and nothing but the cube touches the pan",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "the pine cube reference reads 0.000%; 1% is far under the 5% cap and still catches a wrong density row or a second body on the pan"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube by the same materials.mjs density the key uses, so this checks that the replay gives the shelf row back through a real scale (the settle, the pan's reading, nothing else holding or adding weight). It does not check the 705 kg/m3 itself."
+  },
+  "untested": [
+    "BENDING: the material test asks a 1 m beam to bend by E. The shelf has no E for hard maple (the materials list prints none, and there is no BREAK row). A key would need a stiffness from memory, and the rules forbid keying from memory. Not built. RECALLED only, for whoever adds the row: Wood Handbook FPL-GTR-190 table 5-3a, sugar maple at 12%: MOE about 12.6 GPa. It must be re-read in the PDF before it goes on the shelf",
+    "BREAKING: the beam's snap at the modulus of rupture. There is no BREAK row for hard maple, so there is no MOR, shear, crushing or fc90. Not built. RECALLED only: MOR about 109 MPa, crushing along the grain about 54 MPa, shear about 16 MPa (same table, unverified)",
+    "crushing: hard maple is a wood, not masonry or stone, so the crush branch of the material test does not apply. A wood's own crushing (fc, fc90) is not tested either, for want of the row",
+    "moisture: the density row is one number (dry, about 12% moisture). Green or wet maple is heavier and is not tested",
+    "scatter: real hard maple varies board to board (roughly +/-10% in density). The key is the shelf's average",
+    "grain: the cube's grain is declared but does nothing in a weighing"
+  ]
+}

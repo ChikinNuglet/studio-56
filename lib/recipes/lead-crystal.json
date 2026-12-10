@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "lead crystal (the material test): a 100 mm cube of lead crystal set on a steel scale pan and weighed",
+  "words": "lead crystal crystal full lead crystal leaded glass lead glass flint glass cut crystal crystal glass crystal glassware decanter tumbler whisky glass wine glass heavy glass glass cube block weigh weighing weight how heavy density mass scale kilogram litre material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A solid 100 mm cube of lead crystal (one litre) is set on a steel scale pan. The pan is a bench part standing on the concrete floor and acts as the load cell: every push on it is read every substep. Nothing else touches the cube. Once it has settled, the mean push over the read window, divided by g, is its weight. Bending and breaking a 1 m lead crystal beam is NOT in this recipe because the shelf has no lead crystal E and no BREAK row (see untested and the notes). Using the soda-lime 'glass' row in their place would be a fake.",
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the brief's 100 mm cube, one litre"
+  },
+  "mass": {
+    "kg": 3.1,
+    "is": "SOURCED",
+    "src": "materials.mjs 'lead crystal' density 3100 kg/m3 x (0.1 m)^3 = 3.100 kg"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics step size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "the weigh kind's known minimum (FORMAT.md trap: a cube on a pan rattles 8 mm/s at 600-1200 Hz and the stillness rule refuses it; weigh's minimum is 2400 Hz). NOT yet swept for this cube, which is 5.4x heavier than the pine reference. The first --sweep decides. If 2400 does not hold, raise it and relabel OURS with the sweep as src"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, under the pan"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell: a steel plate standing on the floor. The weigh kind reads every push on it each substep. It is wider than the cube on every side (no flush equal faces: the degenerate-contact trap)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "lead crystal cube",
+      "material": "lead crystal",
+      "shape": "box",
+      "why": "the material under test: one litre of lead crystal, resting on the pan face to face",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the brief: a 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face on the pan's top (y 20): touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "lead crystal cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the cube has settled on the pan"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean of the last 0.2 s of pushes, as sit reads its legs"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room for the settle and the window"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (materials layer, lead crystal), BEFORE the first run, by hand from the shelf row",
+    "key": {
+      "g": 3100,
+      "is": "SOURCED",
+      "src": "rho V = 3100 kg/m3 (materials.mjs 'lead crystal', the shelf row printed at this run's start) x 0.1 x 0.1 x 0.1 m3 = 3.100 kg = 3100 g"
+    },
+    "how": "the cube settles on the pan, nothing moves faster than the settle limit, and only the cube pushes on the pan. Its mean push over the window / g reads 3100 g",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "well under the 5% cap; the pine cube reference reads 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube with the same 3100 kg/m3 the key uses, so this checks that the replay carries the weight honestly (settle, contacts, the pan meter, the step), not that 3100 is right for lead crystal. Outside sanity check only, RECALLED, not keyed: EU Directive 69/493/EEC sets full lead crystal at >= 30% PbO and density >= 3.00 g/cm3, so 3100 sits in the real band"
+  },
+  "untested": [
+    "BENDING (E): the shelf has no E for lead crystal (the materials list prints none), so PL^3/48EI cannot be keyed from the shelf. The 'glass' BREAK row (E 72) is a different glass, and lead crystal is softer (RECALLED ~ 55-65 GPa, not sourced). GAP",
+    "BREAKING (MOR): there is no 'lead crystal' BREAK row in breaking.mjs, so a 1 m beam cannot be built or snapped. The loader has no row to cut its welds from. GAP: needs a sourced E, MOR (ft) and fc row, e.g. a maker's data sheet",
+    "CRUSHING: lead crystal is not masonry or stone, and there is no fc row either",
+    "SHATTERING on a drop: touch.mjs has no 'concrete|lead crystal' bounce row, so drop is refused (and a glass shard break is not modelled)",
+    "thermal shock, chipping at the edges, scratching: not modelled",
+    "the cube's friction on the pan: the weigh does not test it (there is no 'lead crystal|steel' friction row checked here)"
+  ]
+}

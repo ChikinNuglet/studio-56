@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "MDF, the material test: a 100 mm cube of medium density fibreboard set on a steel scale pan and weighed",
+  "words": "MDF medium density fibreboard medium-density fiberboard fiberboard fibreboard fibre board fiber board wood fibre board wood fiber board MDF board MDF sheet MDF block MDF cube engineered wood composite wood sheet goods panel board weigh weighing weight how heavy density scale pan block cube material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A 100 x 100 x 100 mm cube of MDF (a block cut from glued-up board, as a lab cuts a density sample) is set on the pan of a scale: a steel plate 200 x 20 x 200 mm standing on the concrete floor, kind bench, read as a load cell every substep. Nothing else touches the pan and nothing holds the cube. Once nothing moves, the pan's mean push over the read window divided by g is its mass. The second half of this material's test (a 1 m beam bending by E and snapping at its modulus of rupture) is NOT in this recipe: the shelf has no MDF row in breaking.mjs and no E for MDF in materials.mjs, so the beam has nothing to be keyed from. That half is logged as a shelf gap, not faked.",
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the 100 mm density cube the material test asks for; the 1 m beam is not built (shelf gap, see untested)"
+  },
+  "mass": {
+    "kg": 0.75,
+    "is": "SOURCED",
+    "src": "materials.mjs MDF density 750 kg/m3 (as printed in 'The shelf today' for this run) x (0.1 m)^3 = 0.750 kg"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules set"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate (10 to 160 substeps a frame across the 30-240 Hz sweep)"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "not yet found by my own sweep: taken from the weigh kind's trap in FORMAT.md (a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh's minimum 2400 Hz, found on weigh-pine-cube.json). A 750 g MDF cube is 1.31x the pine cube on the same kind of pan; the --sweep --pull run must show 2400 holds, and if it does not, this is raised, not the tolerance"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, under the pan"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a load cell that reads every push on it every substep; a steel plate standing on the floor over its whole footprint, twice as wide as the cube each way so the cube never sits at its edge (FORMAT trap: two faces exactly as wide as each other, flush, make a degenerate contact)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor at 0, top face at 20 mm"
+      }
+    },
+    {
+      "name": "MDF cube",
+      "material": "MDF",
+      "shape": "box",
+      "why": "the density sample: MDF has no grain (its fibres lie at random in the board's plane, pressed), so no grain is given; nothing in this test reads one",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the 100 mm cube the material test names (1 L)"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face resting exactly on the pan's top (20 mm): touching, not overlapping, so it starts at rest"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "MDF cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the cube is set down at rest, so half a second is room for the contact to come to its push"
+    },
+    "window": {
+      "s": 0.25,
+      "is": "OURS",
+      "src": "the mean push over a quarter second, once nothing moves faster than the kind's settle limit"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room for the stillness rule to find a still window and read it"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run of this recipe, from the shelf's MDF density row and the cube's size",
+    "key": {
+      "g": 750,
+      "is": "SOURCED",
+      "src": "m = rho V = 750 kg/m3 (materials.mjs MDF, 'The shelf today') x 0.100 x 0.100 x 0.100 m = 0.750 kg = 750.000 g. Gravity cancels: the kind reads push / g and the engine pushes m g"
+    },
+    "how": "the scale pan's mean push over the read window, divided by g, once the cube has come to rest on it and nothing but the cube touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine cube reference reads 0.000%, so 2% leaves room for the stillness window's jitter at 2400 Hz and nothing else"
+    },
+    "independent": false,
+    "notIndependent": "the engine makes the cube's mass from the same materials.mjs density (750 kg/m3) the key uses, so this checks that the replay WEIGHS it right: that the pan carries the whole cube through the contacts and the floor guard at every frame rate and step, with nothing else touching the pan. It does not check that 750 kg/m3 is right for MDF (real MDF runs roughly 600-800 kg/m3 by grade and thickness, RECALLED; that row's own source was not re-read in this seat)"
+  },
+  "untested": [
+    "BENDING AND BREAKING, the other half of this material's test: NOT BUILT. The shelf has no MDF row in breaking.mjs (no ft / MOR, no fs, no fc) and materials.mjs lists no E for MDF, so a 1 m MDF beam has no stiffness or strength to be keyed from; bend needs E, break needs ft, a pull on a beam needs ft. The shelf needs a sourced MDF row first (EN 622-5 sets minimum MOR and MOE for MDF by thickness; read the standard or a manufacturer's datasheet, never a recalled number). Logged as a GAP for the studio",
+    "the density profile through a real board's thickness (MDF's faces are pressed denser than its core): the engine's cube is one even density, so only the mean is weighed",
+    "moisture: MDF swells and gains weight in damp air; the shelf's 750 kg/m3 is taken as the board's as-supplied density at 20 C",
+    "internal bond (the board pulling apart across its thickness), screw holding in the face or edge, crushing: none is loaded here, none is on the shelf for MDF",
+    "a cube cut from one 100 mm thick board versus glued up from thinner boards: the glue lines' weight is not counted"
+  ]
+}

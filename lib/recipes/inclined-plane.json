@@ -1,0 +1,167 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "inclined plane: a 2 m pine ramp laid at 20 deg on the concrete floor, a pine ball let go at rest near its top and timed 1500 mm down it, with a pine stop block on the floor past its foot",
+  "words": "inclined plane incline ramp slope slant sloping board gradient grade skid ramp loading ramp chute ball down a ramp rolling down a slope rolling ball ramp test galileo ramp simple machine mg sin theta friction static friction rolling without slipping pine ramp pine ball pine block stop block chock wedge",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A pine board 2000 mm long and 300 mm wide is laid at 20 deg with its low end on the concrete floor. This is the roll kind's ramp, a real board built by the kind, and it is the only tilted surface the format can build. A solid pine ball 100 mm across starts at rest on the board, touching it 1900 mm up from the foot, and is let go. Gravity pulls it down the slope with mg sin(theta). Static friction at the touch point pushes back up the slope with f = (2/7) mg sin(theta), and that same force spins the ball, so it rolls and does not slide. The net force (5/7) mg sin(theta) gives a = (5/7) g sin(theta). The run reads the time to roll 1500 mm. Friction has to supply only 26% of what pine on pine can give, so the roll is honest, and the kind fails it if the ball slips more than 2%. A 100 mm pine block stands on the floor 100 mm past the foot as the stop. The timed run ends before the ball reaches it. Nothing is pinned. There are no joints. The ramp is the kind's declared rig.",
+  "size": {
+    "m": [
+      2.08,
+      0.72,
+      0.3
+    ],
+    "is": "GUESS",
+    "src": "ramp footprint 2000 cos20 = 1.879 m, plus the stop block and its 100 mm gap; height 2000 sin20 = 0.684 m plus the board's thickness, which is the kind's own and not read by me; width 300 mm. The thickness term is the guess."
+  },
+  "mass": {
+    "kg": 13.89,
+    "is": "GUESS",
+    "src": "pine 571 kg/m3 (materials.mjs, as in the kept hinge recipe): ball (4/3) pi 0.05^3 x 571 = 0.299 kg; block 0.1^3 x 571 = 0.571 kg; ramp 2.0 x 0.3 x 0.038 (thickness GUESSED, the kind's own) x 571 = 13.02 kg"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as every kept recipe"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the finest step in the runner's standard step sweep"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT swept: this builder cannot run run.mjs. Declared at the finest standard step so the claim is as narrow as it can be. The format page says the roll kind's rolls:true contact gave a 0.000% spread over frame rates for the rubber ball. Lower this only after a --sweep shows coarser steps land on the key."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints"
+    }
+  },
+  "parts": [
+    {
+      "name": "pine ball",
+      "material": "pine",
+      "shape": "ball",
+      "why": "the thing on the inclined plane. It is round because the roll kind is the only test kind whose surface is a fixed tilted board, and that kind times a rolling part.",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -768.315,
+          696.823,
+          0
+        ],
+        "is": "OURS",
+        "src": "touching the board's top face 1900 mm up from the foot. I assume the top face's low edge meets the floor at foot x = 1000. Centre = (1000 - 1900 cos20 + 50 sin20, 1900 sin20 + 50 cos20) = (1000 - 1785.416 + 17.101, 649.838 + 46.985). If the kind lays the board otherwise (for example its BOTTOM face's low edge at the foot), the loader refuses this place and prints the right one, so it cannot run from a wrong place."
+      }
+    },
+    {
+      "name": "stop block",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the block. A real ramp test has a stop at its foot, and the roll kind asks for one part that recipe.mjs builds. It rests on the floor 100 mm past the foot, on the ball's line. The timed run ends (1.2 s) before the ball reaches the foot (1.259 s), so the ball never touches it in the run.",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          1150,
+          50,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor, its uphill face at x 1100, 100 mm past the foot"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "roll",
+    "part": "pine ball",
+    "ramp": {
+      "material": "pine",
+      "angle": {
+        "deg": 20,
+        "is": "OURS",
+        "src": "the asked-for 20 deg"
+      },
+      "foot": {
+        "mm": [
+          1000,
+          0
+        ],
+        "is": "OURS"
+      },
+      "length": {
+        "mm": 2000,
+        "is": "OURS",
+        "src": "the asked-for 2 m"
+      },
+      "width": {
+        "mm": 300,
+        "is": "OURS"
+      }
+    },
+    "start": {
+      "mm": 1900,
+      "is": "OURS",
+      "src": "100 mm below the board's top end, so the 50 mm ball sits wholly on it"
+    },
+    "mark": {
+      "mm": 1500,
+      "is": "OURS",
+      "src": "ends 400 mm above the foot"
+    },
+    "until": {
+      "s": 1.2,
+      "is": "OURS",
+      "src": "after the mark (1.119 s), before the touch point reaches the foot (sqrt(2 x 1.9 / 2.3966) = 1.259 s): the ball is still on the board when the run ends"
+    }
+  },
+  "answer": {
+    "written": "2026-12-02, the builder (inclined plane, round 2), BEFORE the first run of this recipe, by hand from the formula below",
+    "read": "roll.time_s",
+    "key": {
+      "s": 1.11883,
+      "is": "SOURCED",
+      "src": "a solid sphere rolling without slipping down an incline: I = (2/5) m r^2, so friction f = (2/7) m g sin(theta) and a = (5/7) g sin(theta) (any first-year mechanics text, e.g. Halliday & Resnick, rolling down a ramp). Here a = (5/7) x 9.81 x sin20 = 7.007143 x 0.342020 = 2.396583 m/s2, and t = sqrt(2 s / a) = sqrt(2 x 1.5 / 2.396583) = sqrt(1.251784) = 1.11883 s"
+    },
+    "how": "the ball rolls from rest and crosses the 1500 mm mark at 1.119 s, at v = a t = 2.681 m/s. On it: mg = 0.29898 x 9.81 = 2.9330 N; mg sin20 = 1.0031 N down the slope; static friction f = (2/7) mg sin20 = 0.2866 N up the slope; net 0.7165 N, a = 2.3966 m/s2. Friction available: mu_s 0.40 (pine|pine, RECALLED from the format page's slide reference) x mg cos20 = 1.1024 N, about 3.8 times what is needed. Rolling holds for any mu_s above (2/7) tan20 = 0.104.",
+    "tolerance": {
+      "share": 0.03,
+      "is": "OURS"
+    },
+    "independent": true,
+    "notIndependent": "The key uses no number from the engine's materials or friction tables. It uses only g, the 20 deg, the 1500 mm and the solid sphere's inertia, so the pine density and pine's mu cancel out of it. Friction appears only as a yes/no: the kind's own slip read (under 2%) shows friction was enough to make it roll. It shares g = 9.81 with the world, which is an input, not a fit."
+  },
+  "untested": [
+    "THE ASKED-FOR TEST IS NOT EXPRESSIBLE IN THE FORMAT AS IT STANDS: pushing a pine block UP a fixed 20 deg pine ramp and reading F = mg (sin theta + mu_s cos theta). Parts start square to the world, so no block can start lying on a tilted board outside the roll and slide kinds. A load's `toward` takes only axis words, so a crosshead cannot push along a 20 deg line. The roll kind fails anything that slides. The slide kind's tilt table is the kind's own board and sweeps its angle rather than holding 20 deg, and last round it ran away at 30 and 60 Hz frames. My hand numbers for that test, not run: a 100 mm pine block, m = 0.571 kg, mg = 5.6015 N; mg sin20 = 1.9158 N; mu_s mg cos20 = 0.40 x 5.6015 x 0.93969 = 2.1055 N; push to start it up the ramp F = 4.021 N.",
+    "a pine block LEFT on this 20 deg ramp would not move at all: tan20 = 0.364 is under pine's mu_s 0.40 (repose 21.8 deg). That is friction doing its job, but the roll kind reads a ball that never reaches the mark as a failure, so it cannot be the timed part",
+    "rolling resistance and air drag (the engine has neither; real ones would make a pine ball a little slower than the key)",
+    "the ramp's own thickness, mass and how it rests on the floor are the roll kind's choices, not this recipe's",
+    "the ball hitting the stop block: it happens after the run ends and is not read",
+    "dents in soft pine under a 0.3 kg ball (not modelled; at 2.9 N they are negligible)"
+  ]
+}

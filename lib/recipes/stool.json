@@ -1,0 +1,261 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "three-legged stool: a pine seat on three round oak legs, each leg's top pegged straight into a blind hole in the seat (the leg is the oak peg), sat on by 100 kg",
+  "words": "stool three legged stool three-legged stool milking stool tripod stool tripod seat sit sitting sat on 100 kg hundred kilo person sitting load legs leg oak legs round legs tenon round tenon socketed leg leg socket peg pegged oak peg blind hole pine seat wooden stool stool legs furniture layer things",
+  "home": "layer things (stool)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.32,
+      0.45,
+      0.32
+    ],
+    "is": "OURS",
+    "src": "the brief's real size 0.45 m is the height to the seat top; the seat is 320 mm square"
+  },
+  "mass": {
+    "kg": 3.00298,
+    "is": "SOURCED",
+    "src": "the stool alone, without the 100 kg, from the shelf's materials.mjs rows as printed in 'The shelf today' (pine 571, oak 720 kg/m3): pine seat, 0.004096 m3 x 571 = 2.33882 kg + three oak legs 3 x (pi/4 x 0.030^2 x 0.435) m3 = 3 x 0.000307483 m3 x 720 = 3 x 0.221388 = 0.66416 kg; total 3.00298 kg. The seat's holes are not taken out of its mass (the engine does not take them out either)"
+  },
+  "says": "A pine seat (320 x 40 x 320 mm, grain x) stands on three plumb round oak legs (30 mm, 435 mm long) set at 120 deg on a 120 mm radius. Each leg's top 25 mm is its own round tenon, pegged into a 25 mm blind hole in the seat's underside (a one-hole peg joint between the seat and the leg: the leg IS the oak peg, the way a milking stool's legs are socketed into its seat). The hole runs across the seat's grain, so its sideways hold is the shelf's pegSocket (EC5 embedment and the peg's own bending) and its bottom crushes at pine's fc90. The legs stand on the concrete floor and the seat top is 450 mm up. The seat and the three legs are tested as ONE build (sit's build field); a 100 kg steel block (250 x 204 x 250 mm, low and wide) is set on the seat's middle, and the sit test reads each leg's push on the floor. The legs are round in weight and inertia but touch the floor as their square boxes (the engine's rod), so each foot is a 30 mm square.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "last round's sweep of the 35 mm one-hole build (60 Hz frames) read 337.890 N to within 0.013% over 2400-19200 Hz, but every run was unclean because the peg then had no sideways limit, so that sweep proves nothing about the minimum. This version (30 mm legs, pegSocket limits, sit with build) has not been swept: GUESS until its own sweep"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 96,
+      "is": "GUESS",
+      "src": "raised from 48. The one-hole peg is now held at two points (pegSocket keeps the mouth and bottom pushes apart), and FORMAT's trap says a light peg held at two points against a heavy piece converges slowly (its reference needs 384). The leg (0.22 kg) is light against a seat carrying 100 kg. 96 is a guess between the old 48, which read flat, and the reference's 384. No 48 / 96 / 192 pass comparison has been run: NOT SHOWN"
+    }
+  },
+  "parts": [
+    {
+      "name": "seat",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the seat: a square pine board, 40 mm thick so a 25 mm blind leg socket leaves 15 mm of wood above it. Grain x, so the vertical sockets run ACROSS the grain (pegSocket refuses end-grain holes)",
+      "size": {
+        "mm": [
+          320,
+          40,
+          320
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          430,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom at 410, top at 450 (the brief's 0.45 m)"
+      }
+    },
+    {
+      "name": "leg A",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "why": "a plumb round oak leg, 30 mm: the largest the shelf's one-hole peg rule accepts (PEG_SOCKET.dMax 30 mm; 35 mm was refused). Parts start square to the world, so there is no splay. Its top 25 mm is the tenon pegged into the seat; it touches the floor as a 30 mm square box",
+      "size": {
+        "mm": [
+          30,
+          435,
+          30
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          120,
+          217.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "120 mm out from the centre at 0 deg; foot on the floor (y 0), top at 435, 25 mm up into the seat (seat bottom 410); outer edge 135 mm on a 160 mm half-seat"
+      }
+    },
+    {
+      "name": "leg B",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "size": {
+        "mm": [
+          30,
+          435,
+          30
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -60,
+          217.5,
+          103.92
+        ],
+        "is": "OURS",
+        "src": "120 mm out at 120 deg (cos -0.5, sin 0.866)"
+      }
+    },
+    {
+      "name": "leg C",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "y",
+      "grain": "y",
+      "size": {
+        "mm": [
+          30,
+          435,
+          30
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -60,
+          217.5,
+          -103.92
+        ],
+        "is": "OURS",
+        "src": "120 mm out at 240 deg"
+      }
+    },
+    {
+      "name": "sitter",
+      "material": "steel",
+      "shape": "box",
+      "why": "the 100 kg sitter as a low wide steel block centred on the seat (a tall weight rocks: statics trap)",
+      "size": {
+        "mm": [
+          250,
+          204,
+          250
+        ],
+        "is": "OURS",
+        "src": "0.01275 m3 x 7850 kg/m3 (materials.mjs steel) = 100.0875 kg"
+      },
+      "at": {
+        "mm": [
+          0,
+          552,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the seat top at 450"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "peg",
+      "between": [
+        "seat",
+        "leg A"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "OURS",
+        "src": "a snug dry round tenon, a tenth of a mm fat; the grip is capped by across-grain crushing in fasteners.pegFit anyway"
+      }
+    },
+    {
+      "kind": "peg",
+      "between": [
+        "seat",
+        "leg B"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "peg",
+      "between": [
+        "seat",
+        "leg C"
+      ],
+      "fit": {
+        "mm": 0.1,
+        "is": "OURS"
+      }
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "sitter",
+    "seat": "seat",
+    "legs": [
+      "leg A",
+      "leg B",
+      "leg C"
+    ],
+    "build": [
+      "seat",
+      "leg A",
+      "leg B",
+      "leg C"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "hold": {
+      "s": 2,
+      "is": "OURS",
+      "src": "the read is the last 0.2 s of the hold"
+    }
+  },
+  "answer": {
+    "written": "2026-12-03, the builder (round 2), BEFORE any run of that version; round 3: label SOURCED by the checker's KEY FIX A. Round 5: re-keyed under the round-4 checker's KEY FIX A rule ('re-key to the shelf-density weight of the build actually submitted, from materials.mjs ... rows only'), for THIS build (30 mm legs), BEFORE any run of it, from shelf rows alone and not from any reading",
+    "key": {
+      "N": 337.11,
+      "is": "SOURCED",
+      "src": "statics from the shelf's materials.mjs rows as printed in 'The shelf today' (steel 7850, pine 571, oak 720 kg/m3): steel 0.01275 m3 x 7850 = 100.0875 kg; seat, 0.004096 m3 x 571 = 2.33882 kg; legs 3 x (pi/4 x 0.030^2 x 0.435) = 3 x 0.000307483 m3 x 720 = 0.66416 kg; total 103.09048 kg x 9.81 = 1011.3176 N / 3 = 337.106 N a leg, rounded to 337.11 N (KEY FIX A rule, checker round 4)"
+    },
+    "how": "each leg's push on the floor (mean of the three) over the last 0.2 s of the hold, with the whole build (seat and legs, one piece by its pegs) carried by the legs alone, nothing broken, slid, tilted past 1 deg or buckled",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the sit event itself demands the legs carry the build's whole weight within 2%, so with three legs their mean IS the weight over three: the key is bookkeeping forced by the event, not an independent physics prediction. What the run actually tests is that nothing else holds the stool, no peg lets go (sideways by pegSocket, at the hole bottom by pine fc90 5.4 MPa x pi 30^2/4 = 3,817 N plus the grip, against 337 N: about 11x clear), nothing slides, and no leg buckles (Euler, K = 2, Le 870 mm, I = pi 30^4/64 = 39,761 mm4, oak E 12.5 GPa: about 6.48 kN a leg against 337 N, about 19x clear)."
+  },
+  "untested": [
+    "TIPPING PAST ITS FEET (the brief's second test) is NOT in this recipe: a recipe carries one test, and a stool is for sitting. The shelf can now tip a jointed build (tip with 'build', reference tip-pegged-stool.json), but only EMPTY: it refuses any other free part, so the 100 kg sitter cannot ride along. It would also refuse THIS seat, because the tilt table is 600 x 300 and the seat is 320 deep. A tip recipe needs its own file with a seat at most 300 mm across the table. Hand key for that empty stool on this geometry (unrun): centre of mass (2.33882 x 430 + 0.66416 x 217.5) / 3.00298 = 383.0 mm up; downhill on the B-C foot edge (x = -75) atan(75 / 383.0) = 11.08 deg; toward the A-B or A-C edge, the square foot corners sit 80.5 mm out, giving 11.87 deg. Loaded with the 100 kg (not expressible): centre of mass 547.1 mm, atan(75 / 547.1) = 7.81 deg. Plumb legs on a 120 mm radius make a much tippier stool than a real splayed one; parts cannot start tilted",
+    "the hole bottoms carry the whole 337 N a leg (a peg sets its two pieces apart; there is no box contact). The shelf now limits each bottom at pine fc90 x pi d^2/4 = 3,817 N plus the grip, about 11x clear, so the sit does not reach it",
+    "the pegs' sideways hold (pegSocket, EC5 embedment fed MEAN density, no partial factors) is barely loaded by a central dead load: a pass here does not exercise it. Racking, a sideways shove on the seat, is not run",
+    "the legs are round only in weight and turning; their feet touch the floor as 30 mm squares",
+    "a hard sit-down (a drop onto the seat): only a dead load, set down still",
+    "the seat splitting along its grain between sockets (25 mm of wood from each leg to the seat edge): not modelled",
+    "the pegs' along-line grip (friction from the fit) is barely loaded in a sit: the leg is pushed INTO its blind socket, not pulled out",
+    "a real sitter is soft, moves, and sits off centre; this block is rigid and dead central",
+    "knots, moisture, glue, wedges: none (a dry socket joint, no glue, no wedge)"
+  ]
+}

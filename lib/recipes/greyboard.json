@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "greyboard (the material test): a 1 m x 1 m sheet of bookbinder's greyboard laid flat on a scale pan and weighed",
+  "words": "greyboard grey board grayboard gray board binder's board binders board book board bookbinding board book cover board pasteboard millboard backing board mounting board stiff board sheet thick cardboard sheet recycled board weigh weighing grammage gsm grams per square metre basis weight sheet weight material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.0025,
+      1
+    ],
+    "is": "OURS",
+    "src": "the brief's 1 m x 1 m sheet; the 2.5 mm thickness is a GUESS (see the part)"
+  },
+  "mass": {
+    "kg": 1.538,
+    "is": "OURS",
+    "src": "the shelf row's 1538 g/m2 x 1.000 m2 (materials.mjs greyboard, the shelf today); not measured by me"
+  },
+  "says": "One 1000 x 1000 mm sheet of greyboard (materials.mjs 'greyboard', fabric form, 1538 g/m2) lies flat on a steel scale pan. The pan is a bench block standing on the concrete floor and is wider than the sheet on every side. Nothing else touches the sheet or the pan, and nothing joins them. The weigh kind reads every push on the pan, every substep, once nothing moves faster than the settle limit, and turns the mean push over the read window into grams. That is the sheet's grammage times its face. Only the weighing is tested here. The drape from a rod and the tear are not tested, because the shelf has no kind or row for either (see untested and the notes).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "NOT swept by me (this seat cannot run run.mjs). Taken from FORMAT.md's weigh trap: a weighing at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it, so weigh's minimum is 2400 Hz. The --sweep must confirm it holds for a thin 1 m sheet. If it does not, raise this number. Never widen the tolerance."
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing scale's pan, a load cell that reads every push on it. A steel block standing on the floor, 100 mm wider than the sheet on every side. FORMAT trap: two faces exactly as wide as each other make a degenerate contact.",
+      "size": {
+        "mm": [
+          1200,
+          40,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          20,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 40"
+      }
+    },
+    {
+      "name": "greyboard sheet",
+      "material": "greyboard",
+      "shape": "box",
+      "why": "the material under test. A fabric-form part weighs its g/m2 x its face (the box's two big sides), so 1538 g/m2 x 1.000 m2.",
+      "size": {
+        "mm": [
+          1000,
+          2.5,
+          1000
+        ],
+        "is": "GUESS",
+        "src": "1000 x 1000 mm is the brief (OURS). The 2.5 mm thickness is a GUESS: bookbinding greyboard of about 1500 g/m2 is sold as roughly 2.5 mm board (about 600 kg/m3, RECALLED, not re-read). The weight does not depend on it, because a fabric part weighs gsm x face."
+      },
+      "at": {
+        "mm": [
+          0,
+          41.25,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting flat on the pan: pan top 40 + half the sheet 1.25, centred, so 100 mm of pan shows on every side"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "greyboard sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the sheet has settled on the pan (it starts touching, at rest)"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room for the settle and the window"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (greyboard), BEFORE any run of this recipe, from the shelf row printed in 'The shelf today'",
+    "key": {
+      "g": 1538,
+      "is": "SOURCED",
+      "src": "shelf row 'greyboard | fabric | 1538 g/m2' (materials.mjs, as printed in the shelf today) x the sheet's face 1.000 m x 1.000 m = 1538 g. I did not see the row's own src line; the checker should read it in materials.mjs and confirm it is SOURCED there."
+    },
+    "how": "the sheet lies still on the pan; the mean push on the pan over the last 0.2 s, divided by g, reads 1538 g",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "under the 5% cap; a weighing of a still part on a bench pan read 0.000% in the kept references (weigh-pine-cube, weigh-clay-ball)"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the sheet its mass from the same 1538 g/m2 row the key uses, so this run checks the replay and not the grammage. It checks that the sheet weighs gsm x face, that nothing else carries it, that the scale reads it still, and that it does so at every frame rate and step. It does not check whether 1538 g/m2 is right for real greyboard."
+  },
+  "untested": [
+    "the DRAPE: hung from a rod under 9.81 without a pin. No test kind on the shelf hangs a sheet over a rod. 'hang' takes a rope beam, and a fabric-form part loads as ONE rigid box that cannot bend. Real greyboard is stiff board and would barely drape anyway, but the brief's drape is not run. GAP.",
+    "the TEAR: pulled until it tears at its sourced strength. The shelf has no BREAK row for greyboard (no tensile or tear strength, no E). The studio rule forbids inventing one, so there is no key and no pull. GAP: a sourced tensile strength (e.g. a mill's data sheet for the grade, N per 15 mm strip in MD and CD) is needed in breaking.mjs first.",
+    "bending stiffness, crease and fold behaviour, moisture (greyboard is hygroscopic: its gsm moves with humidity; the key is the shelf row at whatever conditioning it was measured at)",
+    "the sheet's thickness is not checked by anything: the weigh reads gsm x face only"
+  ]
+}

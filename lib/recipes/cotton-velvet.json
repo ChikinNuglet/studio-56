@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "cotton velvet, the material test: a 1 m x 1 m sheet laid flat on a scale pan and weighed against its grams per square metre",
+  "words": "velvet cotton velvet velour plush pile fabric nap cloth textile upholstery fabric curtain fabric drape fabric heavy fabric fabric weight gsm grams per square metre ounces per yard yard of velvet metre of velvet sheet of velvet weigh weighing scale pan fabric scale material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.0015,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m as the brief asks; 1.5 mm is a GUESS at a cotton velvet's thickness with its pile (not measured, not sourced)"
+  },
+  "mass": {
+    "kg": 0.367,
+    "is": "SOURCED",
+    "src": "materials.mjs 'cotton velvet' row, 367 g/m2 (its own label and source are in that file; I did not re-read them), x 1.000 m2"
+  },
+  "says": "A sheet of cotton velvet cut 1000 x 1000 mm is laid flat, pile up, on a steel scale pan that stands on the concrete floor. Nothing holds it but its own weight on the pan. The pan is a load cell: once the sheet has stopped moving, the weigh kind reads the mean push on the pan over a window and divides it by g. A cloth part weighs its g/m2 times its face on this shelf, so the sheet should read 367 g. ONLY the weighing is in this recipe. The drape from a rod and the tear are NOT here: the format cannot express them honestly today (see untested and the notes).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "weigh's own minimum in FORMAT.md (a cube on a pan rattles 8 mm/s at 600-1200 Hz and the stillness rule refuses it). NOT YET SWEPT for this sheet by me: the first --sweep --pull run must confirm it holds, or raise it"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this recipe"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a steel plate standing on the floor, wider than the sheet on every side (50 mm) so no edge of the cloth hangs over and no two faces are flush (the 'two faces exactly as wide' trap)",
+      "size": {
+        "mm": [
+          1100,
+          20,
+          1100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "velvet sheet",
+      "material": "cotton velvet",
+      "shape": "box",
+      "why": "the sheet under test, laid flat on the pan, its bottom face on the pan's top face (touching, not overlapping)",
+      "size": {
+        "mm": [
+          1000,
+          1.5,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m as the brief asks; 1.5 mm thick is a GUESS for velvet with its pile. The thickness does not change the weight: a cloth part weighs gsm x its face, not by volume"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.75,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: pan top 20 + half the sheet's 1.5 mm"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "velvet sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the sheet starts touching the pan, so it only has to come to rest"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push is taken over this window once nothing moves faster than the settle limit"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room for the settle and the window"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (cotton velvet, layer materials), BEFORE the first run, from the shelf row alone",
+    "key": {
+      "g": 367,
+      "is": "SOURCED",
+      "src": "m = gsm x area = 367 g/m2 (materials.mjs 'cotton velvet') x (1.000 m x 1.000 m) = 367.0 g"
+    },
+    "how": "the weighed mass of the sheet: the mean push on the pan over the window, divided by g, once the sheet is still and nothing but the sheet touches the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine cube and the cotton sheets weighed to 0.000%, so 2% leaves room only for settle jitter"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine gives a cloth part its mass from the same 367 g/m2 x its face that the key uses. This checks that the scale reads what the sheet weighs (the pan carries the whole sheet, nothing else holds or props it, it comes to rest), not that 367 g/m2 is a true velvet weight. A real check would weigh a cut metre of a named velvet on a kitchen scale."
+  },
+  "untested": [
+    "THE DRAPE IS NOT TESTED. The brief asks for the sheet to hang from a real rod and drape under 9.81. A cloth part on this shelf is ONE rigid box: laid over a rod it would balance or slide off as a stiff plate, never drape. Strips joined by stitch rows would not drape either (each stitch row is one rigid weld until a stitch snaps). There is no drape test kind and no bending stiffness for any fabric. A GAP, not faked.",
+    "THE TEAR IS NOT TESTED. The brief asks for the sheet to tear at its sourced strength. There is no BREAK row for cotton velvet (nor for any fabric) on the shelf: no grab or strip tensile strength (ASTM D5034 / D5035 style), so there is no key to write, and nothing in a cloth part can break except a stitch. A `jaw` could hold a strip, but the pull would read nothing that tears. A GAP: it needs a sourced, labelled velvet tensile row in breaking.mjs and a cloth break in the engine.",
+    "the pile direction (nap), the stretch, and the difference between warp and weft: a cloth part has none of these",
+    "moisture: real cotton gains weight in damp air; the row is one number at whatever condition its source used",
+    "the friction of velvet on steel: whatever touch.mjs gives this pair (possibly the geometric-mean filler); the weighing should not depend on it because the sheet lies flat and still",
+    "a cut sheet's real scatter in gsm (mills quote a nominal weight, often within a few percent): the key is the nominal row"
+  ]
+}

@@ -1,0 +1,2851 @@
+[
+ {
+  "name": "playdough",
+  "kind": "substance",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.playdough(world, lump, { dial })",
+  "words": "playdough clay dough jelly stone moldable lump putty plasticine jelly dough clay stone"
+ },
+ {
+  "name": "solid",
+  "kind": "substance",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.solid(world, lump)",
+  "words": "solid rigid stone block hard structure"
+ },
+ {
+  "name": "fabric",
+  "kind": "substance",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.fabric(world, sheet, { dial })",
+  "words": "fabric cloth sheet textile silk paper card cape drape silk cloth paper card"
+ },
+ {
+  "name": "copper wire (annealed): real wire that bends and STAYS bent (E 117 GPa + yield 69 MPa sourced; spring-back by theory Mp/EI = 1.335 /m: 9.00 deg off a true 90 deg bend round 75 mm (wireTheory; 8.88 deg off the 88.9 deg the bend test actually reaches); the rod springs back 4-14 % short of theory at the angle it was bent to, bend test rerun Dec 2 2026: still open)",
+  "kind": "substance (rod) \u00b7 GENERIC",
+  "file": "lib/stock/wirerod.mjs",
+  "how": "rod(world, joints, { ...COPPER_ANNEALED, colliders, pin }) + STOCK.hand",
+  "words": "copper wire annealed bend stays bent plastic springback coil wind rod bare copper solid wire"
+ },
+ {
+  "name": "wire",
+  "kind": "substance",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.wire(world, joints, { dial })",
+  "words": "wire rope string cord cable noodle springy steel chain noodle rope springy steel"
+ },
+ {
+  "name": "oobleck",
+  "kind": "substance (own tub)",
+  "file": "lib/stock/oobleck.mjs",
+  "how": "oobleck(world, lump, { dial })",
+  "words": "oobleck cornstarch goo slime non-newtonian quicksand watery classic thick"
+ },
+ {
+  "name": "water (liquid; dial: clean .. muddy .. syrupy)",
+  "kind": "substance (liquid) \u00b7 GENERIC (reuse anywhere); MLS-MPM like the clay, one law changed; tested: rho g h, dam break, honey vs Huppert, clay control",
+  "file": "lib/stock/water.mjs",
+  "how": "water('clean'); fluid2d({ box, dx, mark }).fill(box) .run(s)",
+  "words": "liquid water fluid pour pours poured spill splash splashes flow flood puddle pool stream river canal tap faucet sink bath wet mud muddy syrup syrupy honey treacle juice drink tank dam wave"
+ },
+ {
+  "name": "rain (dial: drizzle 1 .. steady 5 .. heavy 25 .. storm 75 mm/h; wind)",
+  "kind": "small water (drops, no grid) \u00b7 GENERIC (reuse anywhere); Marshall-Palmer sizes, Gunn-Kinzer speeds",
+  "file": "lib/stock/water.mjs",
+  "how": "rain({ rate: 'heavy', wind, width, seconds }), terminal(Dmm), onPane(R, wind)",
+  "words": "rain raining rainy raindrop raindrops drizzle shower storm downpour weather wet drop drops falling"
+ },
+ {
+  "name": "a drop on glass: bead or run (Furmidge; dial: pane clean .. everyday .. weathered)",
+  "kind": "small water \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/water.mjs",
+  "how": "bead(V, { pane: 'everyday', tilt }), slideVolume()",
+  "words": "bead beads beading droplet droplets drop window windowpane pane glass condensation run runs trickle streak"
+ },
+ {
+  "name": "a drip off an edge (Tate's law; dial: edge radius)",
+  "kind": "small water \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/water.mjs",
+  "how": "drip(r)",
+  "words": "drip drips dripping drop leak leaky tap faucet gutter eave sill icicle edge"
+ },
+ {
+  "name": "splash (Mundo K criterion; crown droplets)",
+  "kind": "small water \u00b7 GENERIC (reuse anywhere); crown sizes a guess",
+  "file": "lib/stock/water.mjs",
+  "how": "splashes(D, U)",
+  "words": "splash splashes splat spray spatter crown impact puddle"
+ },
+ {
+  "name": "liquid",
+  "kind": "see water (the old gap line, kept so the word still lands)",
+  "file": "lib/stock/water.mjs",
+  "how": "water(mark) / fluid2d(...)",
+  "words": "liquid fluid"
+ },
+ {
+  "name": "temperature dial (phases of every shelf material: melt, boil, burn, soften)",
+  "kind": "tool (dial: degrees C) \u00b7 GENERIC (reuse anywhere); water searched, others from memory (logged)",
+  "file": "lib/stock/temperature.mjs",
+  "how": "stateAt(material, T), PHASES, boilingPoint(Pa)",
+  "words": "temperature temperatures hot cold heat heated heating warm cool cooled cooling freeze freezing frozen melt melting thaw boil boiling boiled steam vapour vapor evaporate degrees celsius fahrenheit thermometer fire burn burns char"
+ },
+ {
+  "name": "freezing and heat flow (enthalpy conduction; a cup freezing, Neumann-checked)",
+  "kind": "tool (dials: air C, h W/m2K) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/temperature.mjs",
+  "how": "cupFreeze({ ml, air, h }), slabFreeze(), neumannFront()",
+  "words": "freeze freezer freezing frozen ice cube icicle cool conduction insulation fridge cold"
+ },
+ {
+  "name": "kettle / boil (time to the boil; steam out (see gas.mjs))",
+  "kind": "tool (dials: litres, watts, pressure) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/temperature.mjs",
+  "how": "kettle({ litres, watts, from })",
+  "words": "kettle boil boiling boiler pot pan stove hob steam steaming vapour"
+ },
+ {
+  "name": "float or sink (Archimedes)",
+  "kind": "light maths \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/temperature.mjs",
+  "how": "floats(rhoThing, rhoLiquid)",
+  "words": "float floats floating sink sinks buoyant buoyancy iceberg boat raft"
+ },
+ {
+  "name": "crystal on cooling (alum solubility; the third crystal dial) + ice crystals by temperature",
+  "kind": "tool (dial: cooling time) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/crystal.mjs",
+  "how": "grow('alum', { cooling: { tau, from, to } }), coolGrow(o), grow('ice', { temperature })",
+  "words": "crystal crystals alum salt solution dissolve saturated supersaturated cooling cool jar seed snowflake snow ice frost"
+ },
+ {
+  "name": "air that moves by its heat: hot rises, cool sinks (gas; side-on room slice; dials: room, vents, mixLen)",
+  "kind": "substance (gas) \u00b7 GENERIC (reuse anywhere); MAC grid + buoyancy from the real density; tested: still air stays still, line plumes vs Rouse-Yih-Humphreys, hot layer, doorway flow",
+  "file": "lib/stock/gas.mjs",
+  "how": "air2d({ box, dx, depth, vents }).heat(i, j, W) .step(dt); linePlume(Q)",
+  "words": "gas gases air airflow draft draught breeze convection convect plume rise rises rising updraft updraught hot cold layer ceiling vent ventilation chimney flue stack thermal buoyancy buoyant heat heated warm warmth room"
+ },
+ {
+  "name": "smoke (soot that rides the hot air; dial: how much you see through)",
+  "kind": "substance (gas) \u00b7 GENERIC (reuse anywhere); soot yield x burnt fuel; Beer-Lambert, Km 8.0 m2/g (Choi, Mulholland et al.)",
+  "file": "lib/stock/gas.mjs",
+  "how": "room.soot (kg/m3), seeThrough(rho, L)",
+  "words": "smoke smoky smoking soot sooty fumes haze smog ash cloud"
+ },
+ {
+  "name": "steam (water vapour: clear at the spout, a cloud where it cools below its dew point, gone in dry air)",
+  "kind": "substance (gas) \u00b7 GENERIC (reuse anywhere); from Bead Runner's kettle(); Antoine/Magnus saturation, latent heat paid on condensing; tested with a dry-air control",
+  "file": "lib/stock/gas.mjs",
+  "how": "room.vap / room.fog, satDensity(T)",
+  "words": "steam steamy steaming vapour vapor mist fog cloud condensation condense dew breath kettle boil boiling shower bath humid humidity"
+ },
+ {
+  "name": "fire (a material catches at its real ignition point, its gas burns in the air, it leaves char and ash; dials: material, flame layer)",
+  "kind": "tool (dial: degrees C, the material) \u00b7 GENERIC (reuse anywhere); paper 233 C, 13.5 MJ/kg, clay control never catches; tested in the paper room",
+  "file": "lib/stock/fire.mjs",
+  "how": "sheet(room, { material, box }).heatEdge(T).step(dt, t); burnAir(room, dt, [sheet])",
+  "words": "fire fires flame flames flaming burn burns burning burnt burned ignite ignition catch combust combustion blaze bonfire campfire fireplace hearth match lighter torch char charred ember embers ash ashes scorch smoulder smolder kindle paper wood"
+ },
+ {
+  "name": "candle (a steady small flame: ~72 W from 6 g/h of wax, its soot coloured by its heat)",
+  "kind": "tool (dial: grams of wax an hour) \u00b7 GENERIC (reuse anywhere); drawn, not simulated (a 4 cm flame is under the room grid)",
+  "file": "lib/stock/fire.mjs",
+  "how": "candle({ gramsPerHour }).colourAt(z), .halfWidth(z)",
+  "words": "candle candles candlelight taper wick wax flame match lantern tealight"
+ },
+ {
+  "name": "glow: colour from temperature (black below 525 C, dull red, cherry, orange, yellow, white; dial: dark .. room .. daylight)",
+  "kind": "tool (dial: degrees C) \u00b7 GENERIC (reuse anywhere); Planck x CIE 1931 -> sRGB, tuned to the smiths' red-heat table; the same for every material (clay control)",
+  "file": "lib/stock/glow.mjs",
+  "how": "glow(T, { light }), glowOver(hex, T)",
+  "words": "glow glowing glows incandescent incandescence red hot redhot white hot cherry ember embers hot metal forge smith blacksmith lava molten heat colour color temperature kelvin blackbody draper"
+ },
+ {
+  "name": "flicker: a flame puffs at its real rate (f = 1.5 / sqrt(D), D its base in m: A4 sheet 3.3 Hz, candle bundle 10 Hz); dials: D, swing",
+  "kind": "tool (dial: the fire's base width)",
+  "file": "lib/stock/fire.mjs",
+  "how": "puffHz(D), tongue(t, { L, D, U, Troot }), puffC(age, f), FLICKER",
+  "words": "flicker flickers flickering puff puffing flutter dance dancing lick licking breathe flame flames fire candle tongue blaze"
+ },
+ {
+  "name": "curl: burnt paper shrinks and curls as it chars, its ash cracks into flakes the air carries (dials: shrink, curl, breakP)",
+  "kind": "tool (dial: shrink share) \u00b7 GENERIC (reuse anywhere); shrink 0.2 is a gap (no measured % found); flakes fall at sqrt(2 sigma g / rho Cd), ash 0.37 m/s",
+  "file": "lib/stock/fire.mjs",
+  "how": "CHAR_CURL, settleSpeed(gsm)",
+  "words": "curl curls curling shrink shrivel char charred ash flake flakes ember cinder burnt paper falls apart crumble"
+ },
+ {
+  "name": "cartoon look for any sim: each cell one pixel from a small palette by thresholds, ink where the colour changes (smoke 3 greys, flame 4 heats, steam 2 whites)",
+  "kind": "tool (dial: the cuts)",
+  "file": "lib/stock/cartoon.mjs",
+  "how": "bandOf(v, cuts), paintCodes(ctx, codes, nx, ny, { P, palette, ink }), SMOKE_CUTS, FLAME_CUTS, STEAM_CUTS",
+  "words": "cartoon toon pixel pixels pixel-art band bands flat colour color ink outline palette look style smoke flame steam cel"
+ },
+ {
+  "name": "hands",
+  "kind": "tool",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.hand",
+  "words": "hand hands grab hold carry push throw"
+ },
+ {
+  "name": "pin",
+  "kind": "tool",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.pin",
+  "words": "pin fix tack"
+ },
+ {
+  "name": "glue",
+  "kind": "tool",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.glue",
+  "words": "glue stick paste adhesive"
+ },
+ {
+  "name": "brush (paint)",
+  "kind": "tool",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.paint",
+  "words": "paint brush colour color"
+ },
+ {
+  "name": "dent",
+  "kind": "tool",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.dent",
+  "words": "dent press keep shape plastic"
+ },
+ {
+  "name": "feel",
+  "kind": "tool",
+  "file": "lib/stock/stock.mjs",
+  "how": "STOCK.feel",
+  "words": "feel squeeze measure soft hard"
+ },
+ {
+  "name": "modelling clay",
+  "kind": "material (playdough)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'modelling clay', shape)",
+  "words": "modelling clay clay plates with water (or oil) between them: the plates slide and stay where they are put, so a dent stays playdough"
+ },
+ {
+  "name": "pine",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'pine', shape)",
+  "words": "pine fibres along the grain, bound by lignin; light (half the weight of water) and stiff along the grain solid plank planks lumber board wood softwood"
+ },
+ {
+  "name": "cotton",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'cotton', shape)",
+  "words": "cotton cotton fibres spun into thread, woven one over one under (plain weave): folds easily, barely stretches fabric"
+ },
+ {
+  "name": "polyester batting",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'polyester batting', shape)",
+  "words": "polyester batting a loose mat of polyester fibres (pet, 1.38 g/cm3 solid) bonded into a sheet: mostly air, so it is thick, light and floppy fabric"
+ },
+ {
+  "name": "polyester fibrefill",
+  "kind": "material (playdough)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'polyester fibrefill', shape)",
+  "words": "polyester fibrefill crimped polyester fibres blown loose: about 1.5% fibre and 98.5% air in a pillow, so it squashes easily and springs back (it does not keep a dent, unlike clay) playdough"
+ },
+ {
+  "name": "oak",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'oak', shape)",
+  "words": "oak hardwood: tight fibres and big pores along the grain; heavier and harder than pine, grips a nail harder solid timber hardwood wood lumber"
+ },
+ {
+  "name": "plywood",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'plywood', shape)",
+  "words": "plywood thin wood sheets glued with their grains crossed, so it is strong both ways and does not split solid board panel sheet wood"
+ },
+ {
+  "name": "MDF",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'MDF', shape)",
+  "words": "mdf wood fibres pressed flat with glue: no grain at all, smooth, heavy for wood, crumbles at the edge when screwed solid board panel particleboard"
+ },
+ {
+  "name": "printer paper",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'printer paper', shape)",
+  "words": "printer paper wood-pulp fibres pressed and dried into a thin mat: folds and creases, tears, barely stretches fabric paper sheet page"
+ },
+ {
+  "name": "cardboard",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'cardboard', shape)",
+  "words": "cardboard two paper liners glued to a wavy paper core (corrugated): light and stiff for its weight, bends along its waves fabric box carton packaging"
+ },
+ {
+  "name": "brick",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'brick', shape)",
+  "words": "brick clay fired hard: grains fused together, with small pores; heavy, strong squeezed, brittle solid masonry wall"
+ },
+ {
+  "name": "granite",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'granite', shape)",
+  "words": "granite crystals of quartz, feldspar and mica grown into each other: very heavy, very hard, does not dent solid stone rock countertop"
+ },
+ {
+  "name": "fr4",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'fr4', shape)",
+  "words": "fr4 woven glass cloth soaked in flame-retardant epoxy, pressed into a board: the green circuit board (the green is the solder mask on top); stiff, splits along the weave, chars instead of burning solid"
+ },
+ {
+  "name": "abs plastic",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'abs plastic', shape)",
+  "words": "abs plastic acrylonitrile-butadiene-styrene: hard glassy styrene with rubbery butadiene beads in it, so it takes a knock (computer cases, keycaps, bezels) solid"
+ },
+ {
+  "name": "pvc",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'pvc', shape)",
+  "words": "pvc rigid (unplasticized) polyvinyl chloride: pipe, conduit, cable trunking; stiff, brittle in the cold solid"
+ },
+ {
+  "name": "brass",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'brass', shape)",
+  "words": "brass 70 copper / 30 zinc in one crystal (alpha brass): machines cleanly into gear teeth and bands, does not rust (it tarnishes brown) solid"
+ },
+ {
+  "name": "copper",
+  "kind": "material (wire)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'copper', shape)",
+  "words": "copper a soft metal crystal: bends easily and stays bent, conducts; made into wire and pipe wire metal pipe"
+ },
+ {
+  "name": "copper wire (annealed)",
+  "kind": "material (rod)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'copper wire (annealed)', shape)",
+  "words": "copper wire (annealed) soft copper drawn to wire and annealed: bends at a touch past 69 mpa and keeps the bend, springs back by mp/ei in curvature rod"
+ },
+ {
+  "name": "cast iron",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'cast iron', shape)",
+  "words": "cast iron iron with a lot of carbon, poured into a mould: heavy, hard, brittle (it cracks rather than bends) solid metal iron pan"
+ },
+ {
+  "name": "steel",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'steel', shape)",
+  "words": "steel iron crystals with a little carbon (under ~0.3%), hot-rolled through shaped rolls into beams, channels, angles and plate: heavy, very stiff, bends and stays bent long before it breaks solid structural steel mild steel a992 a36 s275 metal beam girder rsj"
+ },
+ {
+  "name": "rubber",
+  "kind": "material (playdough)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'rubber', shape)",
+  "words": "rubber long tangled chains tied to each other here and there: stretch it and it pulls back; squash it and it springs back playdough"
+ },
+ {
+  "name": "silicone",
+  "kind": "material (playdough)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'silicone', shape)",
+  "words": "silicone silicone rubber: long chains with a silicon-oxygen backbone (not carbon like rubber), tied here and there; soft, springs back, stays rubbery from deep cold to oven heat, does not conduct, and lets light through cloudy playdough"
+ },
+ {
+  "name": "foam",
+  "kind": "material (playdough)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'foam', shape)",
+  "words": "foam polyurethane full of air bubbles (about 97% air): squashes flat under a hand and comes back slowly playdough"
+ },
+ {
+  "name": "paraffin wax",
+  "kind": "material (playdough)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'paraffin wax', shape)",
+  "words": "paraffin wax short chains packed loosely in crystals: warm it in the hand and it shapes and keeps the shape, like clay; cold it is hard playdough"
+ },
+ {
+  "name": "HDPE plastic",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'HDPE plastic', shape)",
+  "words": "hdpe plastic long plain chains packed tight (milk jugs, chopping boards): tough, a little bendy, floats on water solid"
+ },
+ {
+  "name": "polyethylene film",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'polyethylene film', shape)",
+  "words": "polyethylene film low-density polyethylene blown into a thin film (here 50 um), pigmented yellow and printed in black: barricade / caution tape. light (46 g/m2), limp, slippery, sheds water, stretches a long way before it tears fabric"
+ },
+ {
+  "name": "cork",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'cork', shape)",
+  "words": "cork bark made of tiny closed air cells: very light, squashes a little and comes back, floats solid"
+ },
+ {
+  "name": "ice",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'ice', shape)",
+  "words": "ice water frozen into a crystal with open space in it: lighter than water (it floats), hard, slippery, brittle solid"
+ },
+ {
+  "name": "hard maple",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'hard maple', shape)",
+  "words": "hard maple a tight, even hardwood (sugar maple): small pores, fibres along the grain, very hard wearing: the top floor of every mill, laid over the plank solid"
+ },
+ {
+  "name": "slate",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'slate', shape)",
+  "words": "slate mud pressed and baked deep in the ground until its flakes all lie one way: it splits into thin flat sheets that shed water; a roof of overlapping slates solid"
+ },
+ {
+  "name": "glass cloth",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'glass cloth', shape)",
+  "words": "glass cloth glass (the shelf's glass, as e-glass fibre ~9 microns) spun into yarn and woven one over one under (plain weave): does not burn, does not stretch, pale and see-through-ish where thin; 8 plies + resin make a 1.6 mm board fabric"
+ },
+ {
+  "name": "glass",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'glass', shape)",
+  "words": "glass soda-lime glass: about 72% silica, 14% soda, 8% lime, frozen without crystals, so light passes through; stiff and brittle solid"
+ },
+ {
+  "name": "lime mortar",
+  "kind": "material (playdough)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'lime mortar', shape)",
+  "words": "lime mortar lime, sand and water: soft when laid, it slowly takes carbon dioxide back from the air and hardens; softer than the brick, so the joints give before the bricks crack playdough"
+ },
+ {
+  "name": "lime mortar (set)",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'lime mortar (set)', shape)",
+  "words": "lime mortar (set) lime mortar a month after laying: it has drunk carbon dioxide back out of the air and turned to a soft, weak stone solid"
+ },
+ {
+  "name": "coal",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'coal', shape)",
+  "words": "coal old plants pressed into carbon-rich rock: it burns hot; heaped in a bunker it is mostly lumps with air between solid"
+ },
+ {
+  "name": "denim",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'denim', shape)",
+  "words": "denim cotton twill woven tight on a diagonal: heavy, holds folds, creases at the knee fabric"
+ },
+ {
+  "name": "canvas",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'canvas', shape)",
+  "words": "canvas cotton duck: thick threads in a tight plain weave: stiff, strong, used for bags, tents and sails fabric"
+ },
+ {
+  "name": "wool felt",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'wool felt', shape)",
+  "words": "wool felt wool fibres matted together with heat, water and rubbing (not woven): thick, soft, cuts without fraying, holds a shape fabric"
+ },
+ {
+  "name": "leather",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'leather', shape)",
+  "words": "leather animal skin with its collagen fibres tanned so they do not rot: a dense tangled mat, tough, bends but does not drape fabric"
+ },
+ {
+  "name": "silk",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'silk', shape)",
+  "words": "silk one continuous protein thread from the cocoon, woven fine: very light, slippery, flows and floats down fabric"
+ },
+ {
+  "name": "cotton terry",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'cotton terry', shape)",
+  "words": "cotton terry cotton woven with loops of thread standing up on both faces (terry pile): the loops are what hold water fabric"
+ },
+ {
+  "name": "groundwood",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'groundwood', shape)",
+  "words": "groundwood wood ground to pulp by stone, not cooked: cheap, bulky, yellows; mass-market paperback paper fabric"
+ },
+ {
+  "name": "gloss text",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'gloss text', shape)",
+  "words": "gloss text paper coated with clay and polished: smooth, shiny, heavy for its thickness; magazine inside pages fabric"
+ },
+ {
+  "name": "gloss cover",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'gloss cover', shape)",
+  "words": "gloss cover the same coated paper, made thick: a magazine cover fabric"
+ },
+ {
+  "name": "paperback card",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'paperback card', shape)",
+  "words": "paperback card card coated on one side (c1s), scored where it folds round the spine fabric"
+ },
+ {
+  "name": "playing card stock",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'playing card stock', shape)",
+  "words": "playing card stock two white papers glued either side of a black core, embossed with dimples, varnished: stiff, springy, slides off the next card fabric"
+ },
+ {
+  "name": "endpaper",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'endpaper', shape)",
+  "words": "endpaper strong uncoated paper folded once: half pasted to the board, half the first free leaf fabric"
+ },
+ {
+  "name": "greyboard",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'greyboard', shape)",
+  "words": "greyboard recycled fibre pressed into thick board: does not bend in a book (the bindery holds it rigid) fabric"
+ },
+ {
+  "name": "mull",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'mull', shape)",
+  "words": "mull open-weave cotton (binder's super/mull) glued over a sewn spine and onto the boards fabric"
+ },
+ {
+  "name": "lime plaster",
+  "kind": "material (playdough)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'lime plaster', shape)",
+  "words": "lime plaster lime, sand and hair, laid wet in three coats (scratch, brown, finish) over wood lath or straight on brick; it hardens slowly by taking carbon dioxide back from the air. smooth walls and ceilings, mouldings run in it playdough"
+ },
+ {
+  "name": "marble",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'marble', shape)",
+  "words": "marble limestone baked and squeezed deep down until its calcite grains grow into each other: heavy, cold, takes a polish; floors, stairs, fireplaces solid"
+ },
+ {
+  "name": "cotton velvet",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'cotton velvet', shape)",
+  "words": "cotton velvet a cotton cloth woven with an extra set of threads that are cut so their ends stand up as a short dense pile: soft one way, heavy, swallows light (and sound); curtains, upholstery fabric"
+ },
+ {
+  "name": "wool carpet",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'wool carpet', shape)",
+  "words": "wool carpet wool yarn tufted or woven through a backing, the loops standing up as pile: thick, springy underfoot, swallows sound fabric"
+ },
+ {
+  "name": "lead crystal",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'lead crystal', shape)",
+  "words": "lead crystal glass with at least 24% lead oxide melted in: heavier and sparklier than window glass (it bends light more), cut into chandelier drops and prisms solid"
+ },
+ {
+  "name": "ferrite magnet",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'ferrite magnet', shape)",
+  "words": "ferrite magnet strontium ferrite (iron oxide with strontium) pressed and fired like a ceramic, then magnetised: a heavy dark ring that pushes the voice coil in a loudspeaker; brittle, chips like pottery solid"
+ },
+ {
+  "name": "concrete",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'concrete', shape)",
+  "words": "concrete sand and gravel locked in hardened cement paste: heavy, very strong squeezed, weak pulled (about a tenth), so it cracks unless steel or joints take the pull; poured, then it sets solid"
+ },
+ {
+  "name": "asphalt",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'asphalt', shape)",
+  "words": "asphalt stone chips and sand glued with bitumen (a thick black oil residue): heavy, a little soft in heat, the road surface solid"
+ },
+ {
+  "name": "asphalt shingle",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'asphalt shingle', shape)",
+  "words": "asphalt shingle a glass-fibre mat soaked in asphalt, gravel granules pressed into the top; nailed in overlapping rows on roof boards fabric"
+ },
+ {
+  "name": "aluminium",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'aluminium', shape)",
+  "words": "aluminium a light metal crystal: a third the weight of steel, conducts well; drawn into the service-drop wires, bent into gutters and window parts solid"
+ },
+ {
+  "name": "steel wire",
+  "kind": "material (wire)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'steel wire', shape)",
+  "words": "steel wire wire metal steel"
+ },
+ {
+  "name": "limestone",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'limestone', shape)",
+  "words": "limestone shells and lime mud from an old sea floor, pressed into rock (calcium carbonate): heavy, easy to cut and square, strong squeezed; the castle's walls, laid in lime mortar solid stone rock masonry castle wall ashlar rubble freestone"
+ },
+ {
+  "name": "water reed thatch",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'water reed thatch', shape)",
+  "words": "water reed thatch bundles of dried water reed laid butt-end out in overlapping courses and fixed with hazel spars and iron hooks; water runs down the reeds and off; needs a steep roof (45-55 degrees) fabric thatch thatched roof reed straw cottage"
+ },
+ {
+  "name": "wrought iron",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'wrought iron', shape)",
+  "words": "wrought iron nearly pure iron worked hot under the hammer with threads of glassy slag left in it: tough, it bends before it breaks; a smith forges chains, bars, hinges, bolts and cage bars from it solid iron metal chain chains bar bars cage hinge bolt smith forge forged"
+ },
+ {
+  "name": "hemp rope",
+  "kind": "material (wire)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'hemp rope', shape)",
+  "words": "hemp rope hemp fibres spun into yarns, yarns into strands, three strands laid (twisted) into rope: strong pulled, useless pushed, it stretches a little and frays wire rope cord line hawser manila bell rope well rope"
+ },
+ {
+  "name": "music wire",
+  "kind": "material (wire)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'music wire', shape)",
+  "words": "music wire high-carbon steel drawn cold through dies again and again (astm a228, \"music spring quality\"): the springiest common wire, the stuff of small coil springs and piano strings wire"
+ },
+ {
+  "name": "green oak",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'green oak', shape)",
+  "words": "green oak living white oak: long fibre cells along the trunk and limbs, their walls and hollows full of sap (about 65-70% water by dry weight): heavy, bends and springs back, strong along the grain solid"
+ },
+ {
+  "name": "green beech",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'green beech', shape)",
+  "words": "green beech living beech: fine, even fibres, smooth grey bark; heavy with sap solid"
+ },
+ {
+  "name": "green ash",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'green ash', shape)",
+  "words": "green ash living white ash: long straight springy fibres (the wood of tool handles and bows) solid"
+ },
+ {
+  "name": "green pine",
+  "kind": "material (solid)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'green pine', shape)",
+  "words": "green pine a living pine: soft resinous fibres, wet sapwood round a drier heart (the tree the shelf's pine boards are sawn from) solid"
+ },
+ {
+  "name": "green leaf",
+  "kind": "material (fabric)",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'green leaf', shape)",
+  "words": "green leaf a fresh broadleaf: a thin sheet of cells between two skins, held flat by its veins and the water in it; flutters, folds along the midrib, hangs from its stalk fabric"
+ },
+ {
+  "name": "quilt",
+  "kind": "material (layered)",
+  "file": "lib/stock/materials.mjs",
+  "how": "layers: cotton + polyester batting + cotton",
+  "words": "quilt cotton polyester batting cotton a top, a filling and a back, sewn through every 10 cm so the filling cannot slide (quilting distance 2-4 in on poly-fil low-loft)"
+ },
+ {
+  "name": "nail",
+  "kind": "fastener",
+  "file": "lib/stock/fasteners.mjs",
+  "how": "fasteners(world, pile).nail(a, b, at, dir)",
+  "words": "nail nails hammer drive brad spike tack"
+ },
+ {
+  "name": "screw",
+  "kind": "fastener",
+  "file": "lib/stock/fasteners.mjs",
+  "how": ".screw(a, b, at, dir, size)",
+  "words": "screw screws thread wood screw"
+ },
+ {
+  "name": "hinge (joint)",
+  "kind": "fastener",
+  "file": "lib/stock/fasteners.mjs",
+  "how": ".hinge(...) / .hingeOf(..., dial)",
+  "words": "hinge hinges pivot door lid swing"
+ },
+ {
+  "name": "bolt (joint)",
+  "kind": "fastener",
+  "file": "lib/stock/fasteners.mjs",
+  "how": ".bolt(a, b, at, dir, M-size)",
+  "words": "bolt bolts nut washer clamp"
+ },
+ {
+  "name": "bracket (joint)",
+  "kind": "fastener",
+  "file": "lib/stock/fasteners.mjs",
+  "how": ".bracket(a, b, at, intoA, intoB, dial)",
+  "words": "bracket brace angle corner shelf"
+ },
+ {
+  "name": "crease (bone folder)",
+  "kind": "tool (dial: soft fold .. creased .. scored)",
+  "file": "lib/stock/bindery.mjs",
+  "how": "STOCK.crease(world, book, sheet, col, dial)",
+  "words": "crease creases fold folding folded bone folder score scored dog-ear dogear sharp"
+ },
+ {
+  "name": "setting glue (glue block)",
+  "kind": "tool (dial: paste .. PVA .. hot melt)",
+  "file": "lib/stock/bindery.mjs",
+  "how": "STOCK.setGlue(world, book, rowsOfIds, { dial })",
+  "words": "glue set setting sets hot melt hotmelt pva paste wheat binding spine adhesive harden block"
+ },
+ {
+  "name": "staple",
+  "kind": "tool (dial: mini .. saddle .. office .. heavy)",
+  "file": "lib/stock/bindery.mjs",
+  "how": "STOCK.staple(world, book, sheets, foldCol, row, size)",
+  "words": "staple staples stapler stapled saddle stitch wire clinch magazine booklet"
+ },
+ {
+  "name": "paper on paper (page contact)",
+  "kind": "tool",
+  "file": "lib/stock/bindery.mjs",
+  "how": "new STOCK.Bench(world).order([...]) -> PageContact",
+  "words": "paper page pages leaf leaves stack touch touching contact book friction air"
+ },
+ {
+  "name": "bench (bindery)",
+  "kind": "workshop",
+  "file": "lib/stock/bindery.mjs",
+  "how": "new Bench(world, { substeps, cell }).sheet(...).finish()",
+  "words": "bindery binder bind binding bench book press sheets signature signatures sew sewn"
+ },
+ {
+  "name": "grab (hand taking hold in place)",
+  "kind": "tool",
+  "file": "lib/stock/bindery.mjs",
+  "how": "grab(hand, world, pick)",
+  "words": "grab grip hold take hand"
+ },
+ {
+  "name": "paper roll",
+  "kind": "substance (paper)",
+  "file": "lib/stock/paper.mjs",
+  "how": "paper(world, { size, dial })",
+  "words": "paper roll sheet newsprint origami card cardboard mushed fibres"
+ },
+ {
+  "name": "sewing machine",
+  "kind": "tool",
+  "file": "lib/stock/sewing.mjs",
+  "how": "sewingMachine({ stitch }).sew(world, a, b, from, to)",
+  "words": "sewing machine sew stitch seam hem thread needle bobbin lockstitch tailor thread"
+ },
+ {
+  "name": "steel sections: W beam, channel, angle, flat bar, plate",
+  "kind": "stock (dial: real sizes) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/sections.mjs",
+  "how": "section('W', '8x31') / section('C', 'C6x8.2') / section('L', '20x20x3') / section('FB', '25x6') / section('PL', '10 mm'); sectionMesh(sec, len)",
+  "words": "steel beam beams girder girders joist i-beam ibeam i beam h beam wide flange w shape column columns post posts stanchion channel channels c channel u channel angle angles angle iron l shape flat bar strap plate plates base plate sole plate gusset checker plate tread plate section sections profile rolled structural steelwork frame framing rsj"
+ },
+ {
+  "name": "steel hardware: anchor rod, strut channel, threaded rod, pipe clamp",
+  "kind": "stock (dial) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/sections.mjs",
+  "how": "hardware('anchor rod', 'M16') / hardware('strut channel') / hardware('threaded rod', 'M10') / hardware('pipe clamp', '28 mm pipe')",
+  "words": "anchor anchors anchor bolt anchor rod hold down holding down rag bolt foundation bolt strut unistrut strut channel trapeze trapeze hanger hanger hangers threaded rod all thread drop rod pipe clamp pipe clip clamp clamps saddle support"
+ },
+ {
+  "name": "workbench",
+  "kind": "workshop",
+  "file": "lib/stock/workshop.mjs",
+  "how": "WORKBENCH, benchPieces()",
+  "words": "workbench bench table work surface top size material oak at legs size material pine at rails size material pine at shelf size material plywood at joints x in screws rails into legs each end screws through the top into each leg fasteners mjs height about m a common bench height waist high for an adult scale is set by in a scene rule"
+ },
+ {
+  "name": "scalpel",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "tool('scalpel', dial)",
+  "words": "scalpel a very sharp small blade: cuts cloth, paper and clay along a line, exactly knife blade"
+ },
+ {
+  "name": "scissors",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "tool('scissors', dial)",
+  "words": "scissors two blades on a pivot: cuts cloth and paper along a line shears snips"
+ },
+ {
+  "name": "hammer",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "tool('hammer', dial)",
+  "words": "hammer a steel head on a handle: drives nails, knocks things tack hammer claw hammer (16 oz) framing (20 oz) mallet mallet"
+ },
+ {
+  "name": "multitool",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "tool('multitool', dial)",
+  "words": "multitool one handle, a dial of bits: screwdrivers, hex (allen) keys, torx, and the basic woodworking bits flat phillips torx hex drill awl chisel saw file square tape screwdriver allen hex wrench drill chisel awl saw"
+ },
+ {
+  "name": "bucket",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "tool('bucket', dial)",
+  "words": "bucket a pail that holds things (and liquid, once liquid is on the shelf) small (5 l) standard (10 l) builder (20 l) pail"
+ },
+ {
+  "name": "rag",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "tool('rag', dial)",
+  "words": "rag a piece of old cotton cloth: wipes paint off, polishes, mops a spill cloth wipe duster"
+ },
+ {
+  "name": "paint",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "tool('paint', dial)",
+  "words": "paint everything that puts colour on a made thing (the shelf's brush: stock.paint). no text: none of these ever write letters or words pen marker brush (small) brush (25 mm) brush (50 mm) roller spray pen marker roller crayon"
+ },
+ {
+  "name": "sewing machine",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "tool('sewing machine', dial)",
+  "words": "sewing machine joins cloth to cloth with a lockstitch: ./sewing.mjs thread"
+ },
+ {
+  "name": "spring",
+  "kind": "workshop part (dial)",
+  "file": "lib/stock/workshop.mjs",
+  "how": "part('spring', dial)",
+  "words": "spring a coil of springy steel wire: squash it and it pushes back, harder the more you squash it pen spring small medium large heavy garage door coil"
+ },
+ {
+  "name": "gear",
+  "kind": "workshop part (dial)",
+  "file": "lib/stock/workshop.mjs",
+  "how": "part('gear', dial)",
+  "words": "gear a wheel with teeth: two that mesh turn each other, the small one faster watch toy small bike-size machine mill cog cogs sprocket teeth"
+ },
+ {
+  "name": "bolt",
+  "kind": "workshop part (dial)",
+  "file": "lib/stock/workshop.mjs",
+  "how": "part('bolt', dial)",
+  "words": "bolt a threaded rod with a head, through both pieces, a nut on the end: clamps them together, far stronger than a screw m3 m4 m5 m6 m8 m10 m12 m16 m20 wrench spanner nut"
+ },
+ {
+  "name": "bracket",
+  "kind": "workshop part (dial)",
+  "file": "lib/stock/workshop.mjs",
+  "how": "part('bracket', dial)",
+  "words": "bracket a bent steel angle screwed into both pieces at a corner: stops the corner opening corner brace small l shelf bracket heavy shelf beam"
+ },
+ {
+  "name": "hinge",
+  "kind": "workshop part (dial)",
+  "file": "lib/stock/workshop.mjs",
+  "how": "part('hinge', dial)",
+  "words": "hinge two leaves on a pin: the pieces stay together and only turn about the pin cabinet box door (3.5 in butt) heavy door (4 in) gate strap piano"
+ },
+ {
+  "name": "scalpel/scissors cut",
+  "kind": "workshop tool",
+  "file": "lib/stock/workshop.mjs",
+  "how": "cutCloth(world, cloth, from, to)",
+  "words": "cut cutting scissors scalpel knife blade snip trim"
+ },
+ {
+  "name": "army ball",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('army ball')",
+  "words": "army ball test testing control a steel ball"
+ },
+ {
+  "name": "army clay block",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('army clay block')",
+  "words": "army clay block test testing control a block of modelling clay"
+ },
+ {
+  "name": "cloth strip",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('cloth strip')",
+  "words": "cloth strip test testing control a strip of cotton held out flat by one end"
+ },
+ {
+  "name": "paper strip",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('paper strip')",
+  "words": "paper strip test testing control a strip of printer paper held out flat"
+ },
+ {
+  "name": "card strip",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('card strip')",
+  "words": "card strip test testing control a strip of card held out flat"
+ },
+ {
+  "name": "copper wire",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('copper wire')",
+  "words": "copper wire test testing control 1 mm copper wire held out"
+ },
+ {
+  "name": "steel wire",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('steel wire')",
+  "words": "steel wire test testing control 1 mm steel wire held out metal steel"
+ },
+ {
+  "name": "squash cube",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('squash cube')",
+  "words": "squash cube test testing control a 5 cm cube on a table"
+ },
+ {
+  "name": "material cube",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('material cube')",
+  "words": "material cube test testing control a 10 cm cube of any solid or moldable material"
+ },
+ {
+  "name": "material sheet",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('material sheet')",
+  "words": "material sheet test testing control a 30 x 30 cm sheet of any cloth or paper"
+ },
+ {
+  "name": "material wire",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('material wire')",
+  "words": "material wire test testing control a 30 cm length of any wire"
+ },
+ {
+  "name": "pull rig",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('pull rig')",
+  "words": "pull rig test testing control a pine board held up (30 x 1.9 x 9 cm) and a pine block nailed or screwed under it (30 x 10 x 9 cm); the weight is let on slowly over 2 s"
+ },
+ {
+  "name": "hinge flap",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('hinge flap')",
+  "words": "hinge flap test testing control a post (7 x 140 x 7 cm) with a board (50 x 2 x 30 cm) hinged along its edge, let fall"
+ },
+ {
+  "name": "oobleck tub",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('oobleck tub')",
+  "words": "oobleck tub test testing control a 14 cm square tub (four walls, a floor)"
+ },
+ {
+  "name": "test lump",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('test lump')",
+  "words": "test lump test testing control a 10 x 6 x 10 cm lump, made 1 cm off the floor"
+ },
+ {
+  "name": "press speeds",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('press speeds')",
+  "words": "press speeds test testing control how fast the army ball is pushed in"
+ },
+ {
+  "name": "bath towel",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('bath towel')",
+  "words": "bath towel test testing control a cotton terry bath towel, pinned along its top edge"
+ },
+ {
+  "name": "tear strip",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('tear strip')",
+  "words": "tear strip test testing control a 15 mm x 10 cm strip of printer paper hung from its top, a cup at the bottom filling with water until it tears"
+ },
+ {
+  "name": "mattress load",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take('mattress load')",
+  "words": "mattress load test testing control 70 kg shared over the slats (a person, spread the way a mattress spreads them)"
+ },
+ {
+  "name": "testing box",
+  "kind": "testing box",
+  "file": "lib/stock/testbox.mjs",
+  "how": "take(name)",
+  "words": "test testing tests control controls standard calibration"
+ },
+ {
+  "name": "impossible-space maths (per-surface gravity, portal map, projection check, cocycle, drop from a pit)",
+  "kind": "tool (dial: how fast down turns: snap .. curl .. slow) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/gravity.mjs",
+  "how": "frame(o, fwd, up) / portalMap(A, B).vec(v) / gravityField(zones, dial).downAt(p) / holonomy(downs) / cocycle(steps) / lineUp(cam, a, b) / dropFor(gap, v, g)",
+  "words": "gravity down up per-surface surface wall walk walking ceiling portal portals doorway teleport loop wrap projection project camera line up lineup impossible stair stairs staircase escher penrose cocycle holonomy drop pit fall frame frames orientation non-euclidean"
+ },
+ {
+  "name": "roll-out scroll (paper on a rod that unrolls when pushed)",
+  "kind": "stock (dial: printer paper .. endpaper .. paperback card; core: { gsm, layers } winds it on a hollow board tube, big and light enough to push) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/scrollroll.mjs",
+  "how": "scrollRoll({ len, w, dial }).pushAt(dt, speed) / .step(dt, F) / .lines()",
+  "words": "scroll scrolls roll rolls unroll unrolling roller rod dowel paper receipt terms fine print printed lines push pushed reel"
+ },
+ {
+  "name": "a door that is a portal (walk through one doorway, come out of another; carries place, speed, up and camera)",
+  "kind": "GENERIC (reuse anywhere)",
+  "file": "lib/stock/portaldoor.mjs",
+  "how": "portalDoor(A, B).crossed(prev, now) / .carry({ p, v, up, cam }) / .back(...) ; doorFrameParts(F)",
+  "words": "door doors doorway portal portals teleport wrap loop corridor hallway threshold opening crazy house impossible ceiling upside down flip"
+ },
+ {
+  "name": "fine print (words laid as ink on lines: terms, pages, notices)",
+  "kind": "stock (dial: fine .. book .. poster, real type sizes; scale = metres per real metre) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/fineprint.mjs",
+  "how": "fineprint({ size, scale }).lines(along, across) / .words(k, W) / .ink.h",
+  "words": "print printed fine print small print terms contract text words lines page pages ink type typeset legal clause clauses ledger notice sign newspaper letter document"
+ },
+ {
+  "name": "frame and truss calculator (frame2d)",
+  "kind": "tool (dial: how finely members are checked) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/frame2d.mjs",
+  "how": "frame2d().node/fix/member/udl/load/solve()",
+  "words": "frame truss calculator calculate structure structural beam beams girder column post load loads bending moment shear deflection sag stiffness direct stiffness statics engineering analysis reaction reactions force forces strength check"
+ },
+ {
+  "name": "clearance sweep (sweep)",
+  "kind": "tool (dial: the step along the path, m) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/sweep.mjs",
+  "how": "sweep({ path, parts, size, soft, doors, dial }) -> { hits }",
+  "words": "sweep clearance collision collide clash interference hit hits path route conveyor belt crate cart passage headroom clear clears fits fit through doorway opening check test"
+ },
+ {
+  "name": "blueprint table + the blueprint book",
+  "kind": "tool \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/blueprints/table.mjs",
+  "how": "blueprint({ slug, title, category, home, kind, parts, steps, draw }) / writeBook() -> blueprints/BOOK.md",
+  "words": "blueprint blueprints table drawing drawings design designs sketch plan plans section elevation book drafting draughting cad schematic"
+ },
+ {
+  "name": "loudspeaker driver (dial: 6.5 in .. 18 in)",
+  "kind": "stock part (dial: driver size) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/loudspeaker.mjs",
+  "how": "driver('18in') -> sizes, sensitivity, watts, Fs, mass by material, parts()",
+  "words": "speaker speakers loudspeaker loudspeakers driver woofer subwoofer sub subs bass cone voice coil magnet ferrite surround basket tweeter sound system pa"
+ },
+ {
+  "name": "speaker cabinet (built from plywood round a driver)",
+  "kind": "recipe (dial: driver size) \u00b7 GENERIC recipe; each built box is its room's own",
+  "file": "lib/stock/loudspeaker.mjs",
+  "how": "cabinet('15in') -> size, volume, kg, panels()",
+  "words": "speaker cabinet box enclosure plywood bass bin stack sound system"
+ },
+ {
+  "name": "power amplifier (dial: 250 W .. 4000 W)",
+  "kind": "stock part (dial: watts) \u00b7 GENERIC; its circuit is NOT made (logged gap)",
+  "file": "lib/stock/loudspeaker.mjs",
+  "how": "amplifier('2000W')",
+  "words": "amplifier amp amps power amp rack sound system watts"
+ },
+ {
+  "name": "speaker cable (dial: 1.5 .. 6 mm2 copper)",
+  "kind": "stock part (dial: cross-section) \u00b7 GENERIC",
+  "file": "lib/stock/loudspeaker.mjs",
+  "how": "speakerWire('6mm2'), cableLoss(wire, metres, ohms)",
+  "words": "speaker cable speaker wire lead copper cable wiring line run"
+ },
+ {
+  "name": "the sound check (SPL, room level, mass law, coupled rooms, window pane mode, rattle)",
+  "kind": "tool (calculator) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/loudspeaker.mjs",
+  "how": "splAt, powerLevel, roomLevel, massLawTL, transfer, plateF11, RATTLE",
+  "words": "sound check spl loud loudness decibel decibels db bass rattle window pane mass law transmission loss soundproof acoustics room acoustics noise next door"
+ },
+ {
+  "name": "sound from physics: struck modes (Hertz contact, sphere-mode radiation, loss + radiation decay), impulses (spark heat, implosion, any volume source -> monopole), steady hum (magnetostriction), wind tones (Strouhal), flow noise (Lighthill), bubbles (Minnaert); air absorption ISO 9613-1; WAV + browser speaker",
+  "kind": "tool (dials: air T / RH, listener distance, striker, speed) \u00b7 GENERIC (reuse anywhere); no recordings, no presets",
+  "file": "lib/stock/sound.mjs",
+  "how": "S.strike(buf, body, { striker, v0 }), S.addMonopole(buf, { src: S.volumeStep(S.heatToVolume(Q), tau) }), S.implosion({ V, pIn }), S.mainsHum({ line: 60 }), S.aeolian({ U, d }), S.bubble({ a }), S.toSpeaker(buf), S.createSpeaker()",
+  "words": "sound sounds noise audio hear hearing listen acoustic acoustics pressure wave waveform spectrum ring ringing chime clang bell gong strike struck hit knock tap click crack crackle spark sparking arc sizzle buzz hum mains transformer magnetostriction pop implosion break breaking glass shatter bubble bubbles water drip wind whistle aeolian turbulence jet decibel db spl loud wav web audio speaker modal modes partial partials resonance"
+ },
+ {
+  "name": "modes of any solid of revolution (bell, cup, bowl, gong rim, ring, globe): axisymmetric finite elements, n waves round",
+  "kind": "tool (dial: the section + material) \u00b7 GENERIC (reuse anywhere); checked on a thin ring to 0.3 %, matches numpy to every digit",
+  "file": "lib/stock/axisym.mjs",
+  "how": "modesOfRevolution(stripMesh(inner, outer, { along, through }), { E, nu, rho }, { ns: [2, 3, 4] })",
+  "words": "modes mode shape natural frequency frequencies vibration vibrate ring resonance finite element fe fea modal analysis axisymmetric revolution lathe turned round bell cup bowl gong cymbal glass globe pipe ring shell"
+ },
+ {
+  "name": "party lights: lamp, PAR can, moving head, mirror ball, festoon (dial each)",
+  "kind": "stock parts (dials: watts, size, metres) \u00b7 GENERIC (reuse anywhere); a moving head's electronics NOT made (logged gap)",
+  "file": "lib/stock/partylight.mjs",
+  "how": "lamp('15W'), parCan('1000W').beam(r), movingHead('250W'), mirrorBall(0.5).fleck(r), festoon(12).sag(span)",
+  "words": "party light lights lighting stage light spotlight spot uplight uplighter par can par64 moving head beam disco light club light mirror ball mirrorball disco ball glitter ball pinspot festoon fairy lights string lights bulb bulbs lamp lightbulb"
+ },
+ {
+  "name": "party things: balloon (helium lift check), crepe streamer",
+  "kind": "stock parts (dial: size) \u00b7 GENERIC",
+  "file": "lib/stock/partylight.mjs",
+  "how": "balloon('11in').lift('helium'), streamer(40)",
+  "words": "balloon balloons latex helium float streamer streamers crepe paper party decoration confetti"
+ },
+ {
+  "name": "stage deck (hired: 2 x 1 m, plug-in legs; dial: leg height 0.2 .. 1.2 m)",
+  "kind": "stock part (dial: height) \u00b7 GENERIC (reuse anywhere); rated 750 kg/m2 (makers' listings, DIN 15921)",
+  "file": "lib/stock/stagedeck.mjs",
+  "how": "stageDeck({ height: 0.99 }).check(kg, m2)",
+  "words": "stage deck stage decks staging platform riser rostrum podium stage dj booth band stand bandstand catwalk deck legs hire"
+ },
+ {
+  "name": "grow a crystal (kinetic Wulff: slow faces win; dials: supersaturation 0..1, time)",
+  "kind": "tool (dials: supersaturation, time) \u00b7 GENERIC (reuse anywhere); quartz habit; rates matched to quartz, pressure shift a simple guess",
+  "file": "lib/stock/crystal.mjs",
+  "how": "grow('quartz', { supersaturation: 0.3, time: 1, size: 0.16 })",
+  "words": "crystal crystals grow quartz gem gemstone jewel facet facets mineral prism cave geode ice"
+ },
+ {
+  "name": "hollow a lump into a pot wall (dial: wall thickness)",
+  "kind": "tool (dial: wall) \u00b7 GENERIC (reuse anywhere); a potter's figure is never solid",
+  "file": "lib/stock/hollow.mjs",
+  "how": "hollow(part, { wall: 0.02 }) / shellMass(part, inside, 1500)",
+  "words": "hollow hollowed pot wall pinch pot shell thin wall potter pottery figure statue weight lighter inside"
+ },
+ {
+  "name": "street electrics: breaker, branch cable, triplex service drop, utility pole, pole transformer (dial each)",
+  "kind": "stock parts (dials: amps, AWG, feet, kVA) \u00b7 GENERIC (reuse anywhere)",
+  "file": "lib/stock/electric.mjs",
+  "how": "breaker(15).use(W), cable('14AWG').drop(A, m), triplex('2AWG').drop(A, m), pole('40ft'), transformer(25)",
+  "words": "electric electrics electricity wiring wire circuit circuits breaker fuse fuse box panel consumer unit meter service drop triplex power line powerline power lines telephone pole utility pole pole telegraph pole transformer substation mains cable volt volts amps ampere voltage drop"
+ },
+ {
+  "name": "outdoor lights: LED house lamp, cobra-head street light (HPS), motion floodlight, video doorbell; lux and reach",
+  "kind": "stock parts (dials: lumens class, HPS watts, flood kind) + light maths \u00b7 GENERIC (reuse anywhere); the doorbell camera's electronics NOT made (logged gap)",
+  "file": "lib/stock/electric.mjs",
+  "how": "led('100W-eq'), streetlight('HPS70').Iat(angle), flood('2x90W'), doorbellCam(), lux(I, d), reach(I, E), SEEN",
+  "words": "street light streetlight streetlamp street lamp lamp post lamppost cobra head sodium hps led bulb lightbulb house light porch light floodlight flood light security light motion light motion sensor pir doorbell door bell ring camera doorbell camera cctv lux illuminance how far light reaches seen dark"
+ },
+ {
+  "name": "a load hung on a wire: how hard it pulls and how far it dips (wireLoad; dial: the mass in kg)",
+  "kind": "light maths \u00b7 GENERIC (reuse anywhere): any cable, clothesline, phone or power line, rope bridge, zip line",
+  "file": "lib/stock/electric.mjs",
+  "how": "wireLoad({ span, sag, kgPerM, EA, breaking }, kg) -> { dip, extra, T, share }",
+  "words": "wire load sag dip cable tension pull hang hanging tightrope clothesline washing line phone line power line catenary rope bridge zip line point load weight on a wire bird on a wire"
+ },
+ {
+  "name": "lifting and signal maths: windlass, winch, counterweight, the working load of a rope or chain, sound by distance, the horizon of a fire (hoist)",
+  "kind": "light maths \u00b7 GENERIC (reuse anywhere): any crank, drum, winch, capstan, well roller, drawbridge, portcullis, bell, horn, beacon",
+  "file": "lib/stock/hoist.mjs",
+  "how": "windlass({ drum, crank, ratio, men }).lift(kg) / workingLoad(kind, size) / soundAt(L1, r) / horizon(h)",
+  "words": "windlass winch hoist crank drum capstan roller lift lifting raise haul pull counterweight counter weight balance pulley sheave gear ratio drawbridge portcullis well bucket chain rope working load sound loudness decibel distance hear audible horn bell siren beacon fire signal horizon visible see sight"
+ },
+ {
+  "name": "a real tree: trunk and limbs moulded from playdough rolls by hand, switched to green wood, wire twigs, fabric leaves (tree; dials: species, height, branching, leaves, seed, lean, drop, season)",
+  "kind": "recipe \u00b7 GENERIC (reuse anywhere): woods, a garden, a park, a street tree, an orchard",
+  "file": "lib/stock/tree.mjs",
+  "how": "tree({ species, height, branching, leaves, seed, lean, drop, season }) -> { wood, leaves, kg, tests }; holds(wood, r, L, ang, out)",
+  "words": "tree trees wood woods forest oak beech ash trunk limb limbs branch branches bough twig twigs leaf leaves foliage canopy crown bark green wood sapling grove copse orchard"
+ },
+ {
+  "name": "wetness: things soak up water, get heavy, darker, weaker or limp, swell, and dry (one dial 0 dry .. 1 soaked per thing; marks dry, damp, wet, soaked)",
+  "kind": "property + tools \u00b7 GENERIC (reuse anywhere); towel 3.0 g/g (patents), paper wet strength 5% (four sources), Lekner-Dorf darkening, Wood Handbook swelling, Engineering ToolBox drying, Jeffreys film; tested beside dry copies and the clay control",
+  "file": "lib/stock/wet.mjs",
+  "how": "soak(world, thing, w) / darken(hex, w) / dryStep(st, dt, env) / dryTime() / evaporation({ T, RH, v }) / swell('pine', size, mc0, mc1) / film(x, t) / wetPaper(P) + wetLinks() / TearGroup / limpDroop()",
+  "words": "wet wetness soak soaked soaking damp moist moisture absorb absorbent absorbs wick wicking drench drenched sodden waterlogged towel towels sponge dry drying dries evaporate evaporation dripping drip film darker darken shiny sheen swell swelling swollen warp cockle cockling wrinkle wrinkled crinkle limp soggy tear torn rip wet paper wet wood wet cloth laundry washing line clothesline spin wring wrung puddle rain-soaked"
+ },
+ {
+  "name": "cotton terry (towelling, 550 g/m2)",
+  "kind": "material (fabric) \u00b7 GENERIC",
+  "file": "lib/stock/materials.mjs",
+  "how": "make(world, 'cotton terry', sheet)",
+  "words": "towel towels towelling terry bath towel beach towel bathrobe flannel washcloth"
+ },
+ {
+  "name": "solid things that touch: real rigid bodies, a whole face on a whole face (stacks stand, a plank lies on thin slats, a block slides only past its friction angle)",
+  "kind": "tool + engine part (dials: friction pair, substeps) \u00b7 GENERIC (reuse anywhere); tested: 10 mixed books drift 0.12 mm in 10 s, plank holds 20 lb on 5 slats, friction angle to 1 deg, sliding to 0.1 %",
+  "file": "lib/stock/touch.mjs",
+  "how": "touchWorld(world).box({ size, at, quat, material }) / .floor('pine') / TOUCH.pair('pine', 'pine')",
+  "words": "touch touching contact contacts collide collision solid solids rigid hard stack stacked stacking pile pile up books book stack plank board slat slats rest resting sit sitting lie lying friction slide sliding slip grip static kinetic ramp slope incline bounce restitution drop land landing box boxes crate crates brick bricks"
+ },
+ {
+  "name": "friction between two materials (static, kinetic, bounce): pine/pine, paper/paper (books), steel/steel, clay/pine, ",
+  "kind": "property (dial: the pair) \u00b7 GENERIC; sourced where it says (wood: Aira et al.; paper: arXiv 2602.14935; steel: handbook, recalled); others the geometric mean",
+  "file": "lib/stock/touch.mjs",
+  "how": "TOUCH.pair('pine', 'steel') -> { ms, mk, e }",
+  "words": "friction coefficient mu static kinetic grip slippery slide wood on wood paper on paper steel on steel"
+ },
+ {
+  "name": "gears that turn each other (no slip at the pitch circles), on axles, with a motor that holds or turns them",
+  "kind": "tool + engine part (dial: the workshop gear, module x teeth) \u00b7 GENERIC; tested: 20 and 40 teeth turn 2 : 1 exactly, the motor torque reads the load x the ratio (0.4 %)",
+  "file": "lib/stock/touch.mjs",
+  "how": "T.gear('toy', { at }) ; T.mesh(g1, g2) ; T.R.motor(g1.body, { speed, torque })",
+  "words": "gear gears gearing mesh meshing teeth tooth cog cogs train gear train ratio axle shaft motor drive turn spin wheel clock machine"
+ },
+ {
+  "name": "a weight hanging on a cable on its own (pulls, never pushes; stretch from E A / L)",
+  "kind": "tool + engine part (dial: the wire size) \u00b7 GENERIC; tested: 2 kg on 1 m of 1 mm steel stretches 0.125 mm (= m g L / E A), swing period 2.010 s (2 pi sqrt(L/g))",
+  "file": "lib/stock/touch.mjs",
+  "how": "T.hang(body, [0, 0.03, 0], hook, { length, wire: TOUCH.wirePart('1 mm steel') })",
+  "words": "cable cables hang hanging hung weight wire rope chain pendulum swing lamp hook suspend suspended sling hoist"
+ },
+ {
+  "name": "wind: the Beaufort dial 0 calm .. 3 gentle breeze .. 5 fresh .. 8 gale .. 10 storm .. 12 hurricane; real m/s at every height, gusts, and its push by drag",
+  "kind": "tool + engine hook (dial: Beaufort number or mark) \u00b7 GENERIC (reuse anywhere); WMO v = 0.836 B^1.5, log law + EN 1991-1-4 turbulence and gust spectrum, F = 0.5 rho Cd A U^2; tested: flags hang at Bf 1 and extend at Bf 3 (the Beaufort land sign), flap at St 0.27-0.29 (measured 0.23-0.6), a box slides / a carton tips at the dial the sums say, rain leans atan(U/v_t), the clay lump never moves",
+  "file": "lib/stock/wind.mjs",
+  "how": "windOn(world, 'gale') -> W; W.cloth(fabric) (fabric made with { wind: 1 }, after finalize); W.rigid(box); W.drive(k) each frame; W.speed(t, x, y); beaufort(d); drag(Cd, A, U); CD",
+  "words": "wind windy breeze breezy gust gusts gusty gale storm stormy hurricane tempest blow blowing blown blows draught draft air moving airflow beaufort weather drag push flap flapping flutter fluttering flag flags banner pennant windsock sway swaying sways tree in the wind leaves rustle billow billowing sail curtain blowing blow over tip over knocked over slide windswept sideways rain slanting rain driving rain smoke leaning smoke drift"
+ },
+ {
+  "name": "a flag that flaps: real drag on any fabric plus the air it has to carry (added mass 2 rho / k: five times a cotton flag's own weight)",
+  "kind": "tool \u00b7 GENERIC (reuse anywhere); without the air's mass cloth shivers at St 1.2; with it St 0.27-0.29 and amplitude 0.2-0.26 L (paper flags arXiv 2602.06237, Virot 2013)",
+  "file": "lib/stock/wind.mjs",
+  "how": "W.cloth(thing, { Cd, length, addedMass, damp }) -> thing.air",
+  "words": "flag flags flap flapping flutter banner pennant bunting windsock sail curtain washing line laundry cape cloak in the wind added mass"
+ },
+ {
+  "name": "a tree in the wind: trunk, limbs and branches each a green-wood cantilever with its own sway frequency, driven by the gusty drag on its leaves (baked; bends the tree mesh)",
+  "kind": "tool (dials: the wind, radius, lai)",
+  "file": "lib/stock/wind.mjs",
+  "how": "treeSway(tree({...}), 'gale', { seconds, radius }) -> { q: { trunk, limb, branch }, bend(P, k, out, isLeaf), model }; treeModel(t); baseStress(tm, U)",
+  "words": "tree trees sway swaying sways bend bending branch branches limb limbs bough leaves shake rustle in the wind storm damage snap uproot"
+ },
+ {
+  "name": "slanting rain: each drop catches the wind at its height with its own lag (tau = v_t / g)",
+  "kind": "tool \u00b7 GENERIC (reuse anywhere); lean = atan(U / v_t) (13 deg for a 6.5 m/s drop in 1.5 m/s); with water.mjs rain()",
+  "file": "lib/stock/wind.mjs",
+  "how": "rainIn(W, rain({...}).drops, { top }) -> drops with pts / path(t); rainLean(U, vt)",
+  "words": "rain slanting rain driving rain sideways rain wind-driven rain squall downpour storm drops raindrops"
+ },
+ {
+  "name": "smoke in the wind: feed a wind into a gas.mjs room through its open left wall",
+  "kind": "tool \u00b7 GENERIC (reuse anywhere); a line plume leans ~atan(U/w) (+6 to +13 deg) while U/w < 0.6, then lies along the floor",
+  "file": "lib/stock/wind.mjs",
+  "how": "crossWind(room, W).feed(t) before each room.step(dt); room needs open left, right and top vents",
+  "words": "smoke smoke leaning drifting smoke chimney smoke bonfire plume crosswind cross wind draught through a room"
+ },
+ {
+  "name": "solids that break by their real numbers: things cut into pieces and welded back, each weld lets go when the stress on its section passes the material strength (glass shatters, wood snaps, brick cracks at the mortar)",
+  "kind": "tool + engine part (dial: the material, BREAK[name]; how fine it is cut) \u00b7 GENERIC (reuse anywhere); tested: pine snaps at 4 MOR Z / L (0.99), a glass pane breaks at 0.28-0.29 J vs plate theory 0.30 J, a pier cracks at its base joint (0.90), a settling wall opens 19 mortar joints and no brick; clay control beside every test",
+  "file": "lib/stock/breaking.mjs",
+  "how": "breakWorld(world).stick({...}) / .pane({...}) / .wall({...}) / .weld(a, b, 'glass', {...}); B.R.breaks; B.cracks()",
+  "words": "break breaks breaking broken snap snaps snapped crack cracks cracked shatter shatters shattered smash smashed fracture fractured split splits splinter splinters splintered burst crumble collapse rupture fail failure weld welded joint bond bonded strength strong weak brittle glass window pane windowpane wood stick board plank branch dowel brick wall bricks masonry mortar pier"
+ },
+ {
+  "name": "what things break at: glass, pine, brick, lime mortar, cement-lime mortar (strength, stiffness, sourced)",
+  "kind": "property (dial: the material) \u00b7 GENERIC; EN 572 glass 45 MPa, pine MOR 88.3 MPa, brick MOR 3.4 MPa, lime mortar bond 0.1 MPa",
+  "file": "lib/stock/breaking.mjs",
+  "how": "BREAK['glass'] -> { E, G, ft, fs, fc, mu, source }",
+  "words": "strength tensile bending modulus of rupture mor toughness fracture toughness brittle glass pine wood brick mortar bond"
+ },
+ {
+  "name": "things topple past their base (and squat things slide first): tip at atan(b / h), slide at atan(mu)",
+  "kind": "property of touch.mjs rigid contact + PREDICT.tip \u00b7 GENERIC; tested on a tilting board: tall 14.3 deg (14.0), a loose stack of four 14.7 deg, a squat block slides at 22.7 deg (21.8)",
+  "file": "lib/stock/breaking.mjs",
+  "how": "PREDICT.tip({ b, h, mu }) -> { tip, slide, first }",
+  "words": "topple topples toppled tip tips tipped tip over fall over knock over overturn tilt tilted lean leaning stack falls tower falls"
+ },
+ {
+  "name": "ground: sand, damp sand, soil, mud, snow (side-on MPM like the clay, one law each; dials: the mark, soil/mud by wetness 0 dry .. 1 soaked)",
+  "kind": "substance (ground) \u00b7 GENERIC (reuse anywhere); sand piles ~31 deg poured (real 32-35), mud banks fail at N cu/gamma (N 2.83-3.83, Wroth & Wood strength), snow packs on Abele & Gow's curve; clay control in the same code",
+  "file": "lib/stock/ground.mjs",
+  "how": "ground('sand') / ground('mud', 'soaked') / ground('snow'); ground2d({ box, dx, depth }).fill(box, m) .run(s)",
+  "words": "ground floor earth soil dirt topsoil sand sandy beach dune sandbox sandpit desert pile heap dig digging mud muddy puddle bog swamp marsh clay wet earth snow snowy snowfall snowdrift drift frost winter powder packed snow slush gravel granular grains garden bed flowerbed field yard path trail"
+ },
+ {
+  "name": "0.245 m long) pressed into any ground, to a real depth (bearing sums beside it)",
+  "kind": "tool \u00b7 GENERIC (reuse anywhere); sand 1-4 mm, damp soil ~0, mud cm, fresh snow cm; the clay barely dents",
+  "file": "lib/stock/ground.mjs",
+  "how": "sim.foot({ at, mass: 9.1 }) -> .sink; bearingSink(m), snowSink(rho0, H)",
+  "words": "footprint footprints print prints track tracks step steps trail sink sinking stuck boot bootprint paw print dent impression"
+ },
+ {
+  "name": "grass: a lawn as copies of one blade, each with its own story (mown, by the wall, dry patch, clover, seed heads, trodden); sways in wind.mjs's wind",
+  "kind": "tool (dials: mown height, shoots per cm2, stories, prints, Beaufort) \u00b7 GENERIC (reuse anywhere); blades 2-4 mm, mown 50-75 mm (sourced), stiffness estimated",
+  "file": "lib/stock/ground.mjs",
+  "how": "turf({ from, to, stories, prints }).at(t, beaufort); bladeShape(L, { U, lean, trod })",
+  "words": "grass grassy lawn turf sod meadow field park garden green verge hay weeds clover blade blades mow mown mowing trodden trampled bank ha-ha"
+ },
+ {
+  "name": "charged particles in fields: protons, H2+ ions, electrons, deuterons that carry charge; a magnetic field in space; a flipping electric field across a gap; the Lorentz force; no air (a cyclotron)",
+  "kind": "substance (charges) + fields",
+  "file": "lib/stock/charges.mjs",
+  "how": "particle('proton', { pos, vel }); uniformB(tesla, { r }); gapField({ volts, gap, hz, phase }); step(p, dt, t, E, B); cycFreq(kind, B); radiusFor(kind, B, eV); energyEV(p); radius(p); KINDS; C",
+  "words": "charge charged particle particles proton protons electron electrons ion ions deuteron hydrogen ion h2+ magnetic field magnet field tesla gauss electric field voltage gap lorentz force cyclotron accelerator particle accelerator synchrotron beam vacuum no air spiral orbit gyration spin rate radio frequency dee dees lawrence"
+ },
+ {
+  "name": "curved space: a static round wormhole throat (Morris & Thorne 1988 metric: redshift Phi(r), shape b(r)); geodesics for light and particles through the throat; curvature and the matter it requires (energy density, tension); the embedding picture",
+  "kind": "spacetime (geometry)",
+  "file": "lib/stock/spacetime.mjs",
+  "how": "wormhole({ b0, b, Phi }) -> W (W.rOf(l), W.flare); geodesic(W, { l, ut, ul, uph }, { dlam, steps, probe }); curvatureProbe(W, r) -> { rho, pr, tau }; embedding(W, rMax); toSI; SI",
+  "words": "wormhole wormholes throat curved space spacetime space-time general relativity einstein metric geodesic geodesics light bending lensing gravity curvature exotic matter negative energy energy condition morris thorne einstein-rosen bridge portal tunnel shortcut"
+ },
+ {
+  "name": "curved space that changes in time (round symmetry): Einstein's equations evolved (ADM 3+1, 1+log slicing) with scalar fields as matter (ordinary or ghost); a throat that can collapse or blow open",
+  "kind": "spacetime (dynamic)",
+  "file": "lib/stock/spacetime-dynamic.mjs",
+  "how": "makeGrid({ X, dx, fields: [{ eps, name }] }); startData(G, b0, [{ phi, dphi }]); step(G); probe(G) -> { throat_R, H_rms, trapped_margin, antitrapped_margin, lapse_at_throat }",
+  "words": "gravity time evolution numerical relativity collapse black hole formation wormhole stability instability poke nudge throat collapse expansion inflation scalar field field phantom einstein equations adm 3+1 horizon"
+ },
+ {
+  "name": "hair / fur strand from a cross-section slide (dial: the slide: human scalp hair, deer guard hair, merino wool; or your own traced rings)",
+  "kind": "tool + engine hook \u00b7 GENERIC (reuse anywhere); EI and mass per metre integrated over the traced layers (cuticle, cortex, hollow medulla), XPBD bending at s^3/EI; tested: beam theory 3%, exact elastica 1.4-3.2%, human gravity bending length 4.7 cm vs measured ~5 cm (Goldstein et al. 2012); real cylinder drag from wind.mjs",
+  "file": "lib/stock/strand.mjs",
+  "how": "strand(world, slice(SLIDES.human), { root, dir, L }); section(S) -> { EImin, mu, l }; lock(world, SLIDES.deer, { count }); h.windOn(windOn(world, 3)); tube(S, h.points())",
+  "words": "hair hairs hairy fur furry pelt coat strand strands lock locks tress tresses ponytail fringe bangs mane whisker whiskers bristle bristles fibre fiber fibres fibers wool woolly fleece guard hair underfur keratin cuticle cortex medulla cross section slide microscope animal dog cat deer sheep hairdo wig beard moustache mustache eyelash"
+ },
+ {
+  "name": "room-scale optics: how everyday stuff takes light (diffuse albedo in 3 bands, refractive index, metal n+ik, glass/water absorption, roughness) + measured lamp spectra (CIE white LEDs, tungsten, flame)",
+  "kind": "property (dial: the material name; wet) \u00b7 GENERIC (reuse anywhere: any lit room, a still, a bake); 23 materials, each marked sourced / mixed / guess (Johnson & Christy iron + copper, Querry brass, Hale & Querry water, Rubin glass, Esteves pine, Levinson concrete, CIE LED-B3/B5); roughness always a guess",
+  "file": "lib/stock/optics.mjs",
+  "how": "optics('pine') -> { albedo, n, F0, roughness }; optics('sand', { wet: 1 }); bounceAlbedo('steel'); lamp('led4000' | 'led6500' | 'tungsten2700' | 'flame', { T }) -> { band, lm }; labToBand(L, a, b)",
+  "words": "optics optical light lit lighting lamp lamps bulb led tungsten incandescent spectrum colour color albedo reflectance reflect reflective shiny glossy matte rough roughness fresnel refraction refractive index glass water metal steel brass copper concrete wood pine plywood pegboard paper clay oobleck sand soil wax ash soot char white balance bake render lifelike realistic"
+ },
+ {
+  "name": "the sky's numbers: real sun spectrum, Rayleigh air, sea-salt haze, ozone, airmass, colour matching at 8 wavelengths",
+  "kind": "property (dials: sun elevation, aerosol tau500, ozone DU, pressure) \u00b7 GENERIC (any outdoor still); ASTM G-173 sun + Serdyuchenko ozone fetched, Bucholtz, Smirnov maritime aerosol, Kasten-Young, CIE 1931; sources photoreal-landscape/SPECS-light.md",
+  "file": "lib/stock/sky-numbers.mjs",
+  "how": "WL8, SUN_TOA, tauRayleigh(nm, p), betaRayleigh, phaseRayleigh, AEROSOL, tauAerosol, betaAerosol, phaseHG, OZONE_XS, tauOzone, airmass(elev), ozoneAirmass, sunAtGround(elev), CMF, xyzToLinearSRGB, SKY_NUM (for sky.mjs atmosphere({ num }))",
+  "words": "sky sun sunlight daylight sunset sunrise low sun golden hour atmosphere air haze hazy aerial perspective fog mist rayleigh mie aerosol sea salt ozone chappuis airmass spectrum spectral wavelength cie colour matching xyz srgb outdoor outside landscape blue sky horizon"
+ },
+ {
+  "name": "outdoor spectral optics: granite and its grains, lichen grey + orange, rain-streak and algae films, grass leaf (+ light through it), dry grass, slate, lime mortar, limewash, weathered wood, rust",
+  "kind": "property (dial: the material name; wet) \u00b7 GENERIC; each has spectrum at the 8 sky wavelengths + 3-band albedo; mostly recalled shapes / guessed values, said per entry; sources photoreal-landscape/SPECS-materials.md",
+  "file": "lib/stock/optics.mjs",
+  "how": "optics('granite' | 'lichen orange' | 'grass leaf' | 'limewash' | 'rust' ...) -> { albedo, spectrum (8), n, roughness, transmit? }",
+  "words": "granite rock stone boulder tor quartz feldspar mica biotite lichen moss crust orange lichen streak stain iron stain algae green film grass leaf blade straw hay dry grass slate roof mortar lime limewash whitewash weathered wood grey wood silver wood rust rusty corroded outdoor landscape spectrum"
+ },
+ {
+  "name": "real paint: pigments and binders as Kubelka-Munk numbers, recipes by pigment volume, coat thickness, drying, chalking, cracking, brush-mark levelling",
+  "kind": "property (dial: the recipe name) \u00b7 GENERIC (any painted thing: mix it, never pick a colour); red iron oxide + titanium white in linseed oil, limewash; magnitudes GUESS, shapes recalled; sources photoreal-landscape/SPECS-processes.md P4",
+  "file": "lib/stock/paint-numbers.mjs",
+  "how": "PIGMENTS, BINDERS, RECIPES, WEATHER, mixKS(recipe, { agedYears }), Rinf(K,S), Rfilm(K,S,X,Rg), orchardTau({ eta, lam, sigma, h })",
+  "words": "paint painted paintwork pigment binder linseed oil paint limewash whitewash titanium white red oxide barn red primer coat brush brushstroke brush marks levelling drying chalking faded peeling flaking cracked paint kubelka munk opacity hiding pvc"
+ },
+ {
+  "name": "the sun, the sky and the haze, rendered: sky radiance, sun through the air, aerial perspective",
+  "kind": "made thing (dial: sun elevation)",
+  "file": "lib/stock/sky.mjs",
+  "how": "atmosphere({ sunElev, sunAz, h0, num: SKY_NUM }) -> { sun, sky(d), haze(p, d, t, L), sunAt(h) }",
+  "words": "sky skylight sun sunlight haze aerial perspective atmosphere blue sky horizon sunset low sun outdoor landscape render renderer"
+ },
+ {
+  "name": "make paint: mix it, brush it on, let it dry, weather it (chalk, crack along the grain, flake, wash off)",
+  "kind": "made thing (dial: the recipe)",
+  "file": "lib/stock/paint.mjs",
+  "how": "paintJob({ w, h, cell, along, ground }).coat(recipe).weather({ years, uv, wet }).colour(u, v, out8); sunDose(normal)",
+  "words": "paint painted paintwork limewash whitewash door window frame barn red oil paint chalking flaking peeling weathered faded brush brushstroke kubelka munk coat repaint"
+ },
+ {
+  "name": "bear fur slides + hair optics: brown bear guard hair and underfur, melanin absorption per wavelength",
+  "kind": "blueprint (dial: the slide) \u00b7 GENERIC (any furry clay animal); in strand.mjs; ranges recalled, density and melanin fraction GUESS (photoreal-landscape/SPECS-processes.md P6)",
+  "file": "lib/stock/strand.mjs",
+  "how": "SLIDES.bearGuard, SLIDES.bearUnderfur, hairOptics(slide, nm, { tip }) -> { n, sigmaA, keptAcross, medullaShare }, eumelaninMuaPerMm(nm)",
+  "words": "bear fur pelt coat guard hair underfur animal hair melanin brown hair colour hair shader grizzled"
+ },
+ {
+  "name": "the power room: fire -> boiler -> steam jet -> wheel -> generator -> current -> lamps, with its waste fed back (condensate, economiser, char rake",
+  "kind": "energy source \u00b7 GENERIC (any room, house or machine that needs power); energy books in every run: in = out + stored, 0.000% unaccounted; the garbage patch is THE CONTROL fuel; tested: control/powerroom-test.mjs",
+  "file": "lib/stock/powerroom.mjs",
+  "how": "powerRoom({ HOURS: 3, LOOPS: 'on', STAR: 'on', STORE: 100, FUEL: 'patch' })",
+  "words": "power energy electricity electric generator current volts amps watts lamp lamps light lights fire steam boiler turbine wheel dynamo furnace firebox fuel wood wax plastic trash garbage patch star eternal flame battery supply mains plant station books ledger balance waste heat economiser solar panel thermophotovoltaic relay"
+ },
+ {
+  "name": "the fusion generator: a tiny star burning heavy hydrogen from water, a tap to the sea (~11 GJ a litre; as close to unlimited as real physics gets)",
+  "kind": "energy source \u00b7 GENERIC; books: every joule = litres used x energy per litre; drawn studio style; tested: control/generator-test.mjs",
+  "file": "lib/stock/generator.mjs",
+  "how": "makeStar({ tankLitres: 10 }).draw(watts, seconds); buildGenerator(scene, THREE, ink)",
+  "words": "generator star sun fusion deuterium hydrogen heavy water sea tap unlimited infinite endless power energy reactor tank"
+ },
+ {
+  "name": "the time dial: one dial in years on a finished thing; ageing laws for brick and lime mortar (crust then core, water drives it, joints give first, grime, moss, salt bloom, rising damp)",
+  "kind": "dial (years)",
+  "file": "lib/stock/timedial.mjs",
+  "how": "brickWear(years, wetByHeight(h, top), q); mortarRecess(years, wet)",
+  "words": "time dial years age ageing aging old older weathered weather weathering decay wear worn erode erosion ruin ruins ancient centuries century history patina moss damp spall spalling crumble brick mortar"
+ },
+ {
+  "name": "the silicon switch (a transistor, MOSFET): n and p switches by the EKV law with velocity saturation; thick and thin kinds; Pelgrom spread; NAND / AND / NOT at the logic level",
+  "kind": "part (dials: width, length, kind) \u00b7 GENERIC (any gate, memory, processor); tested: control/switch-test.mjs + the memory chip (8/8 read back, 194 mV vs 194 published)",
+  "file": "lib/stock/switch.mjs",
+  "how": "idsN(vg, vd, vs, W, L, 'thin', 0); nand(a, b)",
+  "words": "switch switches transistor transistors mosfet silicon chip gate gates logic nand and not inverter circuit electronics semiconductor processor cpu computer"
+ },
+ {
+  "name": "the contraption kit (Rube Goldberg): a ball rolling down a ramp (5/7 g sin), a free fall, a water seal on a plug, a tank draining by Torricelli, ball mass from material",
+  "kind": "light maths \u00b7 GENERIC (any chain-reaction machine where each step triggers the next); tested: control/rubegoldberg-test.mjs + the USB house lift (liftcheck.mjs)",
+  "file": "lib/stock/rubegoldberg.mjs",
+  "how": "rollRun(L, deg); drain({ area, head, hole, stop })",
+  "words": "rube goldberg contraption chain reaction domino marble ball ramp roll rolling seesaw lever tank drain draining torricelli plug bucket counterweight trigger mechanism gadget machine"
+ },
+ {
+  "name": "spectral light: light as 36 wavelengths (380-730 nm), CIE 1931 eye curves, D65 + CIE LED + tungsten lamp spectra by lumens, exact metal Fresnel from n+ik (iron, copper), Kubelka-Munk layers, and THE CAMERA (exposure meter, phone white balance, ACES filmic)",
+  "kind": "tool",
+  "file": "lib/stock/spectral.mjs",
+  "how": "lampSpectrum(name, lm), nkAt('copper'), fresnelConductor(n, k, cos, n0), curve(rows), KM.layer(K, S, X, Rg), spectrumToXYZ(S), camera(img, npx, { exposure, awb, curve }), toLab(R), munsellValue(Y)",
+  "words": "spectral spectrum wavelength wavelengths light colour color cie xyz srgb camera tone curve aces white balance exposure fresnel metal copper iron reflectance kubelka munk layer lamp d65 daylight led tungsten"
+ },
+ {
+  "name": "spectral path tracer for stills and film: every path carries 36 wavelengths (or 3 bands for a before/after); metals by exact Fresnel per wavelength (GGX), paints/powders by their curves, clear or tinted films over metal (enamel, lacquer), lamps by their spectra, MIS to area lamps",
+  "kind": "tool",
+  "file": "lib/stock/spectrace.mjs",
+  "how": "scene({ channels }); S.capsules / S.plane({ matAt }) / S.rectLight / S.spotLight; S.diffuse(R) / S.metal(nk, rough) / S.coated(nk, rough, { nf, alpha, d }); render(S, cam, { w, h, spp, once })",
+  "words": "render renderer path tracer ray tracer raytrace spectral light still film picture image metal copper enamel magnet wire lacquer film coat coated glint shine"
+ },
+ {
+  "name": "the camera stage phone-1: one named pipeline from light to picture: CIE 1931 XYZ -> white balance (Bradford | von Kries | off, to the scene's own light) -> linear sRGB -> exposure -> ACES (three.js fit) -> sRGB; the same balance as a 3x3 for a GPU page",
+  "kind": "tool",
+  "file": "lib/stock/camera.mjs",
+  "how": "develop(xyzImg, npx, { wb: 'bradford'|'off', white, exposure }), wbMatrix(white), wbMatrixRGB(white) for a page, STAGE",
+  "words": "camera stage white balance wb bradford von kries xyz srgb aces tone curve exposure develop photo phone picture colour color"
+ },
+ {
+  "name": "reflectance curves at 36 wavelengths, each labelled SOURCED / RECALLED / GUESS: green grass leaf (chlorophyll trough + red edge between the old 8 points), its transmission, dry grass, PEAT (sapric and fibric, colour SOURCED from USDA soil series Munsell), red magnet-wire enamel film (THEORY); peatFromMunsell() turns a Munsell soil colour into a curve",
+  "kind": "material",
+  "file": "lib/stock/reflectance.mjs",
+  "how": "refl('peat' | 'peat fibric' | 'grass leaf' | 'dry grass' | ...), enamelAlpha(), peatFromMunsell(V, chroma)",
+  "words": "reflectance spectrum curve peat bog moor soil muck grass leaf chlorophyll red edge straw enamel magnet wire munsell colour color"
+ },
+ {
+  "name": "rust: steel rusts on its own on the time dial (iron + oxygen + water + sea salt: wet hours by rain, dew, Kelvin pore condensation and salt deliquescence; oxygen through the wet porous rust sets the rate; lepidocrocite, goethite, magnetite, akaganeite) and colours itself from the phases curves",
+  "kind": "dial (years; climate: dry room / damp field / sea front)",
+  "file": "lib/stock/rust.mjs",
+  "how": "climate('sea front', { years }); grow(h, { wetScale }); rustSpectrum(r, { coverage }); isoRate({ T, RH, Pd, Sd }); PHASES",
+  "words": "rust rusty rusted corrosion corrode corroded oxidation oxide iron steel wrench spanner tool weathering ageing aging time salt sea marine coastal humidity damp wet dew lepidocrocite goethite magnetite akaganeite patina"
+ },
+ {
+  "name": "element table: all 118 elements (Z, symbol, name, CIAAW 2024 standard atomic weight with uncertainty or interval, density with its condition, Fe/Cu n+ik, Ne/He/Ar/Hg tube lines), every value labelled SOURCED / RECALLED / GUESS; molarMass(formula)",
+  "kind": "property table \u00b7 GENERIC (reuse anywhere); rust, gaslight, optics, spectral and materials read it; test control/elements-test.mjs",
+  "file": "lib/stock/elements.mjs",
+  "how": "element('Fe') | element(26), molarMass('C6H10O5'), molarVolume('Fe'), densityKgM3('Al')",
+  "words": "element elements periodic table atom atoms atomic weight atomic mass molar mass molecular weight formula chemistry chemical density metal metals gas gases noble neon helium argon mercury iron copper aluminium aluminum gold silver lead uranium hydrogen oxygen carbon nitrogen isotope"
+ },
+ {
+  "name": "player lock list: hazard categories whose steps are never shown to players (the world can still make the thing happen)",
+  "kind": "rule piece \u00b7 GENERIC; names and categories only, no procedures or quantities",
+  "file": "lib/stock/locks.mjs",
+  "how": "isLocked(thingOrFormula | { name, hazard } | [list]) -> { locked, category }: call before showing any recipe",
+  "words": "lock locked locks hazard dangerous danger weapon weapons recipe recipes crafting steps safety forbidden banned nuke nuclear explosive toxic poison"
+ },
+ {
+  "name": "stock piles: the yard of one-of-a-kind things (feed, take the best fit, count, regrow by the same recipe with new seeds, save as JSON); refuses a byte-identical copy",
+  "kind": "store \u00b7 GENERIC (any grower or gatherer feeds it; any build takes from it)",
+  "file": "lib/stock/piles.mjs",
+  "how": "new Pile('wood').feed(item, by) / .take(kind, need, by) / .count(kind) / .kinds() / .regrow({ kind, below, grow }) / .check(); Yard.save(path) / Yard.load(path)",
+  "words": "pile piles stock stockpile yard store storage inventory lumber yard timber yard woodpile resources resource loop gather gatherer feed take regrow grow back supply"
+ },
+ {
+  "name": "a grove of unique pines, every plank cut from its own tree: rings from each year's water and age, a whorl of branches a year (knots: live in the crown, dead below), crown lift, heartwood, taper from the rings; buck into logs, saw (boxed-heart beam + boards, through and through, small top beams), cut to length (offcuts keep their place in the tree); weathering on the time dial (grey, erosion, checks)",
+  "kind": "recipe \u00b7 GENERIC (any wood, any build); rules labelled R1-R11 SOURCED/RECALLED/GUESS in the file",
+  "file": "lib/stock/grove.mjs",
+  "how": "growTree({ seed, planted, felled, site, climate: groveClimate(seed, from, n) }); buck(t); sawLog(t, log); cutPiece(it, s0, s1); new RingField(t).at(z, dx, dy); woodAt(F, it, s, u, v); woodColour(px, pineAlbedo, greyAlbedo, grey); weatherWood(years, exposure)",
+  "words": "grove trees tree rings ring growth rings annual rings dendro dendrochronology plank planks board boards beam beams lumber timber sawn sawmill saw log logs knot knots heartwood sapwood wane waney grain pine scots pine offcut weathered wood grey checking checks"
+ },
+ {
+  "name": "a heat of steel from a real grade (SAE 1010, ranges RECALLED) with tramp elements, every piece drawn from it its own (segregation, MnS inclusions where its rust pits start); nails (fasteners SIZES) and flat-bar straps (sections FB); atoms from elements.mjs; recipe shown only through isLocked()",
+  "kind": "recipe \u00b7 GENERIC (any steel part)",
+  "file": "lib/stock/steel.mjs",
+  "how": "melt({ grade: 'SAE 1010', kg, seed }); drawPiece(heat, { shape: 'nail' | 'strap', size, len, seed }); pitSites(piece); rustFactor(piece, heat)",
+  "words": "steel heat melt batch alloy carbon steel low carbon mild steel 1010 wire rod nail nails strap straps impurities inclusions sulphide manganese segregation ladle analysis grade recipe"
+ },
+ {
+  "name": "granite blocks split from loose corestones grown the moor's way (tor.mjs boulder: joints + erf rind + mineral relief), split by plug and feather along rift, grain and hardway; fresh split faces with half drill holes, the old skin on the rest; shape recomputed from the recipe",
+  "kind": "recipe \u00b7 GENERIC (any stone build)",
+  "file": "lib/stock/stone.mjs",
+  "how": "corestone({ seed }); splitCore(core, { seed, course }); blockField(it); blockMesh(it, N, albedos); stoneColour(p, seed, albedos)",
+  "words": "stone stones granite block blocks moorstone corestone split splitting plug and feather feathers tare quarry mason masonry rubble plinth foundation dry stone"
+ },
+ {
+  "name": "the next stars form from enriched gas; one planet from one star's birth gas (what condenses at its disk temperature, core / mantle / crust, water, a surface temperature)",
+  "kind": "physics \u00b7 GENERIC (any job that needs stars that make elements, a cloud that forms them, or a planet's bulk mix from its gas); atoms from elements.mjs; test control/cosmos-test.mjs",
+  "file": "lib/stock/cosmos.mjs",
+  "how": "makeCloud({ seed }).run({ until, every, onFrame }); planet({ star: starOf(M, born), mix, seed }); crustOf(bulk); deathYields(kind, M, birth); sampleIMF(rng)",
+  "words": "cosmos universe space galaxy cloud nebula molecular cloud gas cloud star stars sun suns star formation stellar supernova supernovae explosion nucleosynthesis fusion elements made by stars metals metallicity imf initial mass function main sequence luminosity lifetime white dwarf neutron star black hole planet planets rocky planet planet formation disk protoplanetary condensation crust mantle core n-body nbody sph gravity self-gravity"
+ },
+ {
+  "name": "squash (flatten, squash, squish, mash, smash, splat, pat down, press flat, level): palm on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('flatten ...', { clay })  the palm comes down; the lump flows out sideways, the volume kept; height from sigma_y V / F",
+  "words": "squash flatten squash squish mash smash splat pat down press flat level clay shaping shape mould mold sculpt palm"
+ },
+ {
+  "name": "roll (roll out, roll, roll flat, sheet, thin out, flatten with a pin, rolling pin): rolling pin on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('roll out ...', { clay })  the pin rolls over at a set gap; the clay comes out at the gap and spreads along the roll",
+  "words": "roll roll out roll roll flat sheet thin out flatten with a pin rolling pin clay shaping shape mould mold sculpt rolling pin"
+ },
+ {
+  "name": "poke (poke, prod, dimple, jab, push a finger, finger dent): fingertip on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('poke ...', { clay })  a fingertip pushes in with a set force; the dent depth comes from the clay's flow stress",
+  "words": "poke poke prod dimple jab push a finger finger dent clay shaping shape mould mold sculpt fingertip"
+ },
+ {
+  "name": "press (press, thumbprint, indent, push in, sink, dent, press a dent, thumb dent): thumb on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('press ...', { clay })  a thumb pad pushes in; a deeper, wider dent than a fingertip",
+  "words": "press press thumbprint indent push in sink dent press a dent thumb dent clay shaping shape mould mold sculpt thumb"
+ },
+ {
+  "name": "pinch (pinch, nip, thin the edge, pinch a rim, pinch a spout, lip, pinch around, pinch the wall, thin the wall): thumb+finger on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('pinch ...', { clay })  two pads close on a wall to a gap",
+  "words": "pinch pinch nip thin the edge pinch a rim pinch a spout lip pinch around pinch the wall thin the wall clay shaping shape mould mold sculpt thumb+finger"
+ },
+ {
+  "name": "round (round, round off, round out, round it off, roll it round, roll into a ball, roll it into a ball, roll a ball, ball up, ball it up, make a ball): palm on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('round ...', { clay })  two palms cup the lump and roll it between them: it comes out rounder, MOTIONS.round)",
+  "words": "round round round off round out round it off roll it round roll into a ball roll it into a ball roll a ball ball up ball it up make a ball clay shaping shape mould mold sculpt palm"
+ },
+ {
+  "name": "stretch (stretch, pull, draw out, elongate, lengthen): two hands on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('stretch ...', { clay })  pulled at both ends: it flows at sigma_y A0 and necks (cracks past A's limit)",
+  "words": "stretch stretch pull draw out elongate lengthen clay shaping shape mould mold sculpt two hands"
+ },
+ {
+  "name": "bend (bend, fold, curve, arch, kink): two hands on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('bend ...', { clay })  a rod bends at its plastic moment; too sharp a bend cracks the outside",
+  "words": "bend bend fold curve arch kink clay shaping shape mould mold sculpt two hands"
+ },
+ {
+  "name": "cut (cut, slice, sever, trim, chop, divide, split, wire cut): wire on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('cut ...', { clay })  CLOSED FORM on a lump (NOT WIRED: the wire is below the grid, the knife has no motion): a wire or blade goes through; two pieces (GAP: MPM rejoins behind the wire without A's crack)",
+  "words": "cut cut slice sever trim chop divide split wire cut clay shaping shape mould mold sculpt wire"
+ },
+ {
+  "name": "score (score, scratch, incise, groove, a line, lines, mark, engrave, a circle, a ring): chopsticks on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('score ...', { clay })  a tip dragged at a set depth ploughs a groove: straight across, or along a path read off the lump's own surface (\"around the rim\", \"around the middle\", \"a circle on the top\", Dec 4)",
+  "words": "score score scratch incise groove a line lines mark engrave a circle a ring clay shaping shape mould mold sculpt chopsticks"
+ },
+ {
+  "name": "stamp (stamp, imprint, emboss, print, impress, seal): stamp on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('stamp ...', { clay })  a flat face pressed to a set depth leaves its print",
+  "words": "stamp stamp imprint emboss print impress seal clay shaping shape mould mold sculpt stamp"
+ },
+ {
+  "name": "smooth (smooth, rub, polish, burnish, even out): fingertip on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('smooth ...', { clay })  a rubbing pad flattens every bump whose contact can't carry the push (closed form only: GAP below the grid)",
+  "words": "smooth smooth rub polish burnish even out clay shaping shape mould mold sculpt fingertip"
+ },
+ {
+  "name": "grip (pick up, lift, grab, grip): tweezers on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('pick up ...', { clay })  CLOSED FORM, no tool touches the clay: two tips would squeeze a piece and lift it by friction (the friction and the chopsticks' squeeze are GAPs, so whether it lifts is not said)",
+  "words": "grip pick up lift grab grip clay shaping shape mould mold sculpt tweezers"
+ },
+ {
+  "name": "pluck (pluck, tweeze, pull off, nip off, pick off): tweezers on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('pluck ...', { clay })  CLOSED FORM, no tool touches the clay: tweezer tips (2.45 N, sourced) would hold a bit and pull until its neck flows apart",
+  "words": "pluck pluck tweeze pull off nip off pick off clay shaping shape mould mold sculpt tweezers"
+ },
+ {
+  "name": "place (place, set down, put down, drop on, put on): tweezers on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('place ...', { clay })  CLOSED FORM, no tool touches the clay: a bit is set down; it does not dent what it sits on (sticking: GAP, no adhesion law)",
+  "words": "place place set down put down drop on put on clay shaping shape mould mold sculpt tweezers"
+ },
+ {
+  "name": "twist (twist, wring): two hands on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('twist ...', { clay })  GAP: no turning tool in the MPM yet; closed-form torque only",
+  "words": "twist twist wring clay shaping shape mould mold sculpt two hands"
+ },
+ {
+  "name": "join (join, stick, attach, merge, weld, blend): thumb on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('join ...', { clay })  GAP: MPM clay merges wherever two pieces touch, at any push (no adhesion or seam law)",
+  "words": "join join stick attach merge weld blend clay shaping shape mould mold sculpt thumb"
+ },
+ {
+  "name": "paint (paint, colour, color, tint): brush on clay",
+  "kind": "shaping word (stock/shaping.mjs WORDS; its math in BARK) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "shape('paint ...', { clay })  not shaping: the playdough lab's paint (colour only)",
+  "words": "paint paint colour color tint clay shaping shape mould mold sculpt brush"
+ },
+ {
+  "name": "fingertip: the pad of an index finger: pokes, dimples, rubs smooth",
+  "kind": "shaping tool (a real body that pushes MPM clay; sourced size) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['fingertip'] -> sim.tool body",
+  "words": "fingertip the pad of an index finger: pokes, dimples, rubs smooth skin (rigid here: gap) clay tool"
+ },
+ {
+  "name": "thumb: the pad of a thumb: presses a thumb dent, pinches against a finger",
+  "kind": "shaping tool (a real body that pushes MPM clay; sourced size) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['thumb'] -> sim.tool body",
+  "words": "thumb the pad of a thumb: presses a thumb dent, pinches against a finger skin (rigid here: gap) clay tool"
+ },
+ {
+  "name": "palm: a flat palm: squashes, flattens, pats",
+  "kind": "shaping tool (a real body that pushes MPM clay; sourced size) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['palm'] -> sim.tool body",
+  "words": "palm a flat palm: squashes, flattens, pats skin (rigid here: gap) clay tool"
+ },
+ {
+  "name": "rolling pin: a hard maple cylinder rolled over the clay at a set gap: flattens it and spreads it out, the volume kept",
+  "kind": "shaping tool (a real body that pushes MPM clay; sourced size) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['rolling pin'] -> sim.tool body",
+  "words": "rolling pin a hard maple cylinder rolled over the clay at a set gap: flattens it and spreads it out, the volume kept hard maple clay tool"
+ },
+ {
+  "name": "chopsticks: two thin tapered wooden sticks: pick up, poke, score a line, pinch a small bit between the tips",
+  "kind": "shaping tool (a real body that pushes MPM clay; sourced size) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['chopsticks'] -> sim.tool body",
+  "words": "chopsticks two thin tapered wooden sticks: pick up, poke, score a line, pinch a small bit between the tips hard maple clay tool"
+ },
+ {
+  "name": "tweezers: two spring steel arms joined at one end, fine tips: pinch, pluck small bits, place them [CLOSED FORM ONLY, not a body]",
+  "kind": "shaping tool (CLOSED FORM ONLY, not a body: no tip touches the MPM clay (grip, pluck, place are formulas)) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['tweezers'] (CLOSED FORM ONLY, not a body: no tip touches the MPM clay (grip, pluck, place are formulas))",
+  "words": "tweezers two spring steel arms joined at one end, fine tips: pinch, pluck small bits, place them steel clay tool"
+ },
+ {
+  "name": "wire: a clay cutter: a thin steel wire pulled taut and drawn through the clay [NOT WIRED]",
+  "kind": "shaping tool (NOT WIRED: the wire is below the grid (0.5 mm): only a closed-form cut (a word that names it is refused)) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['wire'] (NOT WIRED: the wire is below the grid (0.5 mm): only a closed-form cut (a word that names it is refused))",
+  "words": "wire a clay cutter: a thin steel wire pulled taut and drawn through the clay steel clay tool"
+ },
+ {
+  "name": "knife: the workbench scalpel (workshop.mjs TOOLS.scalpel): cuts a line exactly [NOT WIRED]",
+  "kind": "shaping tool (NOT WIRED: the knife is listed (TOOLS.knife) but not wired to any MPM motion yet (a word that names it is refused)) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['knife'] (NOT WIRED: the knife is listed (TOOLS.knife) but not wired to any MPM motion yet (a word that names it is refused))",
+  "words": "knife the workbench scalpel (workshop.mjs tools.scalpel): cuts a line exactly steel clay tool"
+ },
+ {
+  "name": "stamp: a flat-faced stamp pressed in: leaves its face as a print (a disc here; any pattern of the same area pushes the same)",
+  "kind": "shaping tool (a real body that pushes MPM clay; sourced size) \u00b7 GENERIC",
+  "file": "lib/stock/shaping.mjs",
+  "how": "TOOLS['stamp'] -> sim.tool body",
+  "words": "stamp a flat-faced stamp pressed in: leaves its face as a print (a disc here; any pattern of the same area pushes the same) hard maple clay tool"
+ },
+ {
+  "name": "recipe: a build saved as steps (parts of real materials, joints by kind and size, the load it carries), plain JSON, replayed through the physics from nothing at any frame rate; every number labelled; nothing held unless a named bench piece or clamp holds it; the replay lists every constraint it made",
+  "kind": "tool",
+  "file": "lib/stock/recipe.mjs",
+  "how": "loadRecipe(json, { hz }) / runRecipe(json, { hz }) / saveRecipe(path, json)",
+  "words": "recipe recipes build steps saved build replay replays assembly assemble joint joints joinery joined glue glued nail nailed clamp clamped pull test testing machine load until it fails failure answer key"
+ },
+ {
+  "name": "rigid nail: a nail between two rigid bodies, slides out at its Wood Handbook grip; sideways it yields at its Eurocode 5 Johansen load and is out at 15 mm of slip (round 3, Dec 2)",
+  "kind": "fastener (rigid engine) \u00b7 GENERIC",
+  "file": "lib/stock/fasteners.mjs",
+  "how": "nailRigid(R, a, b, { at, dir, d, len, thickA, thickB, G, endGrain }); gripOf(kind, G, d, depth, endGrain)",
+  "words": "nail nails nailed withdrawal pull out rigid lateral sideways shear nail shear johansen eurocode"
+ },
+ {
+  "name": "rigid peg (dowel): a hardwood dowel in a drilled blind hole, held only by its fit pressure x the woods' friction (static, then kinetic as it slides; grip shrinks as it comes out); sideways it snaps past its EC5 dowel load (round 3, Dec 2)",
+  "kind": "fastener (rigid engine) \u00b7 GENERIC",
+  "file": "lib/stock/fasteners.mjs",
+  "how": "pegRigid(R, piece, peg, { at, out, d, depth, p, ms, mk }); pegFit(holeWood, pegWood, d, fit) -> { p (Pa) } (Lame press fit, capped at crushing across the grain; PEG_WOOD)",
+  "words": "peg pegs pegged dowel dowels dowelled doweled wooden pin treenail trenail trunnel drilled hole blind hole press fit friction fit dry fit interference fit unglued"
+ },
+ {
+  "name": "rigid seam: two cloth bodies sewn with a row of 301 lockstitch; one bond shared to its stitches like a bolt row, each snaps at its sourced share (A&E), unzips from the worst",
+  "kind": "joint (rigid engine) \u00b7 GENERIC",
+  "file": "lib/stock/sewing.mjs",
+  "how": "stitchRigid(R, a, b, { from, to, normal, stitch (mm) }); seamStrengthPerCm(stitchMm)",
+  "words": "stitch stitches stitched stitching sew sewn sewing seam seams lockstitch lock stitch thread hem"
+ },
+ {
+  "name": "rigid hinge: butt hinges on one pin line (ball joints), turns freely about the pin with steel pin friction, holds till its leaf screws strip (Wood Handbook grip) or, sideways, till its screws bend past their EC5 load and slip 15 mm (round 3, Dec 2); pin shears at EN 1993-1-8; swing read-out (angle from plumb, crossings, pin gap)",
+  "kind": "joint (rigid engine) \u00b7 GENERIC",
+  "file": "lib/stock/fasteners.mjs",
+  "how": "hingeRigid(R, post, leaf, { knuckles, axis, postDrive, leafDrive, gripPost, gripLeaf, pin: { r, ms, mk }, arm }) (recipe kind \"hinge\" fills it from workshop part('hinge'))",
+  "words": "hinge hinges hinged butt hinge door hinge pin knuckle pivot pivoting swing swinging flap hatch trapdoor door sag sagging door screw shear lateral"
+ },
+ {
+  "name": "bending beam (rigid engine): a timber or steel bar cut into welded pieces that BEND by E and section (PL^3/48EI within 1%) and BREAK by the material: timber snaps at its modulus of rupture (brittle), steel yields at Fy, forms a plastic hinge (Fy Zp) that hardens toward Fu and tears past its elongation (recipe library, Dec 2: pine 2x4 snap 17.75 kN vs 17.72 kN key; A36 bar first yield, hinge within 1%)",
+  "kind": "joint (rigid engine) \u00b7 GENERIC",
+  "file": "lib/stock/breaking.mjs",
+  "how": "beamRigid(R, { len, h, b, at, segs (even), material, grade? }) -> { pieces, welds, ductile, numbers }; recipe part \"beam\": { segments, along: \"x\", grade?, readSagAt? }",
+  "words": "beam beams bend bends bending bent sag sagging deflection deflect flex flexes snap snaps snapped yield yields yielding plastic hinge plank board joist stud lumber timber bar rod girder span three point bend"
+ },
+ {
+  "name": "sideways (lateral) strength of a nail, screw, bolt or dowel: Eurocode 5 Johansen yield loads (timber-to-timber and steel-plate-to-timber), rope effect, axial + lateral interaction; pin shear",
+  "kind": "numbers \u00b7 GENERIC",
+  "file": "lib/stock/fasteners.mjs",
+  "how": "nailLateral({ woodA, woodB, d, t1, t2, Fax }) / screwLateralSteel({ wood, screw, d, t1, ts, Fax }) / pegLateral({ peg, woodA, woodB, d, t1, t2 }) / pinShear({ d, planes, fu }) / johansenTT / johansenST",
+  "words": "lateral sideways shear strength johansen eurocode ec5 yield load dowel bearing embedment strength yield moment nail shear screw shear bolt shear pin shear"
+ },
+ {
+  "name": "bench check: a test rig's bench parts must really stand: on the floor over a real footprint, not below it, bearing under the crushing strength, not tipping, sliding or buckling, every substep (breaches summed over 50 ms); grouped parts say what screws join them (joinedBy) or count as unlimited (round 2, Dec 2); floor guard; energy ledger (no free energy)",
+  "kind": "tool (rigid engine) \u00b7 GENERIC",
+  "file": "lib/stock/benchcheck.mjs",
+  "how": "benchStatic(specs, floorY) / benchMeter(R, specs, st, { parts, reaction }) / floorGuard(R, floorY) / energyLedger(R, g, inputs)",
+  "words": "bench check bench rule testing bench rig support footprint bearing crushing tip tipping slide buckle floor guard below the floor energy ledger free energy joined by joinedby grouped group screwed together unlimited group skyhook persist breach window settle settled"
+ },
+ {
+  "name": "test kinds that move: drop (a part let go above the concrete floor; reads the first rebound's top), roll (a ball let go on a ramp board; reads the time to a mark and how much it slid), sway (a beam let into a root block in steady wind from the wind bench; reads the tip's mean bend and its sway frequency), float (a part let go on the still water of a tank; reads how deep it floats). Every read is an event that has to happen; the rig (ramp face, fan, water, root) is declared and its work paid into the energy ledger",
+  "kind": "test kinds",
+  "file": "lib/stock/testkinds-dynamics.mjs",
+  "how": "runTest(json, { hz, substepHz }) (or recipe.mjs runRecipe after await loadTestKinds())",
+  "words": "test kind test kinds drop test drop dropped bounce bounces bouncing rebound rebound height restitution fall falls roll test rolls rolling roll down a ramp incline slope ramp board ball rolling time to roll sway test sways swaying wind test wind bench cantilever beam in the wind deflection sway frequency gale breeze float test floats floating buoyancy buoyant draft how deep it floats sink or float tank of water"
+ },
+ {
+  "name": "test kinds that stand: weigh (a scale pan reads what rests on it), bend (the three-point rig round any beam; reads the sag at a load), break (the same rig pushed on; reads the plastic hinge or the snap), sit (a weight on a seat; reads each leg on the floor), tip and slide (a tilt table turned by a gear motor; reads the angle it topples or slips at), turn (a spur gear pair on shaft stubs; reads the ratio and the stall torque), lift (a lever on a knife; reads the push that lifts the weight). Every read is an event that has to happen; motors, gears and bearings push back on their own bench posts and the motor's work is paid into the energy ledger. registerTestKinds() in recipe.mjs adds a new kind",
+  "kind": "test kinds",
+  "file": "lib/stock/testkinds-statics.mjs",
+  "how": "see the file's top comment",
+  "words": "test kind test kinds weigh weighs weighing scale scales load cell how heavy mass grams bend bends bending sag deflection stiffness three point bend break breaks snap rupture strength how strong plastic hinge yield sit sits sitting seat stool chair hold a weight legs tip tips tipping topple topples tip over fall over stability tilt table angle of repose slide slides sliding slip slips friction angle static friction turn turns gear gears gear ratio pinion wheel torque motor stall lift lifts lever crowbar pry fulcrum mechanical advantage effort raise"
+ },
+ {
+  "name": "The clay control",
+  "kind": "handbook page",
+  "file": "handbook/clay-control.md",
+  "how": "read it: what the studio learned",
+  "words": "control clay drop test dent ball calibration ruler benchmark baseline plasticine modelling standard check"
+ },
+ {
+  "name": "Duck it",
+  "kind": "handbook page",
+  "file": "handbook/duck-it.md",
+  "how": "read it: what the studio learned",
+  "words": "duck method approach build look make work improvise picture run whole dunk test watch time dial"
+ },
+ {
+  "name": "The four forms against real stuff",
+  "kind": "handbook page",
+  "file": "handbook/real-stuff-test.md",
+  "how": "read it: what the studio learned",
+  "words": "cloth paper card wire copper steel jelly playdough droop sag squash stiff stiffness real test forms fabric"
+ },
+ {
+  "name": "The ruler: how the studio knows a piece is right",
+  "kind": "handbook page",
+  "file": "handbook/the-ruler.md",
+  "how": "read it: what the studio learned",
+  "words": "ruler test tests bench measure measuring check checking pass fail testing box answer key verify proof"
+ },
+ {
+  "name": "Wind on trees: three open findings",
+  "kind": "handbook page",
+  "file": "handbook/wind-on-trees.md",
+  "how": "read it: what the studio learned",
+  "words": "wind tree trees sway branch trunk storm gale breeze beaufort snap break open finding miss gap"
+ },
+ {
+  "name": "the clay control: the steel-ball drop into modelling clay (NIJ 0101.06, 22-28 mm)",
+  "kind": "test (the control)",
+  "file": "lib/stock/control/clay-control-test.mjs",
+  "how": "node lib/stock/control/clay-control-test.mjs  (about 30 s); handbook/clay-control.md",
+  "words": "control clay drop dent ball calibration baseline standard test plasticine"
+ },
+ {
+  "name": "the four forms against real stuff (cloth, paper, card, wire droop; cube squash)",
+  "kind": "test (measurement)",
+  "file": "lib/stock/real-test.mjs",
+  "how": "node lib/stock/real-test.mjs; handbook/real-stuff-test.md",
+  "words": "droop sag squash stiffness cloth paper card wire real test forms"
+ },
+ {
+  "name": "the swatch book: every material, its weight, colour and source",
+  "kind": "tool (the swatch book)",
+  "file": "bin/swatch.mjs",
+  "how": "node bin/swatch.mjs [material]  -> ./studio56/swatch-book.md + .html",
+  "words": "swatch swatches sample samples material materials colour color weight density catalogue"
+ },
+ {
+  "name": "add words to the synonym list (this project)",
+  "kind": "tool (words)",
+  "file": "bin/words.mjs",
+  "how": "node bin/words.mjs add <word> <same-meaning word> ...",
+  "words": "word words synonym synonyms thesaurus vocabulary dictionary term name"
+ },
+ {
+  "name": "recipe: glue lap joint: two pine boards, PVA, pulled apart in shear",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/glue.json",
+  "how": "node bin/recipe.mjs glue --pull  (one run; --sweep --pull for the full check)",
+  "words": "glue glued gluing pva wood glue yellow glue white glue lap joint lap overlap overlapping board boards pine plank adhesive bond bonded shear test pull pulled apart joint recipe recipe"
+ },
+ {
+  "name": "recipe: nail joint: two pine pieces, one 8d common nail, pulled straight out",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/nail.json",
+  "how": "node bin/recipe.mjs nail --pull  (one run; --sweep --pull for the full check)",
+  "words": "nail nailed nailing 8d common nail sixpenny eightpenny hammer board block pine plank wood joint withdrawal pull out pulled out pull test fastener recipe recipe"
+ },
+ {
+  "name": "recipe: peg joint: two pine pieces joined by an oak dowel in drilled holes, pulled apart",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/peg.json",
+  "how": "node bin/recipe.mjs peg --pull  (one run; --sweep --pull for the full check)",
+  "words": "peg pegged dowel dowelled doweled dowel joint dowel pin wooden pin treenail trenail trunnel oak dowel drilled hole blind hole press fit friction fit dry fit unglued pine board block wood joint withdrawal pull out pulled apart joint recipe recipe"
+ },
+ {
+  "name": "recipe: stitch seam: two cotton strips sewn with a lockstitch, pulled apart across the seam",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/stitch.json",
+  "how": "node bin/recipe.mjs stitch --pull  (one run; --sweep --pull for the full check)",
+  "words": "stitch stitched stitching sew sewn sewing seam seams lockstitch lock stitch 301 sewing machine thread cotton cloth fabric strip strips hem join two cloths seam strength seam test pulled apart tear apart joint recipe recipe"
+ },
+ {
+  "name": "recipe: hinge: a door-sized pine leaf on two butt hinges, swung free under gravity, then pulled until the screws let go",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/hinge.json",
+  "how": "node bin/recipe.mjs hinge --pull  (one run; --sweep --pull for the full check)",
+  "words": "hinge hinged hinges butt hinge door hinge pin knuckle leaf door flap hatch trapdoor cellar door swing swinging turns pivot pivoting pendulum screws stripped screw pull out pine door oak post jamb header joint recipe recipe"
+ },
+ {
+  "name": "recipe: hinge, hung as a real door: a pine door on two butt hinges on an oak jamb, holding its own weight, then loaded down its hinge edge until the screws give sideways",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/hinge-door.json",
+  "how": "node bin/recipe.mjs hinge-door --pull  (one run; --sweep --pull for the full check)",
+  "words": "hinge hinged hinges butt hinge door hinge door hanging hung door jamb doorframe door frame door sag sagging door hanging on a door screws sideways screw shear lateral load screws bent hinge pin knuckle leaf pine door oak jamb joint recipe recipe"
+ },
+ {
+  "name": "recipe: pine beam bending: a 2x4 on edge, simply supported over 1 m, pushed down at midspan until it snaps",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/pine-beam.json",
+  "how": "node bin/recipe.mjs pine-beam --pull  (one run; --sweep --pull for the full check)",
+  "words": "beam bending bend bends bent sag sagging deflection deflect flex flexing snap snaps snapped break breaks broken rupture modulus of rupture MOR stiffness three point bend 3 point test 2x4 two by four stud joist lumber timber pine wood plank board span load midspan recipe"
+ },
+ {
+  "name": "recipe: steel bar bending: a 25 mm square A36 bar, simply supported over 1 m, pushed down at midspan: yields, hinges, tears",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/steel-bar.json",
+  "how": "node bin/recipe.mjs steel-bar --pull  (one run; --sweep --pull for the full check)",
+  "words": "steel bar bending bend bends bent yield yields yielding plastic hinge collapse sag deflection flat bar square bar rod mild steel A36 tear tears rupture ductile three point bend 3 point test span load midspan metal iron recipe"
+ },
+ {
+  "name": "recipe: hinge door, shoved: the hung pine door pulled straight off its oak wall at the latch edge until the hinge screws pull out",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/hinge-door-shove.json",
+  "how": "node bin/recipe.mjs hinge-door-shove --pull  (one run; --sweep --pull for the full check)",
+  "words": "hinge door shove shoved door pulled off its hinges door kicked hinge screws pulled out screw withdrawal door ripped off hinge failure jamb wall recipe"
+ },
+ {
+  "name": "recipe: nail joint pulled sideways: a pine block nailed flat onto a pine board with one 8d common nail, slid along the board until the nail gives",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/nail-shear.json",
+  "how": "node bin/recipe.mjs nail-shear --pull  (one run; --sweep --pull for the full check)",
+  "words": "nail sideways nail shear lateral nail load nail bent nail yield johansen eurocode single shear nailed lap joint nail slip block slides nail lateral test recipe"
+ },
+ {
+  "name": "recipe: printer paper, the material test: one 1 m x 1 m sheet of 80 gsm copy paper laid flat on a platform scale and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/printer-paper.json",
+  "how": "node bin/recipe.mjs printer-paper --pull  (one run; --sweep --pull for the full check)",
+  "words": "printer paper copy paper office paper photocopy paper printing paper A4 paper letter paper bond paper 20 lb bond 80 gsm 75 gsm sheet of paper paper sheet ream grammage gsm grams per square metre basis weight paper weight weigh weighing scale platform scale material test recipe"
+ },
+ {
+  "name": "recipe: concrete (the material test): a 100 mm cube of plain concrete set on a scale pan and weighed, density x 1 litre",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/concrete.json",
+  "how": "node bin/recipe.mjs concrete --pull  (one run; --sweep --pull for the full check)",
+  "words": "concrete concrete cube test cube cube specimen concrete sample block of concrete lump of concrete plain concrete mass concrete unreinforced concrete portland cement concrete PCC ready mix readymix cement concrete hardened concrete density unit weight how heavy is concrete weight of concrete one litre of concrete heavy stone material weighing scale recipe"
+ },
+ {
+  "name": "recipe: lever, first class: an oak plank on the square edge of a steel block, a steel weight on its short arm lifted by a push on its long arm",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/lever.json",
+  "how": "node bin/recipe.mjs lever --pull  (one run; --sweep --pull for the full check)",
+  "words": "lever levers leverage lever arm fulcrum pivot pivot point seesaw see-saw teeter totter crowbar pry bar prybar pry prying plank on a block plank lever first class lever class 1 lever law of the lever Archimedes moment moments torque balance mechanical advantage effort load effort arm load arm force times distance oak plank oak board recipe"
+ },
+ {
+  "name": "recipe: inclined plane: a 2 m pine ramp laid at 20 deg on the concrete floor, a pine ball let go at rest near its top and timed 1500 mm down it, with a pine stop block on the floor past its foot",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/inclined-plane.json",
+  "how": "node bin/recipe.mjs inclined-plane --pull  (one run; --sweep --pull for the full check)",
+  "words": "inclined plane incline ramp slope slant sloping board gradient grade skid ramp loading ramp chute ball down a ramp rolling down a slope rolling ball ramp test galileo ramp simple machine mg sin theta friction static friction rolling without slipping pine ramp pine ball pine block stop block chock wedge recipe"
+ },
+ {
+  "name": "recipe: cotton (the material test): a 1 m x 1 m cotton sheet laid flat on a platform scale, weighed for its grams per square metre",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/cotton.json",
+  "how": "node bin/recipe.mjs cotton --pull  (one run; --sweep --pull for the full check)",
+  "words": "cotton cloth fabric textile cotton sheet cotton fabric muslin calico sheeting quilting cotton plain weave woven cotton unbleached cotton gsm g/m2 grams per square metre fabric weight cloth weight basis weight areal density oz per square yard yardage weigh weighing scale material test recipe"
+ },
+ {
+  "name": "recipe: oak, weighed (the oak material test's first leg): a 100 mm oak cube set on a steel scale pan",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/oak.json",
+  "how": "node bin/recipe.mjs oak --pull  (one run; --sweep --pull for the full check)",
+  "words": "oak oak wood Quercus hardwood timber lumber oak block oak cube wood cube wooden block density how heavy is oak weight of oak weigh weighing scale pan mass kilogram litre one litre of oak material test recipe"
+ },
+ {
+  "name": "recipe: compression spring, squashed between two steel platens until its rate reads: a 16 mm coil of 2 mm music wire (steel spring wire), 8 active turns",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/spring.json",
+  "how": "node bin/recipe.mjs spring --pull  (one run; --sweep --pull for the full check)",
+  "words": "compression spring coil spring helical spring helix spring wire spring 16 mm spring small spring spring rate spring constant stiffness squash squashed compress compressed return spring push spring steel wire music wire piano wire spring steel recipe"
+ },
+ {
+  "name": "recipe: wood screw joint, pulled straight out: one #8 x 50 mm wood screw through a 16 mm pine board up into the side grain of a pine 4x4 resting on two steel supports, the board drawn down along the screw's line until the thread strips",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/screw.json",
+  "how": "node bin/recipe.mjs screw --pull  (one run; --sweep --pull for the full check)",
+  "words": "wood screw screw screws screwed screwing screw joint screw holding power screw pull out screw pullout pulled out screw withdrawal withdraw stripped screw strip out stripped thread thread pull-out #8 screw number 8 screw no 8 screw flat head screw countersunk screw wood screw in pine screw in a 4x4 board screwed to a post batten screwed on fixing fastener lead hole pilot hole hanging from a screw board hung under a beam pine wood timber joint recipe recipe"
+ },
+ {
+  "name": "recipe: pulley, four falls: a block and tackle of 10 mm hemp rope over four steel sheaves, two hung under an overhead steel head beam and two on the moving block, lifting the block off the floor 1 m below the head sheaves",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/pulley.json",
+  "how": "node bin/recipe.mjs pulley --pull  (one run; --sweep --pull for the full check)",
+  "words": "pulley pulleys block and tackle tackle hoist hoisting lift lifting rope pulley rope and pulley sheave sheaves falls four falls purchase double purchase luff tackle gun tackle mechanical advantage block hook hemp rope rigging haul hauling rope fall running block standing block head block gantry recipe"
+ },
+ {
+  "name": "recipe: three-legged stool: a pine seat on three round oak legs, each leg's top pegged straight into a blind hole in the seat (the leg is the oak peg), sat on by 100 kg",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/stool.json",
+  "how": "node bin/recipe.mjs stool --pull  (one run; --sweep --pull for the full check)",
+  "words": "stool three legged stool three-legged stool milking stool tripod stool tripod seat sit sitting sat on 100 kg hundred kilo person sitting load legs leg oak legs round legs tenon round tenon socketed leg leg socket peg pegged oak peg blind hole pine seat wooden stool stool legs furniture layer things recipe"
+ },
+ {
+  "name": "recipe: seated teddy (the CONTROL): a hollow cotton velvet bear of seven stitched boxes, sitting on its own bottom on a tilt table, held together by its lockstitch seams only, tilted back until it goes over",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/teddy.json",
+  "how": "node bin/recipe.mjs teddy --pull  (one run; --sweep --pull for the full check)",
+  "words": "teddy teddy bear bear plush plushie soft toy stuffed toy stuffed animal cuddly toy sitting teddy seated bear toy bear velvet cotton velvet seams stitched sewn lockstitch tips over falls over flops back topple topples sit sits up stability tilt recipe"
+ },
+ {
+  "name": "recipe: tree: a 3 m green pine sapling trunk held at its root, swaying in a steady Beaufort 8 wind",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/tree.json",
+  "how": "node bin/recipe.mjs tree --pull  (one run; --sweep --pull for the full check)",
+  "words": "tree trees sapling young tree pine tree young pine trunk tree trunk pole stem living wood green wood fresh cut wood unseasoned wood sway swaying sways bending in the wind wind load windy gale tree in the wind tree bending tree frequency natural frequency wobble cantilever pole in the ground root rooted recipe"
+ },
+ {
+  "name": "recipe: polyester batting, the material test: a 1 m x 1 m sheet laid flat on a steel scale pan, weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/polyester-batting.json",
+  "how": "node bin/recipe.mjs polyester-batting --pull  (one run; --sweep --pull for the full check)",
+  "words": "polyester batting batt batts wadding quilt batting quilt wadding quilt filling quilt middle poly batting polyester wadding fibre batting fiber batting loft sheet of batting stuffing sheet padding sheet craft batting weigh weight how heavy grams per square metre gsm basis weight fabric weight recipe"
+ },
+ {
+  "name": "recipe: plywood (the material test): a 100 mm cube of plywood weighed on a scale pan",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/plywood.json",
+  "how": "node bin/recipe.mjs plywood --pull  (one run; --sweep --pull for the full check)",
+  "words": "plywood ply ply wood ply board plyboard multiply multi-ply veneer board laminated wood laminated board cross-banded board sheet wood wood sheet panel wood panel sheathing subfloor shuttering board birch ply pine ply softwood plywood plywood block plywood cube weigh weight mass how heavy density kilogram gram scale material test recipe"
+ },
+ {
+  "name": "recipe: MDF, the material test: a 100 mm cube of medium density fibreboard set on a steel scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/mdf.json",
+  "how": "node bin/recipe.mjs mdf --pull  (one run; --sweep --pull for the full check)",
+  "words": "MDF medium density fibreboard medium-density fiberboard fiberboard fibreboard fibre board fiber board wood fibre board wood fiber board MDF board MDF sheet MDF block MDF cube engineered wood composite wood sheet goods panel board weigh weighing weight how heavy density scale pan block cube material test recipe"
+ },
+ {
+  "name": "recipe: cardboard (the material test): a 1 m x 1 m sheet of cardboard laid flat on a steel scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/cardboard.json",
+  "how": "node bin/recipe.mjs cardboard --pull  (one run; --sweep --pull for the full check)",
+  "words": "cardboard card board corrugated cardboard corrugated board box board boxboard carton board paperboard kraft board brown board cardboard sheet sheet of cardboard flattened box moving box packing board shipping box board gsm grammage basis weight weigh weighing scale material test recipe"
+ },
+ {
+  "name": "recipe: brick, the material test: a 100 mm cube of fired clay brick set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/brick.json",
+  "how": "node bin/recipe.mjs brick --pull  (one run; --sweep --pull for the full check)",
+  "words": "brick bricks red brick clay brick fired clay brick building brick common brick solid brick masonry brickwork block cube brick cube 100 mm cube weigh weighing weight scale how heavy is a brick heavy density kg per litre mass material test recipe"
+ },
+ {
+  "name": "recipe: granite (the material test): a 100 mm granite cube set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/granite.json",
+  "how": "node bin/recipe.mjs granite --pull  (one run; --sweep --pull for the full check)",
+  "words": "granite granite block granite cube stone rock building stone dimension stone countertop stone worktop slab kerb stone curb stone paving stone setts cobble igneous rock heavy stone weigh weighing weight how heavy density scale pan material test recipe"
+ },
+ {
+  "name": "recipe: fr4 (the material test): a 100 mm cube of FR-4 glass-epoxy laminate set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/fr4.json",
+  "how": "node bin/recipe.mjs fr4 --pull  (one run; --sweep --pull for the full check)",
+  "words": "fr4 FR-4 fr-4 fiberglass board fibreglass board glass epoxy glass-epoxy laminate epoxy glass laminate circuit board material pcb board pcb substrate printed circuit board blank woven glass epoxy sheet insulating board green board electrical laminate cube block weigh weight weighing scale how heavy density material test recipe"
+ },
+ {
+  "name": "recipe: abs plastic (the material test): a 100 mm ABS cube set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/abs-plastic.json",
+  "how": "node bin/recipe.mjs abs-plastic --pull  (one run; --sweep --pull for the full check)",
+  "words": "abs abs plastic ABS acrylonitrile butadiene styrene plastic block plastic cube hard plastic toy brick plastic 3d printing filament plastic printer plastic moulded plastic injection moulded plastic plastic case plastic housing thermoplastic weigh weighing weight scale mass density how heavy is plastic one litre of plastic recipe"
+ },
+ {
+  "name": "recipe: pvc, the material test: a 100 mm cube of rigid PVC set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/pvc.json",
+  "how": "node bin/recipe.mjs pvc --pull  (one run; --sweep --pull for the full check)",
+  "words": "pvc PVC polyvinyl chloride vinyl rigid pvc upvc uPVC unplasticized pvc unplasticised pvc plastic block plastic cube pvc block pvc cube pipe plastic drain pipe plastic weigh weighing weight density how heavy is pvc kilo kilogram scale pan material test recipe"
+ },
+ {
+  "name": "recipe: brass (the material test): a 100 mm brass cube set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/brass.json",
+  "how": "node bin/recipe.mjs brass --pull  (one run; --sweep --pull for the full check)",
+  "words": "brass brass cube brass block brass bar brass stock yellow metal yellow brass cartridge brass 70/30 brass C260 C26000 copper zinc alloy metal cube metal block paperweight doorstop weight dead weight density how heavy is brass mass weigh weighing scale balance pan kilogram material test recipe"
+ },
+ {
+  "name": "recipe: cast iron, the material test: a 100 mm cube of cast iron weighed on a steel scale pan",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/cast-iron.json",
+  "how": "node bin/recipe.mjs cast-iron --pull  (one run; --sweep --pull for the full check)",
+  "words": "cast iron castiron grey iron gray iron grey cast iron iron casting iron block iron cube cast iron weight cast iron density how heavy is cast iron skillet metal pan metal ingot pig iron foundry metal heavy metal block weigh weighing scale mass density material test recipe"
+ },
+ {
+  "name": "recipe: rubber ball dropped 1 m onto concrete: how high it bounces back (the rubber material test)",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/rubber.json",
+  "how": "node bin/recipe.mjs rubber --pull  (one run; --sweep --pull for the full check)",
+  "words": "rubber rubber ball solid rubber ball bouncy ball bounce bounces bouncing rebound rebound height drop dropped drop test ball on concrete ball on the floor coefficient of restitution restitution how high does a ball bounce rubber material test elastic recipe"
+ },
+ {
+  "name": "recipe: HDPE plastic, the material test: a 100 mm cube of high-density polyethylene set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/hdpe-plastic.json",
+  "how": "node bin/recipe.mjs hdpe-plastic --pull  (one run; --sweep --pull for the full check)",
+  "words": "HDPE high density polyethylene high-density polyethylene PE-HD PEHD polyethylene plastic number 2 plastic recycling code 2 plastic block plastic cube cutting board plastic chopping board stock plastic stock plastic billet weigh weighing weight mass density how heavy scale pan material test recipe"
+ },
+ {
+  "name": "recipe: polyethylene film, the material test: a 1 m x 1 m sheet of 100 micron polythene laid flat on a steel weighing pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/polyethylene-film.json",
+  "how": "node bin/recipe.mjs polyethylene-film --pull  (one run; --sweep --pull for the full check)",
+  "words": "polyethylene film polyethylene sheet polythene polythene sheet poly sheeting plastic sheet plastic sheeting plastic film LDPE film low density polyethylene builders plastic dust sheet drop cloth plastic drop sheet vapour barrier damp proof membrane pond liner thin plastic clear plastic sheet tarp liner cling film plastic wrap weigh weight grams per square metre gsm recipe"
+ },
+ {
+  "name": "recipe: cork, the material test: a 100 mm cube of cork set on a scale and weighed (the bend and break half is a shelf GAP: cork has no E and no BREAK row)",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/cork.json",
+  "how": "node bin/recipe.mjs cork --pull  (one run; --sweep --pull for the full check)",
+  "words": "cork cork block cork cube corkwood cork bark cork oak bark Quercus suber wine cork bottle cork stopper bung cork stopper corkboard cork board pinboard notice board cork tile cork sheet cork mat coaster float light wood bark material test weigh weight density how heavy is cork recipe"
+ },
+ {
+  "name": "recipe: ice (the material test): a 100 mm cube of clear ice weighed on a steel scale pan",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/ice.json",
+  "how": "node bin/recipe.mjs ice --pull  (one run; --sweep --pull for the full check)",
+  "words": "ice ice cube ice block block of ice frozen water water ice clear ice ice Ih freezer ice weigh weighing weight mass density how heavy is ice scale kitchen scale pan one litre 1 L material test recipe"
+ },
+ {
+  "name": "recipe: hard maple (the material test): a 100 mm cube of hard maple weighed on a scale pan",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/hard-maple.json",
+  "how": "node bin/recipe.mjs hard-maple --pull  (one run; --sweep --pull for the full check)",
+  "words": "hard maple maple sugar maple rock maple Acer saccharum hardwood maple wood maple block maple cube butcher block cutting board wood chopping block bowling pin wood baseball bat wood maple flooring gym floor workbench top rolling pin wood weigh weight how heavy density mass scale material test recipe"
+ },
+ {
+  "name": "recipe: slate (the material test): a 100 mm slate cube set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/slate.json",
+  "how": "node bin/recipe.mjs slate --pull  (one run; --sweep --pull for the full check)",
+  "words": "slate slate stone slate rock slate tile roof slate roofing slate slate shingle slate slab slate flag flagstone slate floor tile slate hearth writing slate school slate chalk slate blackboard slate billiard slate pool table slate metamorphic rock fine grained rock split stone riven slate grey stone blue slate cube block weigh weight heavy stone density mass material test recipe"
+ },
+ {
+  "name": "recipe: glass cloth (the material test): a 1 m x 1 m sheet of woven glass cloth laid flat on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/glass-cloth.json",
+  "how": "node bin/recipe.mjs glass-cloth --pull  (one run; --sweep --pull for the full check)",
+  "words": "glass cloth glass fabric fiberglass cloth fibreglass cloth fiberglass fabric fibreglass fabric woven glass woven roving E-glass cloth 7628 style 7628 FR4 cloth circuit board cloth boat cloth surfboard cloth layup cloth composite cloth glass weave fabric sheet square metre gsm grams per square metre weigh weight scale recipe"
+ },
+ {
+  "name": "recipe: glass (the material test): a 1 m soda-lime glass bar, 50 x 19 mm, laid flat over two supports 900 mm apart and pushed down at midspan to read its stiffness",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/glass.json",
+  "how": "node bin/recipe.mjs glass --pull  (one run; --sweep --pull for the full check)",
+  "words": "glass sheet glass plate glass float glass window glass soda-lime glass soda lime glass glass bar glass strip glass shelf glass plank pane stiffness Young's modulus modulus of elasticity elastic modulus bend bending bends bent sag sagging deflection deflect flex flexing three point bend 3 point bend material test brittle clear recipe"
+ },
+ {
+  "name": "recipe: coal (the material test): a 100 mm cube of coal weighed on a scale pan",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/coal.json",
+  "how": "node bin/recipe.mjs coal --pull  (one run; --sweep --pull for the full check)",
+  "words": "coal lump of coal coal lump coal cube block of coal bituminous coal black coal hard coal pit coal sea coal fuel coal mineral coal rock coal weigh weight how heavy density kg per litre scale pan material test recipe"
+ },
+ {
+  "name": "recipe: denim (the material test): a 1 m x 1 m sheet of 12 oz denim laid flat on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/denim.json",
+  "how": "node bin/recipe.mjs denim --pull  (one run; --sweep --pull for the full check)",
+  "words": "denim jean jeans blue jeans jean cloth jean fabric dungaree dungarees cotton twill twill weave 12 oz denim heavy denim workwear cloth fabric sheet square of fabric yard of denim weigh weighing gsm grams per square metre fabric weight cloth weight how heavy is denim material test recipe"
+ },
+ {
+  "name": "recipe: canvas (the material test): a 1 m x 1 m sheet of canvas laid flat on a scale pan, weighed against its gsm",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/canvas.json",
+  "how": "node bin/recipe.mjs canvas --pull  (one run; --sweep --pull for the full check)",
+  "words": "canvas cotton canvas duck cotton duck duck cloth sailcloth tarp tarpaulin tent cloth heavy cloth heavy fabric sheet of canvas canvas sheet square metre of canvas gsm grams per square metre fabric weight cloth weight weigh weighing scale material test recipe"
+ },
+ {
+  "name": "recipe: wool felt (the material test): a 1 m x 1 m sheet of wool felt laid flat on a weighing pan, weighed by what it pushes on the pan",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/wool-felt.json",
+  "how": "node bin/recipe.mjs wool-felt --pull  (one run; --sweep --pull for the full check)",
+  "words": "wool felt felt felt sheet pressed felt industrial felt craft felt hobby felt pressed wool wool sheet felted wool merino felt blanket felt pad felt square fabric cloth textile material layer weigh weight how heavy grams per square metre gsm basis weight recipe"
+ },
+ {
+  "name": "recipe: leather (the material test): a 1 m x 1 m sheet of leather laid flat on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/leather.json",
+  "how": "node bin/recipe.mjs leather --pull  (one run; --sweep --pull for the full check)",
+  "words": "leather leather sheet leather hide hide cowhide cow hide skin tanned leather vegetable tanned veg-tan veg tan chrome tanned full grain top grain saddle leather tooling leather 5 oz leather leather panel leather piece leather square weigh weighing weight how heavy is leather grams per square metre gsm material test recipe"
+ },
+ {
+  "name": "recipe: silk (the material test): a 1 m x 1 m sheet of silk laid flat on a weighing pan, weighed for its gsm",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/silk.json",
+  "how": "node bin/recipe.mjs silk --pull  (one run; --sweep --pull for the full check)",
+  "words": "silk silk sheet silk cloth silk fabric habotai habutai china silk pongee lining silk scarf silk square momme silk weight gsm grams per square metre fabric weight cloth weight weigh weighing scale material test recipe"
+ },
+ {
+  "name": "recipe: cotton terry (the material test): a 1 m x 1 m sheet of terry towelling laid flat on a weighing pan, weighed for its gsm",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/cotton-terry.json",
+  "how": "node bin/recipe.mjs cotton-terry --pull  (one run; --sweep --pull for the full check)",
+  "words": "cotton terry terry cloth terrycloth terry towelling toweling towel towelling bath towel hand towel beach towel loop pile looped cotton pile fabric towel fabric washcloth flannel facecloth sheet of towel cloth weigh weight gsm grams per square metre fabric weight material test recipe"
+ },
+ {
+  "name": "recipe: groundwood (the material test): a 1 m x 1 m sheet of groundwood paper laid flat on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/groundwood.json",
+  "how": "node bin/recipe.mjs groundwood --pull  (one run; --sweep --pull for the full check)",
+  "words": "groundwood groundwood paper mechanical pulp paper mechanical paper newsprint newspaper paper newspaper sheet pulp paper wood pulp paper cheap paper uncoated paper sheet of paper paper weight gsm grammage basis weight grams per square metre weigh weighing scale paper material test recipe"
+ },
+ {
+  "name": "recipe: gloss text (the material test): a 1 m x 1 m sheet of 105 gsm coated paper laid flat on a steel weighing pan, weighed by what it pushes",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/gloss-text.json",
+  "how": "node bin/recipe.mjs gloss-text --pull  (one run; --sweep --pull for the full check)",
+  "words": "gloss text glossy paper gloss paper coated paper coated text gloss coated text stock magazine paper brochure paper flyer paper art paper gloss art paper C2S coated two sides 70 lb text 105 gsm 105 g/m2 grammage basis weight paper weight sheet of paper a square metre of paper weigh weighing scale pan how heavy is paper recipe"
+ },
+ {
+  "name": "recipe: gloss cover, the material test: a 1 m x 1 m sheet of 216 gsm gloss cover card laid flat on a steel scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/gloss-cover.json",
+  "how": "node bin/recipe.mjs gloss-cover --pull  (one run; --sweep --pull for the full check)",
+  "words": "gloss cover gloss card cover stock coated cover glossy card glossy cardstock card stock cardstock 80 lb cover 216 gsm 216 g/m2 coated paper magazine cover brochure cover postcard stock paper sheet card sheet weigh weight grammage basis weight gsm paper weight how heavy is paper recipe"
+ },
+ {
+  "name": "recipe: paperback card (the material test): a 1 m x 1 m sheet of 250 gsm paperback cover card laid flat on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/paperback-card.json",
+  "how": "node bin/recipe.mjs paperback-card --pull  (one run; --sweep --pull for the full check)",
+  "words": "paperback card paperback cover card cover stock cover board card stock cardstock card board-weight paper heavy paper softcover cover book cover paperback book cover 250 gsm 250 g/m2 grammage basis weight sheet of card weigh weighing scale pan material test paper card recipe"
+ },
+ {
+  "name": "recipe: playing card stock (the material test): a 1 m x 1 m sheet of playing card stock laid flat on a steel scale pan, weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/playing-card-stock.json",
+  "how": "node bin/recipe.mjs playing-card-stock --pull  (one run; --sweep --pull for the full check)",
+  "words": "playing card stock card stock cardstock card board cardboard paperboard playing card playing cards deck of cards poker card bridge card casino card card blank blank card black core card 310 gsm gsm grammage sheet weight paper weight heavy paper thick paper card sheet material test weigh weighing recipe"
+ },
+ {
+  "name": "recipe: endpaper (the material test): a 1 m x 1 m sheet of endpaper laid flat on a steel scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/endpaper.json",
+  "how": "node bin/recipe.mjs endpaper --pull  (one run; --sweep --pull for the full check)",
+  "words": "endpaper endpapers end paper end papers endsheet end sheet endleaf flyleaf fly leaf pastedown paste-down paste down book lining paper bookbinding paper binding paper book paper hardback lining 140 gsm paper heavy paper sheet of paper paper weight paper weighs grammage gsm basis weight weigh paper recipe"
+ },
+ {
+  "name": "recipe: greyboard (the material test): a 1 m x 1 m sheet of bookbinder's greyboard laid flat on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/greyboard.json",
+  "how": "node bin/recipe.mjs greyboard --pull  (one run; --sweep --pull for the full check)",
+  "words": "greyboard grey board grayboard gray board binder's board binders board book board bookbinding board book cover board pasteboard millboard backing board mounting board stiff board sheet thick cardboard sheet recycled board weigh weighing grammage gsm grams per square metre basis weight sheet weight material test recipe"
+ },
+ {
+  "name": "recipe: mull (the material test): a 1 m x 1 m sheet of bookbinding mull laid flat on a steel scale pan, weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/mull.json",
+  "how": "node bin/recipe.mjs mull --pull  (one run; --sweep --pull for the full check)",
+  "words": "mull super crash scrim bookbinding mull book mull spine lining spine cloth book lining gauze cotton gauze starched gauze open weave cloth binders mull hinge cloth library binding fabric sheet square metre gsm grams per square metre fabric weight weigh weighing scale recipe"
+ },
+ {
+  "name": "recipe: marble (the material test): a 100 mm cube of marble set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/marble.json",
+  "how": "node bin/recipe.mjs marble --pull  (one run; --sweep --pull for the full check)",
+  "words": "marble marble block marble cube marble slab stone natural stone white marble Carrara statuary marble calcite metamorphic limestone countertop stone worktop stone floor tile stone sculpture stone how heavy is marble marble weight marble density stone density weigh weighing scale material test recipe"
+ },
+ {
+  "name": "recipe: cotton velvet, the material test: a 1 m x 1 m sheet laid flat on a scale pan and weighed against its grams per square metre",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/cotton-velvet.json",
+  "how": "node bin/recipe.mjs cotton-velvet --pull  (one run; --sweep --pull for the full check)",
+  "words": "velvet cotton velvet velour plush pile fabric nap cloth textile upholstery fabric curtain fabric drape fabric heavy fabric fabric weight gsm grams per square metre ounces per yard yard of velvet metre of velvet sheet of velvet weigh weighing scale pan fabric scale material test recipe"
+ },
+ {
+  "name": "recipe: wool carpet (the material test): a 1 m x 1 m sheet of wool carpet laid flat on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/wool-carpet.json",
+  "how": "node bin/recipe.mjs wool-carpet --pull  (one run; --sweep --pull for the full check)",
+  "words": "wool carpet carpet rug wool rug woollen carpet broadloom carpet tile floor covering pile carpet cut pile loop pile Axminster Wilton tufted carpet mat floor mat runner rug square heavy carpet carpet weight gsm grams per square metre pile weight weigh weighing scale material test recipe"
+ },
+ {
+  "name": "recipe: lead crystal (the material test): a 100 mm cube of lead crystal set on a steel scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/lead-crystal.json",
+  "how": "node bin/recipe.mjs lead-crystal --pull  (one run; --sweep --pull for the full check)",
+  "words": "lead crystal crystal full lead crystal leaded glass lead glass flint glass cut crystal crystal glass crystal glassware decanter tumbler whisky glass wine glass heavy glass glass cube block weigh weighing weight how heavy density mass scale kilogram litre material test recipe"
+ },
+ {
+  "name": "recipe: ferrite magnet (the material test): a 100 mm cube of hard ferrite set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/ferrite-magnet.json",
+  "how": "node bin/recipe.mjs ferrite-magnet --pull  (one run; --sweep --pull for the full check)",
+  "words": "ferrite magnet ferrite ceramic magnet hard ferrite strontium ferrite barium ferrite fridge magnet material speaker magnet block magnet grey magnet magnet block magnet cube weigh weighing weight how heavy mass density scale material test recipe"
+ },
+ {
+  "name": "recipe: asphalt, weighed: a 100 mm cube of asphalt (blacktop) set on a steel scale pan on the concrete floor",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/asphalt.json",
+  "how": "node bin/recipe.mjs asphalt --pull  (one run; --sweep --pull for the full check)",
+  "words": "asphalt asphalt concrete blacktop tarmac tarmacadam macadam bitumen mix bituminous concrete road surface pavement paving driveway road asphalt cube asphalt block asphalt sample weigh weight weighing how heavy mass density scale material test recipe"
+ },
+ {
+  "name": "recipe: asphalt shingle, the material test: a 1 m x 1 m sheet of asphalt shingle laid flat on a weighing pan, weighed for its gsm",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/asphalt-shingle.json",
+  "how": "node bin/recipe.mjs asphalt-shingle --pull  (one run; --sweep --pull for the full check)",
+  "words": "asphalt shingle shingles roof shingle roofing shingle roofing felt tar shingle composition shingle comp shingle three tab 3-tab shingle architectural shingle laminated shingle roof covering roofing sheet granules bitumen shingle weight per square roof weight how heavy is a shingle gsm grams per square metre weigh weighing scale material test recipe"
+ },
+ {
+  "name": "recipe: aluminium (the material test): a 100 mm aluminium cube set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/aluminium.json",
+  "how": "node bin/recipe.mjs aluminium --pull  (one run; --sweep --pull for the full check)",
+  "words": "aluminium aluminum alu ali metal light metal block cube billet bar stock weight weigh weighing how heavy heaviness density mass kilogram kilo scale balance pan 6061 alloy aluminium cube one litre recipe"
+ },
+ {
+  "name": "recipe: limestone, the material test: a 100 mm limestone cube set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/limestone.json",
+  "how": "node bin/recipe.mjs limestone --pull  (one run; --sweep --pull for the full check)",
+  "words": "limestone lime stone rock calcite calcium carbonate building stone dimension stone ashlar stone block masonry sedimentary rock Portland stone Bath stone Indiana limestone cube block of stone stone cube heavy stone weigh weight weighing scale how heavy is limestone density of limestone material test recipe"
+ },
+ {
+  "name": "recipe: water reed thatch, weighed: one square metre of laid reed coat set flat on a steel scale pan",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/water-reed-thatch.json",
+  "how": "node bin/recipe.mjs water-reed-thatch --pull  (one run; --sweep --pull for the full check)",
+  "words": "water reed thatch thatching thatched roof reed thatch Norfolk reed Phragmites reed bed reeds reed bundles bunch of reed thatch coat roof covering roofing reed weight of thatch thatch per square metre kg per m2 gsm heavy roof recipe"
+ },
+ {
+  "name": "recipe: wrought iron, the material test: a 100 mm cube of wrought iron weighed on a steel scale pan (the bend / break half is NOT built: the shelf has no wrought iron BREAK row and no E)",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/wrought-iron.json",
+  "how": "node bin/recipe.mjs wrought-iron --pull  (one run; --sweep --pull for the full check)",
+  "words": "wrought iron wrought puddled iron puddle iron bar iron blacksmith iron smithy iron forge iron fibrous iron slag iron old iron railing iron gate iron chain iron rivet iron cube iron block iron weight weigh weighing how heavy is iron density of wrought iron mass of iron one litre of iron 100 mm cube metal block material test recipe"
+ },
+ {
+  "name": "recipe: green leaf (the material test): a 1 m x 1 m sheet of fresh green leaf laid flat on a scale pan, weighed against its grams per square metre",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/green-leaf.json",
+  "how": "node bin/recipe.mjs green-leaf --pull  (one run; --sweep --pull for the full check)",
+  "words": "green leaf leaf leaves fresh leaf green leaves foliage lamina leaf blade leaf sheet big leaf banana leaf lily pad leaf weight leaf mass grams per square metre gsm areal density weigh weighing scale pan material test sheet recipe"
+ },
+ {
+  "name": "recipe: green oak (the material test): a rough-sawn green oak beam, 50 x 100 mm on edge, simply supported over 1 m, pushed down at midspan until it snaps",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/green-oak.json",
+  "how": "node bin/recipe.mjs green-oak --pull  (one run; --sweep --pull for the full check)",
+  "words": "green oak wet oak unseasoned oak freshly sawn oak fresh cut oak green timber green wood unseasoned timber wet timber undried wood sappy oak oak beam oak joist oak plank framing oak timber framing beam snap break breaks broken bend bending modulus of rupture MOR strength of green wood three point bend 3 point test material test recipe"
+ },
+ {
+  "name": "recipe: green beech, the material test: a fresh-cut beech beam (40 x 60 mm on edge) over a 1 m span, pushed down at midspan until it snaps",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/green-beech.json",
+  "how": "node bin/recipe.mjs green-beech --pull  (one run; --sweep --pull for the full check)",
+  "words": "green beech beech fresh beech fresh-cut beech freshly felled beech unseasoned beech wet beech green wood green timber green lumber undried beech beech log beech plank beech beam beech board beech stick American beech Fagus grandifolia beechwood hardwood greenwood green woodworking bodging chair bodger breaking strength modulus of rupture MOR bending strength snap snaps snapped break breaks broken bend bends three point bend material test wood test recipe"
+ },
+ {
+  "name": "recipe: green ash (the material test): a fresh-cut ash 2x4 on edge, simply supported over 1 m, pushed down at midspan until it snaps",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/green-ash.json",
+  "how": "node bin/recipe.mjs green-ash --pull  (one run; --sweep --pull for the full check)",
+  "words": "green ash ash wood fresh ash green wood unseasoned ash wet ash freshly cut ash white ash Fraxinus americana ash timber ash lumber ash plank ash board ash 2x4 tool handle wood axe handle hammer handle bent wood bending strength modulus of rupture MOR snap break beam bend three point bend green timber material test recipe"
+ },
+ {
+  "name": "recipe: winding drum: an oak drum on an axle, a rope wound on it lifting a steel weight off the floor, turned by a hand wheel on the same axle, read by the pull on the hand wheel's rope",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/drum.json",
+  "how": "node bin/recipe.mjs drum --pull  (one run; --sweep --pull for the full check)",
+  "words": "winding drum drum winch winch drum windlass wheel and axle hoist hoisting drum rope drum barrel capstan crank winch hand winch well winch bucket winch lifting drum wind up a rope wind a rope lift a load rope on a drum load times radius torque moment turning moment axle oak drum wooden drum rope winder reel recipe"
+ },
+ {
+  "name": "recipe: plank: a 2 m pine plank laid flat across a 1.8 m gap, pushed down at its middle, read for how far it sags",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/plank.json",
+  "how": "node bin/recipe.mjs plank --pull  (one run; --sweep --pull for the full check)",
+  "words": "plank planks board boards pine plank pine board wooden plank wood plank scaffold board walk board walkway plank across a ditch plank bridge gangplank span spanning sag sagging bend bending bendy flex flexing springy deflection stiffness three point bend floorboard shelf board lumber timber pine wood recipe"
+ },
+ {
+  "name": "recipe: box: a nailed pine box, carried by its two end boards, holding a 20 kg steel block on its bottom with every corner closed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/box.json",
+  "how": "node bin/recipe.mjs box --pull  (one run; --sweep --pull for the full check)",
+  "words": "box wooden box wood box pine box nailed box crate wooden crate packing crate storage box toy box tool box apple box chest bin tray carton corner corners butt joint butt-jointed nailed corners box bottom nailed bottom holds weight carry carrying handles pine boards 1x boards nails 8d nail joint recipe recipe"
+ },
+ {
+  "name": "recipe: shelf: a pine 1x10 board on two brackets 600 mm apart, loaded at midspan through its rated load (sag span/600) and on until it snaps",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/shelf.json",
+  "how": "node bin/recipe.mjs shelf --pull  (one run; --sweep --pull for the full check)",
+  "words": "shelf shelves shelving wall shelf bookshelf book shelf bracket shelf shelf on brackets plank on brackets board on brackets shelf board pine shelf 1x10 one by ten shelf sag sagging shelf shelf load rated load how much can a shelf hold shelf capacity books on a shelf snap break pine board recipe"
+ },
+ {
+  "name": "recipe: windlass: a well windlass, a 1 m oak barrel turned by an oak crank wheel, winding a hemp rope that lifts a steel bucket-weight off the floor",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/windlass.json",
+  "how": "node bin/recipe.mjs windlass --pull  (one run; --sweep --pull for the full check)",
+  "words": "windlass well windlass winch hand winch crank winch crank crank handle drum barrel axle wheel and axle wheel-and-axle hoist hoisting lift lifting rope winding wind up well bucket draw water mechanical advantage simple machine capstan (horizontal) roller hemp rope oak barrel recipe"
+ },
+ {
+  "name": "recipe: block and tackle: two double blocks, four sheaves, one hemp rope, a 28 kg steel load hoisted off the floor by a four-fall purchase",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/block-and-tackle.json",
+  "how": "node bin/recipe.mjs block-and-tackle --pull  (one run; --sweep --pull for the full check)",
+  "words": "block and tackle tackle pulley block pulleys double block double purchase four part line four fall tackle sheave sheaves rope hoist hoisting lifting tackle purchase luff tackle gun tackle rigging reeve reeving rove falls hauling part dead end mechanical advantage MA 4 lift heavy load gantry overhead block lower block moving block hook block hemp rope recipe"
+ },
+ {
+  "name": "recipe: chair: a pegged stick chair (pine seat, four oak legs socketed into it, two oak back posts pegged between the seat and a pine crest rail), set level on the concrete floor with a 120 kg steel block on the seat",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/chair.json",
+  "how": "node bin/recipe.mjs chair --pull  (one run; --sweep --pull for the full check)",
+  "words": "chair chairs seat sit sitting sat dining chair kitchen chair side chair stick chair windsor chair pegged chair wooden chair wood chair back backrest back rest crest rail spindle back post leg legs socket socketed leg peg pegged dowel doweled tenon round tenon pine seat oak legs holds a person 120 kg load chair strength furniture recipe"
+ },
+ {
+  "name": "recipe: table: a pine kitchen table (top, four legs, four aprons, glued) standing on the floor with 150 kg of steel spread over its top",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/table.json",
+  "how": "node bin/recipe.mjs table --pull  (one run; --sweep --pull for the full check)",
+  "words": "table tables kitchen table dining table desk worktable work table side table farmhouse table pine table wooden table wood table table top tabletop table legs leg apron aprons skirt rail frame four legs table holding weight table load loaded table heavy load on a table table strength sturdy table furniture recipe"
+ },
+ {
+  "name": "recipe: bench seat: a 1.5 m pine plank seat on four round pine stick legs pegged into its underside, three grown-ups sitting on it",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/bench-seat.json",
+  "how": "node bin/recipe.mjs bench-seat --pull  (one run; --sweep --pull for the full check)",
+  "words": "bench bench seat seat garden bench park bench kitchen bench picnic bench church pew pew form settle long seat plank seat stick bench windsor bench three seater three people sit sitting sat seating seated legs leg tenon socket pegged legs pine bench wooden bench wood seat recipe"
+ },
+ {
+  "name": "recipe: sawhorse: a pine 2x10 top on four round pine legs pegged into blind holes, standing on the concrete floor with a 150 kg steel slab laid on it",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/sawhorse.json",
+  "how": "node bin/recipe.mjs sawhorse --pull  (one run; --sweep --pull for the full check)",
+  "words": "sawhorse saw horse sawhorses sawbuck saw buck trestle trestles horse work horse workhorse buck builder's horse saw bench cutting horse plank stand board stand pine sawhorse wooden sawhorse holds 150 kg load on a sawhorse legs pegged legs dowel legs four legs recipe"
+ },
+ {
+  "name": "recipe: door on hinges: a pine door hung plumb on two butt hinges in an oak wall, carrying its own weight, then pulled down at its latch edge (a child swinging on the open door) until the hinges give",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/door.json",
+  "how": "node bin/recipe.mjs door --pull  (one run; --sweep --pull for the full check)",
+  "words": "door doors door on hinges hinged door hung door hanging a door interior door slab door pine door wooden door swinging door swing on the door hanging on the door door sag sagging door door dropped door pulled off its hinges top hinge pulled out hinge screws pulled out ripped off its hinges door jamb jamb door frame doorframe doorway wall butt hinge hinges latch edge hinge edge holds its weight layer things recipe"
+ },
+ {
+  "name": "recipe: crate, bottom of a stack of three: a nailed pine slat crate with a board lid, carrying the two loaded crates above it",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/crate.json",
+  "how": "node bin/recipe.mjs crate --pull  (one run; --sweep --pull for the full check)",
+  "words": "crate crates wooden crate wood crate slatted crate slat crate pine crate nailed crate fruit crate apple crate produce crate vegetable crate packing crate shipping crate lug box wooden box storage crate stack stacked stacking stack of crates crate stack three high loaded crate full crate end board side slat bottom slat lid nails nailed recipe"
+ },
+ {
+  "name": "recipe: hammer: a 16 oz claw hammer, steel head and oak handle, laid on a scale pan and weighed (the swing that drives a nail cannot be built on today's shelf; see untested)",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/hammer.json",
+  "how": "node bin/recipe.mjs hammer --pull  (one run; --sweep --pull for the full check)",
+  "words": "hammer hammers claw hammer nail hammer carpenter's hammer framing hammer 16 oz hammer sixteen ounce hammer hammer head hammer handle oak handle wooden handle steel head striking tool hit a nail drive a nail knock in a nail bang hammering tool weight how heavy is a hammer recipe"
+ },
+ {
+  "name": "recipe: saw (panel saw): a steel blade and an oak handle, laid flat on a scale pan and weighed. NOT the cutting test: cutting pine at a rate cannot be expressed on the shelf today (see untested)",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/saw.json",
+  "how": "node bin/recipe.mjs saw --pull  (one run; --sweep --pull for the full check)",
+  "words": "saw hand saw handsaw panel saw crosscut saw rip saw wood saw carpenter's saw carpentry saw blade saw handle toothed blade teeth kerf cut cutting sawing steel blade oak handle woodworking tool hand tool joinery recipe"
+ },
+ {
+  "name": "recipe: cart, parked loaded: a pine-bed hand cart on two pine wheels pegged on oak dowel axles, its handle end on a pegged prop leg, a 35 kg steel load set on its bed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/cart.json",
+  "how": "node bin/recipe.mjs cart --pull  (one run; --sweep --pull for the full check)",
+  "words": "cart hand cart handcart pushcart push cart barrow two-wheeled cart two wheel cart dray trolley wagon market cart garden cart wheels wheel axle dowel axle bed load loaded cart carrying cart parked cart prop leg pine cart wooden cart recipe"
+ },
+ {
+  "name": "recipe: hand crank winch: a pine drum on a 500 mm crank circle, on one axle in two bearings, winding a 13 mm hemp rope that lifts an 80 mm steel block off the floor",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/winch.json",
+  "how": "node bin/recipe.mjs winch --pull  (one run; --sweep --pull for the full check)",
+  "words": "winch hand winch hand crank winch crank winch slug winch hand-cranked winch drum winch rope winch hoist hand hoist crank handle crank drum and crank wheel and axle windlass capstan lifting winch hauling winch wind up wind in reel in rope drum barrel pull rope lift weight mechanical advantage ratchet winch pawl recipe"
+ },
+ {
+  "name": "recipe: see-saw: a 3 m oak plank on a steel fulcrum, a 25 kg steel weight 1 m out on one side, pushed down 1.4 m out on the other until the weight rises",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/see-saw.json",
+  "how": "node bin/recipe.mjs see-saw --pull  (one run; --sweep --pull for the full check)",
+  "words": "see-saw seesaw see saw teeter-totter teeter totter teeterboard teeter board tilt board playground see-saw balance plank balance board lever fulcrum pivot moments taking moments balancing moments law of the lever first class lever oak plank child on a see-saw weight and effort recipe"
+ },
+ {
+  "name": "recipe: pillow, weighed: a 50 x 70 cm bed pillow (two cotton panels with a block of polyester fibrefill between them), set on a scale pan and weighed",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/pillow.json",
+  "how": "node bin/recipe.mjs pillow --pull  (one run; --sweep --pull for the full check)",
+  "words": "pillow pillows bed pillow sleeping pillow head pillow cushion bolster pillowcase pillow case pillow slip pillow cover fibrefill fiberfill fibre fill fiber fill polyester fill stuffing stuffed cotton cover ticking soft squishy squash plump fluffy loft layered layers weigh weighed weight how heavy is a pillow scale pan recipe"
+ },
+ {
+  "name": "recipe: fence post in a gale: a pine 4x4 fence post standing 2 m out of its concrete footing, swaying in steady Beaufort 8 wind (the rails are left off: the sway test holds one beam, see untested)",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/fence.json",
+  "how": "node bin/recipe.mjs fence --pull  (one run; --sweep --pull for the full check)",
+  "words": "fence fence post fencepost post picket fence garden fence boundary fence wooden fence timber fence rail fence post and rail 4x4 four by four pine post fence in wind wind load gale storm sway swaying wobble wobbly fence post footing post in concrete cantilever stands in wind recipe"
+ },
+ {
+  "name": "recipe: chest with lid: a glued pine blanket chest, its lid on two butt hinges, holding 30 kg inside, standing on its own four walls",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/chest.json",
+  "how": "node bin/recipe.mjs chest --pull  (one run; --sweep --pull for the full check)",
+  "words": "chest chests blanket chest toy chest toy box storage chest hope chest trunk coffer kist ottoman box with lid lidded box hinged lid lid hinge storage box wooden chest pine chest boarded chest six board chest hold weight holds 30 kg contents load bottom glued bottom carcass recipe"
+ },
+ {
+  "name": "recipe: barrel head board: the centre board of a 0.9 m oak barrel's bottom head, across its croze span, carrying the water's share of a full barrel (a bend at the water's load, nothing breaks)",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/barrel.json",
+  "how": "node bin/recipe.mjs barrel --pull  (one run; --sweep --pull for the full check)",
+  "words": "barrel head barrel head board barrel bottom head board heading cooperage cooper croze croze span oak head board oak board water load water weight hydrostatic pressure full barrel bottom bend sag deflection stiffness three point bend recipe"
+ },
+ {
+  "name": "recipe: bag, a canvas tote's handle: one canvas strap stitched across its end to the bag's front panel with T-24 thread, the panel held below as the 10 kg of shopping would hold it, the strap pulled up until the seam lets go",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/bag.json",
+  "how": "node bin/recipe.mjs bag --pull  (one run; --sweep --pull for the full check)",
+  "words": "bag tote tote bag canvas bag shopping bag carrier bag carry bag book bag market bag grocery bag tote handle bag handle strap handle strap seam handle stitching handle tore off handle ripped off bag broke bag strap came off sewn sewing stitch stitched seam lockstitch thread canvas duck cloth carry 10 kg carrying weight load on a handle recipe"
+ },
+ {
+  "name": "recipe: hammock (one tree line, holding a person): a 13 mm hemp hammock line, tied with a bowline under a steel hammock-stand beam, takes a grown person's whole weight as a screw jack lowers an 80 kg steel block onto its bottom bowline",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/hammock.json",
+  "how": "node bin/recipe.mjs hammock --pull  (one run; --sweep --pull for the full check)",
+  "words": "hammock hammocks canvas hammock rope hammock hemp hammock hammock rope hammock line hammock suspension suspension line tree line tree rope hanging bed sling bed swing bed camp hammock garden hammock porch hammock hammock stand hang a hammock hanging angle thirty degrees bowline knot rope stretch rope holds a person holds my weight dead weight hang test recipe"
+ },
+ {
+  "name": "recipe: shelf unit: a 1.8 m pine bookcase, five shelves on screwed cleats, standing on the floor with a row of books on a shelf",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/shelf-unit.json",
+  "how": "node bin/recipe.mjs shelf-unit --pull  (one run; --sweep --pull for the full check)",
+  "words": "shelf unit shelving unit bookcase book case bookshelf bookshelves shelves shelf rack shelving storage shelves standing shelf etagere display shelf pine bookcase wooden shelves cleat cleats shelf cleat screwed shelf books on a shelf layer things recipe"
+ },
+ {
+  "name": "recipe: log: a cut green pine log, sawn square, 1 m long, let go on still water to see how deep it floats",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/log.json",
+  "how": "node bin/recipe.mjs log --pull  (one run; --sweep --pull for the full check)",
+  "words": "log logs cut log sawn log squared log hewn log timber baulk balk cant beam log float floating log floats driftwood raft log green wood green pine fresh cut pine wet wood unseasoned wood lumber log in water buoyancy draft draught waterline how deep it floats recipe"
+ },
+ {
+  "name": "recipe: sapling: a young green pine stem, 1.5 m, rooted at one end, bending in a steady gale and ringing back about its bent line",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/sapling.json",
+  "how": "node bin/recipe.mjs sapling --pull  (one run; --sweep --pull for the full check)",
+  "words": "sapling young tree seedling whip sapling tree stem trunk little tree pine sapling green pine fresh wood living wood bend bends bending sway swaying swing springs back spring back wind gale storm windy tree in the wind cantilever recipe"
+ },
+ {
+  "name": "recipe: hemp rope, the material test: a 13 mm hemp rope laid flat on a steel table, its tail in a bolted steel jaw, its head pulled by a testing machine until a weld in the 1 m gauge parts",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/hemp-rope.json",
+  "how": "node bin/recipe.mjs hemp-rope --pull  (one run; --sweep --pull for the full check)",
+  "words": "hemp rope rope hemp cord cordage line natural fibre rope natural fiber rope three strand rope laid rope twisted rope hawser lanyard tow rope 13 mm rope half inch rope rope strength breaking strength breaking load minimum breaking load MBL tensile test pull test rope snaps rope breaks rope parts rope stretch stretching elongation material test recipe"
+ },
+ {
+  "name": "recipe: nail let go, then the bare boards grip: a steel slab on a 6 mm pine plate, held a hair off a pine board by one 8d nail, pulled sideways until the nail is out",
+  "kind": "recipe (a build saved as steps, replayed through the physics)",
+  "file": "lib/recipes/nail-pulled-slide.json",
+  "how": "node bin/recipe.mjs nail-pulled-slide --pull  (one run; --sweep --pull for the full check)",
+  "words": "nail let go nail pulled out sideways then slides friction after release grip after release stick slip slab on plate plate on board nailed plate guard nail guard bare boards recipe"
+ },
+ {
+  "name": "the recipe runner: replay any recipe through the physics, PASS or FAIL against its answer key",
+  "kind": "tool (recipes)",
+  "file": "bin/recipe.mjs",
+  "how": "node bin/recipe.mjs --list; node bin/recipe.mjs glue --pull; node bin/recipe.mjs glue --sweep --pull",
+  "words": "recipe recipes replay rerun run build saved steps library joint test answer key verdict sweep"
+ },
+ {
+  "name": "the recipe library: 100 saved builds (joints, materials, furniture, machines) and their format",
+  "kind": "library (recipes)",
+  "file": "lib/recipes/README.md",
+  "how": "read lib/recipes/README.md and FORMAT.md; node bin/recipe.mjs --list",
+  "words": "recipe recipes library cookbook builds format saved index"
+ },
+ {
+  "name": "the math library engine: laws written as plain JSON formulas, run deterministically",
+  "kind": "tool (math library)",
+  "file": "lib/mathlib/engine.mjs",
+  "how": "node lib/mathlib/engine.mjs steel-ball-cooling ./out; import { run } from './lib/mathlib/engine.mjs'; lib/mathlib/FORMAT.md",
+  "words": "math maths mathematics formula formulas equation equations law laws ode differential model simulate engine library expression parser"
+ },
+ {
+  "name": "Newton's law of cooling: a 50 mm steel ball cooling in still air (the math library's example)",
+  "kind": "math entry (example)",
+  "file": "lib/mathlib/entries/systems/steel-ball-cooling.json",
+  "how": "node lib/stock/control/mathlib-test.mjs (against the exact answer)",
+  "words": "cooling cool cools heat temperature newton ball steel air convection lumped exponential decay thermal"
+ },
+ {
+  "name": "the dresser: a word -> the nearest finished studio material and its colour; the sourced drawing log",
+  "kind": "tool (dresser)",
+  "file": "bin/dresser.mjs",
+  "how": "node bin/dresser.mjs material oak; node bin/dresser.mjs page buttons --fetch (lib/dresser/README.md)",
+  "words": "dresser dress dressing material materials nearest colour color made of what drawing drawn draw log source reference wikipedia costume clothes outfit look"
+ },
+ {
+  "name": "the practical effects method book: 29 old film tricks done in the studio (reverse footage, miniatures, cloud tank, glass matte...)",
+  "kind": "book (practical effects)",
+  "file": "effects/BOOK.md",
+  "how": "read effects/BOOK.md, pick a method in effects/methods/, follow its Directions; every effect leaves a receipt (effects/RECEIPT.md)",
+  "words": "effect effects special practical trick film camera illusion vfx method methods book receipt"
+ },
+ {
+  "name": "Animatronics and puppetry (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/animatronics-puppetry.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "and animatronics cable marionettes puppetry puppets rigs rod servo effect trick"
+ },
+ {
+  "name": "Bigatures (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/bigatures.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "bigatures effect trick"
+ },
+ {
+  "name": "Claymation (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/claymation.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "claymation effect trick"
+ },
+ {
+  "name": "Cloud tank (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/cloud-tank.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "cloud clouds inkwell salt tank the trumbull water effect trick"
+ },
+ {
+  "name": "Crumble (blocks blown apart) (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/crumble.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "apart block blocks blow blown break collapse crumble explosion explosive knock effect trick"
+ },
+ {
+  "name": "Dry-for-wet (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/dry-for-wet.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "dry for wet effect trick"
+ },
+ {
+  "name": "Matte painting on glass (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/glass-matte.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "dawn glass matte painting process shot effect trick"
+ },
+ {
+  "name": "Hanging miniatures (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/hanging-miniatures.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "hanging miniatures effect trick"
+ },
+ {
+  "name": "Haze and light beams (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/haze-light-beams.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "and atmos beams filled god haze light rays shafts smoke stage effect trick"
+ },
+ {
+  "name": "Kitbashing (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/kitbashing.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "kitbashing effect trick"
+ },
+ {
+  "name": "Melt (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/melt.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "heat lamp lapse melt meltdown time wax effect trick"
+ },
+ {
+  "name": "Miniatures and forced perspective (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/miniatures-forced-perspective.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "and false forced miniatures models perspective scale effect trick"
+ },
+ {
+  "name": "Multiplane camera (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/multiplane-camera.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "camera multiplane effect trick"
+ },
+ {
+  "name": "Oil and dye light shows (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/oil-dye-light-show.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "and dye light oil shows effect trick"
+ },
+ {
+  "name": "Pepper's ghost (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/peppers-ghost.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "peppers-ghost pepper effect trick"
+ },
+ {
+  "name": "Pinscreen (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/pinscreen.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "pinscreen effect trick"
+ },
+ {
+  "name": "Practical lens flares (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/practical-lens-flares.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "flares lens practical effect trick"
+ },
+ {
+  "name": "Pyro with miniatures (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/pyro-miniatures.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "burn fire miniature miniatures model pyro scaled with effect trick"
+ },
+ {
+  "name": "Rain and snow machines (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/rain-snow-machines.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "and bars blankets drop machines rain snow towers effect trick"
+ },
+ {
+  "name": "Rear and front projection (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/rear-front-projection.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "and back front process projection rear shot transparency effect trick"
+ },
+ {
+  "name": "Reverse footage (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/reverse-footage.md",
+  "how": "read it and follow its Directions (tested)",
+  "words": "action backwards footage motion reverse run effect trick"
+ },
+ {
+  "name": "Rotating rooms (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/rotating-room.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "rooms rotating effect trick"
+ },
+ {
+  "name": "Schufftan mirror (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/schufftan-mirror.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "mirror process schufftan shot the effect trick"
+ },
+ {
+  "name": "Silhouette puppets (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/silhouette-puppets.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "puppets silhouette effect trick"
+ },
+ {
+  "name": "Slit-scan (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/slit-scan.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "effect photography scan slit stargate streak strip the effect trick"
+ },
+ {
+  "name": "Starfield on black velvet (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/starfield-velvet.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "black starfield velvet effect trick"
+ },
+ {
+  "name": "Stop motion and go-motion (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/stop-motion-go-motion.md",
+  "how": "read it and follow its Directions (stop trick tested)",
+  "words": "and frame motion replacement splice stop substitution trick effect trick"
+ },
+ {
+  "name": "Sugar glass and squibs (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/sugar-glass-squibs.md",
+  "how": "read it and follow its Directions (not tested yet)",
+  "words": "and breakaway breakaways bullet candy glass here hidden hits only pushes squibs sugar effect trick"
+ },
+ {
+  "name": "Vortex rings (practical effect)",
+  "kind": "effects method",
+  "file": "effects/methods/vortex-rings.md",
+  "how": "read it and follow its Directions (see its test status)",
+  "words": "rings vortex effect trick"
+ },
+ {
+  "name": "the Studio 56 rules (rule of three, the four forms, know what you have, duck it, clay is the control...)",
+  "kind": "rules page",
+  "file": "rules/STUDIO-56-RULES.md",
+  "how": "read it",
+  "words": "rules rule studio method checker three duck clay control forms workshop look"
+ },
+ {
+  "name": "the pieces sheet: every shipped piece, by what it is for",
+  "kind": "rules page",
+  "file": "rules/PIECES-SHEET.md",
+  "how": "read it",
+  "words": "pieces piece sheet list inventory shelf tools index"
+ },
+ {
+  "name": "the gaps list: things asked for that the shelf does not have yet",
+  "kind": "rules page",
+  "file": "rules/GAPS.md",
+  "how": "read it",
+  "words": "gap gaps missing wanted todo lack log"
+ },
+ {
+  "name": "the one box: type a thing, the shelf answers (parts list, the build, a 3D preview, the receipt)",
+  "kind": "tool (the one box)",
+  "file": "onebox/build.py",
+  "how": "python3 onebox/server.py -> http://127.0.0.1:8756/ ; or python3 onebox/build.py \"rustic chair\"",
+  "words": "box one-box ask build make page server search answer preview receipt"
+ }
+]

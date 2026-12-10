@@ -1,0 +1,240 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "hand crank winch: a pine drum on a 500 mm crank circle, on one axle in two bearings, winding a 13 mm hemp rope that lifts an 80 mm steel block off the floor",
+  "words": "winch hand winch hand crank winch crank winch slug winch hand-cranked winch drum winch rope winch hoist hand hoist crank handle crank drum and crank wheel and axle windlass capstan lifting winch hauling winch wind up wind in reel in rope drum barrel pull rope lift weight mechanical advantage ratchet winch pawl",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A hand crank winch as the shelf can build it today. An 80 mm pine drum, 120 mm long, is glued end-on to a 500 mm pine disc, 20 mm thick. The disc stands for the crank: its rim is the circle the crank handle sweeps, 250 mm out from the axle. Drum and disc turn together on one axle along z, in the windlass kind's two shaft stubs and bench posts, with no friction. A 13 mm hemp rope is wound on the drum's -x side and goes down to an 80 mm steel block resting on the concrete floor. A second rope is wound the other way on the crank circle's +x side and goes down to a pull ring. A testing machine draws the ring down at a steady speed, which is a hand pushing the crank along its circle. The block lifts off the floor, and the hauling rope's pull is read when the block has risen 30 mm. There is NO ratchet: the shelf has no ratchet wheel or pawl. The 'holds' half of the job is not tested (see untested).",
+  "size": {
+    "m": [
+      0.5,
+      0.5,
+      0.14
+    ],
+    "is": "OURS",
+    "src": "the crank circle 500 mm across (the asked real size 0.5 m), the drum and crank 140 mm along the axle; the kind's bearing posts not counted"
+  },
+  "mass": {
+    "kg": 2.587,
+    "is": "OURS",
+    "src": "the turning parts from materials.mjs pine 571 kg/m3: crank disc pi x 0.25^2 x 0.020 x 571 = 2.242 kg, drum pi x 0.04^2 x 0.120 x 571 = 0.344 kg. The 4.019 kg steel block is the load, not the winch"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT: no run was possible from this seat. Set on the safe side (the sweep's 4800 and 9600 Hz runs are the ones at or above it). The checker's --sweep sets the real value; if 4800 does not hold, the VERDICT line says so"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 48,
+      "is": "OURS",
+      "src": "twice the default. A light pull ring between a stiff rope and the cell is the 'light body between stiff holds' trap (FORMAT.md). The checker should compare 24 / 48 / 96 passes"
+    }
+  },
+  "parts": [
+    {
+      "name": "drum",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "z",
+      "grain": "z",
+      "why": "the winch's barrel, turned from pine with the grain along the axle; the load rope winds on it",
+      "size": {
+        "mm": [
+          80,
+          80,
+          120
+        ],
+        "is": "OURS",
+        "src": "an 80 mm drum, 120 mm long: small hand winches carry 60-100 mm drums (RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          800,
+          -60
+        ],
+        "is": "OURS",
+        "src": "axle 800 mm above the floor; drum from z -120 to 0"
+      }
+    },
+    {
+      "name": "crank wheel",
+      "material": "pine",
+      "shape": "rod",
+      "axis": "z",
+      "grain": "x",
+      "why": "THE CRANK, as the shelf can make it: a disc whose rim is the circle the crank handle sweeps, 250 mm from the axle. A hand on a crank pushes along that circle; here a rope wound on the rim does the same push along the same line. A real crank is an arm with a handle, not a disc (see untested)",
+      "size": {
+        "mm": [
+          500,
+          500,
+          20
+        ],
+        "is": "OURS",
+        "src": "crank radius 250 mm (the 0.5 m real size), 20 mm pine board"
+      },
+      "at": {
+        "mm": [
+          0,
+          800,
+          10
+        ],
+        "is": "OURS",
+        "src": "on the axle, its face against the drum's +z end (z 0 to 20)"
+      }
+    },
+    {
+      "name": "weight",
+      "material": "steel",
+      "shape": "box",
+      "why": "the load: a steel block resting on the floor, under the drum's rope",
+      "size": {
+        "mm": [
+          80,
+          80,
+          80
+        ],
+        "is": "OURS",
+        "src": "7850 x 0.08^3 = 4.0192 kg"
+      },
+      "at": {
+        "mm": [
+          -46.5,
+          40,
+          -60
+        ],
+        "is": "OURS",
+        "src": "resting on the floor. x = -(drum radius 40 + rope radius 6.5), straight under the load rope's centre line on the -x side. z = the drum's middle. Clear of the crank disc (z -100..-20 vs 0..20)"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "drum glued to the crank",
+      "between": [
+        "drum",
+        "crank wheel"
+      ],
+      "at": {
+        "mm": [
+          0,
+          800,
+          0
+        ],
+        "is": "OURS",
+        "src": "the drum's +z end on the crank disc's -z face"
+      },
+      "normal": "+z",
+      "along": "+x",
+      "face": {
+        "mm": [
+          70.9,
+          70.9
+        ],
+        "is": "OURS",
+        "src": "the square with the area of the drum's 80 mm end (pi x 40^2 = 5027 mm2)"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS",
+        "src": "half the 20 mm disc, under the cap (the thinner part's thickness across the line)"
+      }
+    }
+  ],
+  "test": {
+    "kind": "windlass",
+    "drum": "drum",
+    "wheel": "crank wheel",
+    "weight": "weight",
+    "loadSide": "-x",
+    "rope": {
+      "material": "hemp rope",
+      "d": {
+        "mm": 13,
+        "is": "OURS",
+        "src": "a diameter in the FAO hemp table (breaking.mjs hemp rope (13mm): 73.4 MPa x 132.7 mm2 = 9.74 kN, far over the 39 N load)"
+      }
+    },
+    "ringY": {
+      "mm": 350,
+      "is": "OURS",
+      "src": "200 mm under the crank disc's bottom (550). A 30 mm lift draws the ring down 30 x 256.5 / 46.5 = 165 mm, to y ~185, still off the floor"
+    },
+    "shaft": {
+      "mm": 20,
+      "is": "OURS",
+      "src": "20 mm steel stubs; shear 0.6 fu A is ~75 kN against a ~50 N bearing load"
+    },
+    "speed": {
+      "mm/s": 50,
+      "is": "OURS",
+      "src": "the ring drawn at 50 mm/s, so the block rises at about 9 mm/s: a slow, steady crank"
+    },
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "cell": {
+      "N/mm": 1000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell; softer than the 10 kN/mm pull recipes because the load is ~7 N"
+    },
+    "until": {
+      "s": 6,
+      "is": "OURS",
+      "src": "the 165 mm of ring travel at 50 mm/s is 3.3 s after the slack is taken up, with room"
+    },
+    "rise": {
+      "mm": 30,
+      "is": "OURS",
+      "src": "the block 30 mm off the floor"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, by hand from statics and shelf densities",
+    "key": {
+      "N": 7.148,
+      "is": "SOURCED",
+      "src": "Balance of moments about the axle (wheel and axle, frictionless, quasi-static): F = W x rd / rw. W = 7850 kg/m3 (materials.mjs steel) x 0.08^3 m3 x 9.81 = 4.0192 x 9.81 = 39.428 N. The rope pulls along its centre line, so rd = 40 + 6.5 = 46.5 mm and rw = 250 + 6.5 = 256.5 mm. F = 39.428 x 46.5 / 256.5 = 7.148 N (mechanical advantage 5.516). The half-rope on both radii is the convention the windlass reference's own key needs: 4.0192 kg x 9.81 x 36.5 / 206.5 = 6.9692 N, its printed key"
+    },
+    "how": "the hauling rope's tension (mean of 20 ms) when the block has risen 30 mm off the floor, with the crosshead and the ring's weight agreeing within 2%",
+    "tolerance": {
+      "share": 0.03,
+      "is": "OURS",
+      "src": "the windlass reference spreads 0.14%; 3% leaves room for the drum and crank's spin-up and stays under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "The key is statics, but it shares three things with the sim. (1) The steel density that sets the block's weight. (2) The rule that the rope runs on its centre line (radius + d/2), which the rope piece also uses. (3) Frictionless bearings, the same frictionless bearings the kind builds. So this checks that the drum, crank, glue, rope and bearings REPLAY the moment balance at every step and rate. It does not check that a real winch needs only 7.15 N: a real one also loses to bearing friction and rope stiffness."
+  },
+  "untested": [
+    "THE HOLD. The ask was 'lifts and holds', and a winch holds with a ratchet wheel and a pawl. The shelf has no ratchet, pawl, tooth or one-way joint, so nothing here holds the load when the hand lets go. In this run the testing machine holds the rope. If the crosshead stopped pulling, the block would drop and spin the crank backwards. A ratchet joint kind (tooth bending, pawl pin shear, one-way) is a GAP. I did not put a toothless 'ratchet wheel' on the axle to make the parts list look complete.",
+    "the crank as an ARM: the crank is a 500 mm disc with a rope on its rim. That is the same push along the same circle, but it is not an arm with a handle. The arm bending, the handle's pin, and a hand pushing at an angle to the circle (a real hand never pushes exactly along it) are not built",
+    "bearing friction: the windlass kind's bearings are frictionless, so a real winch needs more than 7.15 N",
+    "rope stiffness over an 80 mm drum (bending a 13 mm hemp rope round it costs force) and rope stretch: the rope piece is inextensible and limp",
+    "rope LAYERS: one layer only; a full drum winds on a bigger radius and the effort grows",
+    "the rope's anchor on the drum (a knot or a clamp) is not a body; the rope piece ties it",
+    "the glue: the drum's END grain glued to the disc's face. Real end-grain glue joints are weak. Here the line carries only ~1.8 N m and is not driven to fail. A real winch keys its drum to the shaft",
+    "the bearing posts, base plate and their bolts to a wall or a trailer: built by the kind as standing bench posts, not as the winch's own frame",
+    "dropping the load, shock loads, overload to the rope's break (9.74 kN): not run"
+  ]
+}

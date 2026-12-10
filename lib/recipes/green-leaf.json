@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "green leaf (the material test): a 1 m x 1 m sheet of fresh green leaf laid flat on a scale pan, weighed against its grams per square metre",
+  "words": "green leaf leaf leaves fresh leaf green leaves foliage lamina leaf blade leaf sheet big leaf banana leaf lily pad leaf weight leaf mass grams per square metre gsm areal density weigh weighing scale pan material test sheet",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "One square metre of fresh green leaf, 0.3 mm thick, lies flat on a steel scale pan. The pan stands on the concrete floor and is the bench; nothing else touches the leaf. Nothing holds the leaf down. Nothing pushes or pulls it. It settles under gravity, and the pan, a load cell read every substep, weighs it. The answer is the shelf's grams per square metre times one square metre. This tests only that the material weighs what its row says. The drape and the tear asked for in the brief cannot be built on today's shelf. The notes and 'untested' say why.",
+  "size": {
+    "m": [
+      1,
+      0.0003,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m from the brief. The 0.3 mm thickness is a GUESS for a fresh leaf blade (most are 0.1-0.5 mm, RECALLED). A fabric part's weight does not use the thickness."
+  },
+  "mass": {
+    "kg": 0.16,
+    "is": "SOURCED",
+    "src": "materials.mjs 'green leaf' fabric row, 160 g/m2 (as printed in 'The shelf today'), x 1.0 m2"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT yet found by this recipe's own sweep. Taken from the weigh kind's known minimum (FORMAT.md trap: a cube on a pan rattles at 600-1200 Hz; weigh-pine-cube holds at 2400). The first --sweep --pull must confirm it or raise it."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default. There are no joints in this recipe."
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan, a load cell standing on the floor. It is 100 mm wider than the leaf on every side, so no edge of the leaf hangs over and two flush faces never meet (FORMAT.md trap: equal widths, flush).",
+      "size": {
+        "mm": [
+          1200,
+          40,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          20,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), top at 40 mm"
+      }
+    },
+    {
+      "name": "green leaf sheet",
+      "material": "green leaf",
+      "shape": "box",
+      "why": "the material under test: one square metre of fresh leaf, laid flat. Its weight is the shelf's g/m2 x its face (1000 x 1000 mm).",
+      "size": {
+        "mm": [
+          1000,
+          0.3,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m (the brief). 0.3 mm thick is a GUESS for a leaf blade (0.1-0.5 mm, RECALLED); the weight does not read it."
+      },
+      "at": {
+        "mm": [
+          0,
+          40.15,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face on the pan top (40 mm): touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "green leaf sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the sheet has settled on the pan (it starts touching, at rest)"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s, the same window weigh-pine-cube uses"
+    },
+    "until": {
+      "s": 1,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row alone",
+    "key": {
+      "g": 160,
+      "is": "SOURCED",
+      "src": "materials.mjs 'green leaf' fabric row, 160 g/m2 (from 'The shelf today'; I copied the row and did not re-read its own source), x the sheet's face 1.000 m x 1.000 m = 160.0 g"
+    },
+    "how": "the leaf settles flat on the pan. Once nothing moves faster than the settle limit, the pan's mean push over the last 0.2 s, divided by g, is the leaf's mass. Only the leaf touches the pan, and nothing else holds the leaf.",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% cap. weigh-pine-cube read 0.000%; 2% allows for a thin sheet's contact jitter."
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs a fabric part as its g/m2 x its face, from the same materials.mjs row the key reads. So this checks that the pan, the settle and the read give back that row (no lost or extra push, no sinking, nothing else holding the leaf). It does not check that 160 g/m2 is what a real leaf weighs."
+  },
+  "untested": [
+    "THE DRAPE (asked for in the brief: hung from a real rod, it drapes under 9.81 without a pin): NOT BUILT. A part is ONE rigid box, and the shelf has no flexible-sheet body and no drape test kind. 'hang' is a rope beam along y with a dead weight, not a sheet over a rod. A rigid 1 m box balanced on a rod would see-saw or fall off; it would never drape. Writing that run would fake a drape. GAP: a cloth sheet body (a grid of pieces, or a cloth solver) and a drape kind that reads the drape coefficient or the hang profile.",
+    "THE TEAR (asked for in the brief: pulled, it tears at its sourced strength): NOT BUILT. The shelf has NO BREAK row for green leaf: no tensile strength, tear strength or fracture toughness. The only way a fabric part breaks today is a stitch (that tests the thread) or a glue line (wood only). A pull on the sheet in a jaw would read the jaw slipping or nothing breaking, not a leaf tearing. I will not invent a strength to pass. GAP: a sourced row for fresh leaf lamina (tensile strength along and across the veins, and/or work of fracture from a tear or punch test; Onoda et al. 2011, 'Global patterns of leaf mechanical properties', Ecology Letters, is where I would start, RECALLED, not read), plus a way for a fabric part to tear.",
+    "the 160 g/m2 itself: real fresh leaves range widely (thin herb leaves well under 100 g/m2 fresh, thick evergreen leaves several hundred, RECALLED). This recipe weighs the shelf row, not a real leaf.",
+    "wilting and drying: a leaf loses most of its fresh mass as it dries; the row is fresh and does not change with time",
+    "a real 1 m x 1 m leaf: very few exist (giant water lily, banana and some palm blades come near, RECALLED). This is a test square of the material, not a leaf shape.",
+    "the sheet's bending: as one rigid box it stays perfectly flat on the pan; a real leaf curls and lies on its veins"
+  ]
+}

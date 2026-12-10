@@ -1,0 +1,716 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "table: a pine kitchen table (top, four legs, four aprons, glued) standing on the floor with 150 kg of steel spread over its top",
+  "words": "table tables kitchen table dining table desk worktable work table side table farmhouse table pine table wooden table wood table table top tabletop table legs leg apron aprons skirt rail frame four legs table holding weight table load loaded table heavy load on a table table strength sturdy table furniture",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.75,
+      0.6
+    ],
+    "is": "OURS",
+    "src": "1000 mm long, 750 mm to the top face, 600 mm deep: a small kitchen table (750 mm is the usual table height, RECALLED)"
+  },
+  "mass": {
+    "kg": 14.788,
+    "is": "SOURCED",
+    "src": "the table alone, without the test weight: sum of the parts' boxes x pine 571 kg/m3 (shelf, materials.mjs): top 8.565 + legs 4 x 0.8383 + long aprons 2 x 0.92296 + short aprons 2 x 0.51184 = 14.7878 kg"
+  },
+  "says": "A small pine table (built on the kept glue and stool recipes) stands on the concrete floor with nothing else holding it. Its top (1000 x 25 x 600 mm, grain along its length) rests on the end grain of four 45 x 45 mm legs, 725 mm long. Four aprons (20 x 90 mm boards, set on edge) run round the outside of the legs just under the top: each is PVA-glued face to face onto the two legs it crosses (a 44 x 90 mm glue patch on each leg) and PVA-glued along its top edge to the underside of the top. That makes the whole table one piece by its joints. The corners of the apron frame are left 1 mm open (the long aprons stop 1 mm short of the short ones) so no two apron edges sit flush. A 150.72 kg steel plate (800 x 48 x 500 mm, low and wide) is set flat on the top: 150 kg spread over most of it. The sit test reads each leg's push on the floor: the four must carry the whole table and weight, no glue line may break, no leg may move 1 mm, the top must stay level within 1 deg, and no leg may crush or buckle.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT SWEPT: the builder wrote this recipe without a runner in this seat. 9600 Hz is borrowed from the pegged stool's minimum (FORMAT.md, tip of a pegged stool) as a starting point. The step sweep (run.mjs --sweep --pull) must find the real coarsest step that lands on the key, and this line must be rewritten with it before the recipe is kept"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor, at the legs' feet"
+    },
+    "jointIters": {
+      "count": 48,
+      "is": "GUESS",
+      "src": "twice breaking.mjs's 24: twelve glue welds tie 0.5-0.9 kg aprons and legs to an 8.6 kg top under a 150.7 kg plate (FORMAT.md trap: light bodies between stiff holds read soft). Not yet shown converged: compare 48 against 96 passes in the sweep"
+    }
+  },
+  "parts": [
+    {
+      "name": "top",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the table top: one pine panel, grain along its length, resting on the four legs' end grain and glued to the aprons' top edges",
+      "size": {
+        "mm": [
+          1000,
+          25,
+          600
+        ],
+        "is": "OURS",
+        "src": "a 1 in (25 mm) pine top, 1000 x 600 mm"
+      },
+      "at": {
+        "mm": [
+          0,
+          737.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "its underside at 725 mm, on the legs' tops; its top face at 750 mm"
+      }
+    },
+    {
+      "name": "leg front left",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "a square pine leg, grain up its length, foot on the floor, top touching the top's underside",
+      "size": {
+        "mm": [
+          45,
+          725,
+          45
+        ],
+        "is": "OURS",
+        "src": "45 mm square (a dressed 2x2 is 38 mm, RECALLED; a table leg is usually heavier), 725 mm to the top's underside"
+      },
+      "at": {
+        "mm": [
+          -427.5,
+          362.5,
+          227.5
+        ],
+        "is": "OURS",
+        "src": "outer faces at x -450, z +250: 50 mm in from the top's edges, inside the aprons"
+      }
+    },
+    {
+      "name": "leg front right",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "as leg front left",
+      "size": {
+        "mm": [
+          45,
+          725,
+          45
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          427.5,
+          362.5,
+          227.5
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "leg back left",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "as leg front left",
+      "size": {
+        "mm": [
+          45,
+          725,
+          45
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -427.5,
+          362.5,
+          -227.5
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "leg back right",
+      "material": "pine",
+      "shape": "box",
+      "grain": "y",
+      "why": "as leg front left",
+      "size": {
+        "mm": [
+          45,
+          725,
+          45
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          427.5,
+          362.5,
+          -227.5
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "apron front",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a long apron: a 20 x 90 mm board on edge, glued onto the outer (+z) faces of the two front legs and along its top edge to the top",
+      "size": {
+        "mm": [
+          898,
+          90,
+          20
+        ],
+        "is": "OURS",
+        "src": "898 long: it stops 1 mm short of each leg's outer face, so its end never sits flush against the short apron's edge (FORMAT.md trap: flush equal faces)"
+      },
+      "at": {
+        "mm": [
+          0,
+          680,
+          260
+        ],
+        "is": "OURS",
+        "src": "z 250-270 (its inner face on the legs' outer faces), y 635-725 (its top edge on the top's underside)"
+      }
+    },
+    {
+      "name": "apron back",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "as apron front, on the back legs' outer (-z) faces",
+      "size": {
+        "mm": [
+          898,
+          90,
+          20
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          680,
+          -260
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "apron left",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "a short apron: a 20 x 90 mm board on edge, glued onto the outer (-x) faces of the two left legs and along its top edge to the top",
+      "size": {
+        "mm": [
+          20,
+          90,
+          498
+        ],
+        "is": "OURS",
+        "src": "498 long: 1 mm short of each leg's outer face, and 1 mm clear of the long aprons' ends (x 449 vs 450)"
+      },
+      "at": {
+        "mm": [
+          -460,
+          680,
+          0
+        ],
+        "is": "OURS",
+        "src": "x -470 to -450 (its inner face on the legs' outer faces), y 635-725"
+      }
+    },
+    {
+      "name": "apron right",
+      "material": "pine",
+      "shape": "box",
+      "grain": "z",
+      "why": "as apron left, on the right legs' outer (+x) faces",
+      "size": {
+        "mm": [
+          20,
+          90,
+          498
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          460,
+          680,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "steel weight",
+      "material": "steel",
+      "shape": "box",
+      "why": "the load: 150.72 kg of steel as one low, wide plate laid flat on the top, so the 150 kg is spread over 800 x 500 mm of it (a tall narrow weight rocks: FORMAT.md trap). It is not glued or held: it rests",
+      "size": {
+        "mm": [
+          800,
+          48,
+          500
+        ],
+        "is": "OURS",
+        "src": "7850 kg/m3 (shelf steel) x 0.8 x 0.048 x 0.5 m = 150.72 kg: the 150 kg asked for, rounded up to a whole millimetre of plate"
+      },
+      "at": {
+        "mm": [
+          0,
+          774,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the top's face at 750 mm, centred; its long edges over the long aprons' inner faces (z +-250)"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "front left leg to front apron",
+      "between": [
+        "leg front left",
+        "apron front"
+      ],
+      "at": {
+        "mm": [
+          -427,
+          680,
+          250
+        ],
+        "is": "OURS",
+        "src": "the patch where the apron crosses the leg: x -449 to -405, y 635 to 725"
+      },
+      "normal": "+z",
+      "along": "+y",
+      "face": {
+        "mm": [
+          90,
+          44
+        ],
+        "is": "OURS",
+        "src": "the apron's 90 mm height by the 44 mm of leg face it covers"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS",
+        "src": "half the apron's 20 mm across the line (the cap is the thinner part's thickness, 20)"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "front right leg to front apron",
+      "between": [
+        "leg front right",
+        "apron front"
+      ],
+      "at": {
+        "mm": [
+          427,
+          680,
+          250
+        ],
+        "is": "OURS"
+      },
+      "normal": "+z",
+      "along": "+y",
+      "face": {
+        "mm": [
+          90,
+          44
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "back left leg to back apron",
+      "between": [
+        "leg back left",
+        "apron back"
+      ],
+      "at": {
+        "mm": [
+          -427,
+          680,
+          -250
+        ],
+        "is": "OURS"
+      },
+      "normal": "-z",
+      "along": "+y",
+      "face": {
+        "mm": [
+          90,
+          44
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "back right leg to back apron",
+      "between": [
+        "leg back right",
+        "apron back"
+      ],
+      "at": {
+        "mm": [
+          427,
+          680,
+          -250
+        ],
+        "is": "OURS"
+      },
+      "normal": "-z",
+      "along": "+y",
+      "face": {
+        "mm": [
+          90,
+          44
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "front left leg to left apron",
+      "between": [
+        "leg front left",
+        "apron left"
+      ],
+      "at": {
+        "mm": [
+          -450,
+          680,
+          227
+        ],
+        "is": "OURS",
+        "src": "z 205 to 249, y 635 to 725"
+      },
+      "normal": "-x",
+      "along": "+y",
+      "face": {
+        "mm": [
+          90,
+          44
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "back left leg to left apron",
+      "between": [
+        "leg back left",
+        "apron left"
+      ],
+      "at": {
+        "mm": [
+          -450,
+          680,
+          -227
+        ],
+        "is": "OURS"
+      },
+      "normal": "-x",
+      "along": "+y",
+      "face": {
+        "mm": [
+          90,
+          44
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "front right leg to right apron",
+      "between": [
+        "leg front right",
+        "apron right"
+      ],
+      "at": {
+        "mm": [
+          450,
+          680,
+          227
+        ],
+        "is": "OURS"
+      },
+      "normal": "+x",
+      "along": "+y",
+      "face": {
+        "mm": [
+          90,
+          44
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "back right leg to right apron",
+      "between": [
+        "leg back right",
+        "apron right"
+      ],
+      "at": {
+        "mm": [
+          450,
+          680,
+          -227
+        ],
+        "is": "OURS"
+      },
+      "normal": "+x",
+      "along": "+y",
+      "face": {
+        "mm": [
+          90,
+          44
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "front apron to top",
+      "between": [
+        "apron front",
+        "top"
+      ],
+      "at": {
+        "mm": [
+          0,
+          725,
+          260
+        ],
+        "is": "OURS",
+        "src": "the apron's whole top edge"
+      },
+      "normal": "+y",
+      "along": "+x",
+      "face": {
+        "mm": [
+          898,
+          20
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS",
+        "src": "under the top's 25 mm across the line (the cap)"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "back apron to top",
+      "between": [
+        "apron back",
+        "top"
+      ],
+      "at": {
+        "mm": [
+          0,
+          725,
+          -260
+        ],
+        "is": "OURS"
+      },
+      "normal": "+y",
+      "along": "+x",
+      "face": {
+        "mm": [
+          898,
+          20
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "left apron to top",
+      "between": [
+        "apron left",
+        "top"
+      ],
+      "at": {
+        "mm": [
+          -460,
+          725,
+          0
+        ],
+        "is": "OURS"
+      },
+      "normal": "+y",
+      "along": "+z",
+      "face": {
+        "mm": [
+          498,
+          20
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "name": "right apron to top",
+      "between": [
+        "apron right",
+        "top"
+      ],
+      "at": {
+        "mm": [
+          460,
+          725,
+          0
+        ],
+        "is": "OURS"
+      },
+      "normal": "+y",
+      "along": "+z",
+      "face": {
+        "mm": [
+          498,
+          20
+        ],
+        "is": "OURS"
+      },
+      "stiffLength": {
+        "mm": 10,
+        "is": "OURS"
+      }
+    }
+  ],
+  "test": {
+    "kind": "sit",
+    "weight": "steel weight",
+    "seat": "top",
+    "legs": [
+      "leg front left",
+      "leg front right",
+      "leg back left",
+      "leg back right"
+    ],
+    "build": [
+      "top",
+      "leg front left",
+      "leg front right",
+      "leg back left",
+      "leg back right",
+      "apron front",
+      "apron back",
+      "apron left",
+      "apron right"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle of a 165 kg stack"
+    },
+    "hold": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "the read is the last 0.2 s of the hold"
+    }
+  },
+  "answer": {
+    "written": "Dec 2026, the builder (team table), BEFORE any run of this recipe, by hand from the shelf densities",
+    "key": {
+      "N": 405.91,
+      "is": "SOURCED",
+      "src": "statics: the whole build's weight over four legs. Table 14.7878 kg (pine 571 kg/m3, materials.mjs: top 1.0 x 0.025 x 0.6 = 0.015 m3 -> 8.565 kg; legs 4 x 0.045 x 0.045 x 0.725 = 4 x 0.001468125 m3 -> 3.3532 kg; long aprons 2 x 0.898 x 0.09 x 0.02 -> 1.8459 kg; short aprons 2 x 0.498 x 0.09 x 0.02 -> 1.0237 kg) + steel plate 0.8 x 0.048 x 0.5 = 0.0192 m3 x 7850 (materials.mjs) = 150.72 kg; total 165.5078 kg x 9.81 = 1623.63 N; / 4 = 405.91 N a leg"
+    },
+    "how": "the mean push of the four legs on the floor over the last 0.2 s of the hold, with the event: the legs carry the whole table and weight within 2%, no glue line breaks, no leg moves 1 mm, the top stays level within 1 deg, the plate pushes on the top within 10% of its weight, and every leg stays under its crushing (fc 49 MPa x 2025 mm2 = 99.2 kN) and its Euler load (unbraced, K = 2: pi^2 x 12.3 GPa x 341,719 mm4 / (1450 mm)^2 = 19.7 kN), both about 50 to 240 times the 406 N it carries",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "the sit event's own 2% sum rule; under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the key is forced by the event (FORMAT.md, sit): if the four legs carry the whole build, their mean IS its weight over four, and the engine weighs the parts by the same shelf densities the key uses. What this test really checks is that NOTHING ELSE holds the table, no glue line lets go under 150 kg, nothing slides, sinks or buckles, and the top stays level. How the four legs share is statically indeterminate on a rigid floor: only the mean is keyed"
+  },
+  "untested": [
+    "the top BENDING: the top, legs and aprons are rigid boxes, not beam chains, so the top's sag and the aprons' sag are not in the run. By hand (not the engine): each long apron carrying half the plate (739 N) spread over the 810 mm between legs: M = wL/8 = 74.8 N m, Z = 20 x 90^2 / 6 = 27,000 mm3, stress 2.8 MPa against pine's MOR 88.3 (32x margin), sag 5wL^3/384EI = 0.34 mm. Not tested here",
+    "racking: a push sideways on the top (someone leaning on the table) loads the glued leg-to-apron corners in bending; no sideways load is applied, so the frame's stiffness and the glue lines' peel under racking are not tested",
+    "cross-grain glue: every leg-to-apron patch and the short aprons to the top glue grain across grain; a real one of these can crack as the wood swells and shrinks with the seasons (moisture is not modelled)",
+    "the legs' feet on concrete: their end grain crushing (0.2 MPa against fc 49) and the top's underside crushing over the legs (0.2 MPa against fc90 5.4) are far from failure and not read",
+    "a load not spread: 150 kg on one corner or one person standing on the middle of the top (a point load bends the top); only the spread plate is tested",
+    "impact: the plate is set down at rest, never dropped",
+    "knots, splits, moisture: clear-wood numbers only"
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "shelf: a pine 1x10 board on two brackets 600 mm apart, loaded at midspan through its rated load (sag span/600) and on until it snaps",
+  "words": "shelf shelves shelving wall shelf bookshelf book shelf bracket shelf shelf on brackets plank on brackets board on brackets shelf board pine shelf 1x10 one by ten shelf sag sagging shelf shelf load rated load how much can a shelf hold shelf capacity books on a shelf snap break pine board",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A dressed pine 1x10 shelf board (800 x 19 x 235 mm, lying flat) rests on the top edges of two brackets 600 mm apart, with 100 mm of overhang past each one, and nothing else holds it. The brackets are the bending rig's two supports, each standing on its own steel block on the concrete floor. One is a 4 mm steel knife, the bracket's top edge. The other is a free steel rocker link, the second bracket's top edge, which lets the board's end slide as it bends the way a real board slides on a bracket arm. A testing machine's crosshead pushes down on the middle of the board's top face at 10 mm/s. On the way it passes the shelf's rated load, 360 N. That is the point load that sags the board span/600, the woodworkers' shelf rule, and it is equal in sag to 576 N (58.7 kg) of books spread along the span. The sag there is read and keyed. The push goes on until the board snaps, and the peak is keyed, so the margin over the rating is a measured failure, not an assumption. The board is cut into 12 pieces welded by pine's own E and section (breaking.mjs beamRigid), as in the kept pine-beam recipe.",
+  "size": {
+    "m": [
+      0.8,
+      0.019,
+      0.235
+    ],
+    "is": "SOURCED",
+    "src": "a dressed 1x10: 3/4 x 9-1/4 in = 19 x 235 mm (American Softwood Lumber Standard PS 20 dressed size, RECALLED); 800 mm long is OURS"
+  },
+  "mass": {
+    "kg": 2.0396,
+    "is": "SOURCED",
+    "src": "materials.mjs pine 571 kg/m3 x 0.8 x 0.019 x 0.235 m3 = 2.0396 kg (the shelf board alone; the brackets are bench parts and weigh nothing in the sim)"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "minSubstepHz": {
+      "Hz": 19200,
+      "is": "GUESS",
+      "src": "NOT swept for this recipe (the builder could not run the sweep in this seat). Taken from the two nearest swept builds. First, pine-beam.json: a 10-piece welded pine chain agrees with PL^3/48EI only at 19,200 Hz or finer. Second, the checker's sweep of the builder's twin shelf (12 pieces, 19 mm pine, 600 mm span): 19,200 Hz holds, 9,600 passes at +0.611%, 4,800 is +28% soft. Relabel from this recipe's own sweep, and drop it to 9,600 if that holds."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "left bracket block",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the left bracket's body, standing on the floor. A real steel bracket is screwed to a wall, which the shelf cannot build (the screw kind joins two woods; there are no wall anchors). So the bracket stands on the floor here and its top edge carries the board exactly where a bracket arm would",
+      "size": {
+        "mm": [
+          40,
+          100,
+          260
+        ],
+        "is": "OURS",
+        "src": "260 deep, wider than the 235 mm board (FORMAT trap: two faces exactly as wide as each other are a degenerate contact)"
+      },
+      "at": {
+        "mm": [
+          -300,
+          50,
+          0
+        ],
+        "is": "OURS",
+        "src": "under the left support line, x = -300"
+      }
+    },
+    {
+      "name": "left bracket knife",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the left bracket arm's top edge: a 4 mm steel knife standing on the left bracket block. The board tilts over it and friction keeps it from sliding (the PIN end)",
+      "size": {
+        "mm": [
+          4,
+          10,
+          260
+        ],
+        "is": "OURS",
+        "src": "narrow so the span stays 600 mm as the board tilts (pine-beam.json: a 20 mm flat top moved the contact to its inner edge)"
+      },
+      "at": {
+        "mm": [
+          -300,
+          105,
+          0
+        ],
+        "is": "OURS",
+        "src": "top at 110 mm, centred under the middle of the board's second piece (-400 + 1.5 x 66.667 = -300)"
+      }
+    },
+    {
+      "name": "right bracket block",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the right bracket's body, standing on the floor (as the left one)",
+      "size": {
+        "mm": [
+          40,
+          50,
+          260
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          300,
+          25,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "right bracket rocker",
+      "material": "steel",
+      "shape": "box",
+      "why": "the right bracket arm's top edge as a FREE steel rocker link standing on the right bracket block. It tilts as the board's end draws in while it bends, as a board slides a little on a real bracket arm. Nothing holds it except friction at its two ends and the load. Two fixed edges would grip the board by friction and arch it (pine-beam.json: +6% strength, +7% stiffness)",
+      "size": {
+        "mm": [
+          4,
+          60,
+          260
+        ],
+        "is": "OURS",
+        "src": "4 mm thick so the span stays 600 mm; 60 mm tall so it tilts little (pine-beam.json, Dec 2: a 30 mm link tilted twice as far and sank past the 0.5 mm rule)"
+      },
+      "at": {
+        "mm": [
+          300,
+          80,
+          0
+        ],
+        "is": "OURS",
+        "src": "top at 110 mm, level with the knife, under the middle of the board's eleventh piece (-400 + 10.5 x 66.667 = 300)"
+      }
+    },
+    {
+      "name": "pine shelf board",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "beam": {
+        "segments": {
+          "count": 12,
+          "is": "OURS",
+          "src": "66.667 mm pieces: an even count puts a weld at midspan (where the moment peaks), and both supports fall under piece MIDDLES (a support under a weld catches two pieces' corners: pine-beam.json, Dec 2)"
+        },
+        "along": "x",
+        "readSagAt": {
+          "N": [
+            360
+          ],
+          "is": "OURS",
+          "src": "the shelf's rated load (see answer.checks)"
+        }
+      },
+      "size": {
+        "mm": [
+          800,
+          19,
+          235
+        ],
+        "is": "SOURCED",
+        "src": "a dressed 1x10, 19 x 235 mm (PS 20 dressed size, RECALLED); 800 mm long, OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          119.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying flat on the knife and the rocker (tops at 110 mm): bottom 110, centre 119.5"
+      }
+    }
+  ],
+  "joints": [],
+  "load": {
+    "kind": "push",
+    "on": "pine shelf board",
+    "toward": "-y",
+    "at": {
+      "mm": [
+        0,
+        9.5,
+        0
+      ],
+      "is": "OURS",
+      "src": "the middle of the board's top face, at midspan, on the centre line of its depth"
+    },
+    "speed": {
+      "mm/s": 10,
+      "is": "OURS",
+      "src": "a static test: it snaps at about 23 mm, about 2.3 s; the board's first mode is about 111 Hz ((pi / 2L^2) sqrt(EI / m'), m' = 2.55 kg/m), far faster"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS",
+      "src": "after the settle"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell (as pine-beam.json)"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "the testing machine stands on the floor and pushes the shelf down between its brackets: its frame pulls back on its own base, on the floor, not on the brackets",
+    "until": {
+      "s": 4,
+      "is": "OURS",
+      "src": "the snap at about 2.6 s, with room"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, by hand from the shelf rows printed in 'The shelf today' (pine: materials.mjs 571 kg/m3, E 12.3 GPa; BREAK pine ft 88.3 MPa)",
+    "load": {
+      "N": 8316.6,
+      "is": "SOURCED",
+      "src": "Statics of a simply supported board with the shelf's own rows. Z = b h^2 / 6 = 0.235 x 0.019^2 / 6 = 1.41392e-5 m3, and MOR Z = 88.3e6 x 1.41392e-5 = 1248.49 N m (BREAK pine ft 88.3 MPa). Less the board's own weight moment at midspan: w = 571 x 0.019 x 0.235 x 9.81 = 25.011 N/m, wL^2/8 - w a^2/2 = 1.1255 - 0.1251 = 1.0004 N m (a = 100 mm overhang). Then P = 4 (1248.49 - 1.00) / 0.6 = 8316.6 N on the crosshead when the midspan weld snaps in tension. Without the self-weight term it would be 8323.3 N, +0.08%."
+    },
+    "how": "the board bends evenly, passes its rated 360 N at about 0.98 mm of sag (span/612), and goes on bending to about 23 mm (span/26). It snaps across the grain at midspan when the bottom fibre stress reaches pine's modulus of rupture. The peak on the crosshead is the key; peak over rated load is the margin, about 23x",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "end.beam.sagAt.360N_mm",
+        "key": {
+          "mm": 0.98053,
+          "is": "SOURCED",
+          "src": "d = P L^3 / 48 E I from the shelf rows. I = b h^3 / 12 = 0.235 x 0.019^3 / 12 = 1.34322e-7 m4, E 12.3 GPa (materials.mjs pine), so EI = 1652.16 N m2. Then d = 360 x 0.6^3 / (48 x 1652.16) = 77.76 / 79303.8 = 9.8053e-4 m. The RATED LOAD 360 N is OURS: rounded down from the point load that sags the board span/600 (1.000 mm needs 367.15 N). Span/600 is the woodworkers' shelf rule (the Sagulator's 0.02 in per foot, RECALLED). A uniform book load W gives the same sag at W = 1.6 P = 576 N (5WL^3/384EI = PL^3/48EI)."
+        },
+        "tolerance": {
+          "share": 0.05,
+          "is": "OURS"
+        },
+        "converges": "as pine-beam.json: the welded chain alone reads about -1.2% of PL^3/48EI at 19,200 Hz and finer, and the welds' s/EI hinges add about +2.5%. A near-0% read is those two cancelling, not proof the board is exact"
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the board's welds are made from the same E, I and MOR the keys use (breaking.mjs beamRigid), so both keys check that 12 welded pieces on a knife and a free rocker REPRODUCE beam theory at every step and frame rate (the cut, the solver, the supports, nothing else carrying the load). They do not check that pine's numbers are right. Its one independent part is the self-weight correction (statics) and the place the snap happens (at the midspan weld, where the moment peaks)"
+  },
+  "untested": [
+    "THE BRACKETS AND THEIR SCREWS, the way real shelves usually fail: a steel bracket's top screw pulling out of the wall under the arm's moment, or a plug pulling out of plaster. The brackets here are rigid edges standing on the floor because the shelf has no steel-to-wall fastener. A pine cleat screwed (#8, the screw kind) into a standing pine stud bench part IS buildable and would test the top screw. It is a different and harder recipe, and the next job",
+    "the books: a real load is spread along the span. A midspan point load is used and its equal-sag uniform load (1.6 x) is stated, not tested",
+    "creep: months of books add roughly a half to a full elastic sag again (RECALLED); a minutes-long test does not see it",
+    "the board's species: the shelf's pine row (E 12.3 GPa, MOR 88.3 MPa) is a stiff southern-pine-like row. Store 'pine shelving' (white pine, SPF) is about 8.5-9 GPa (Wood Handbook table 5-3a, RECALLED) and would sag about 1.4 mm at 360 N, over span/600. A softer pine row is a shelf gap",
+    "crushing of the board under the 4 mm bracket edges (about 4.4 MPa at the snap against fc90 5.4) and under the crosshead point: not modelled",
+    "plate action across the 235 mm depth, and twisting from an off-centre load: the board is a 1D chain of pieces loaded on its centre line",
+    "the depth (z) direction: held only by contact friction on the two edges",
+    "knots, grain slope and moisture: a real board is weaker and scatters (both keys are clear wood); shear along the grain (about 1.4 MPa at the snap against 28.8) is not reached and is not its own crack"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "brass (the material test): a 100 mm brass cube set on a scale pan and weighed",
+  "words": "brass brass cube brass block brass bar brass stock yellow metal yellow brass cartridge brass 70/30 brass C260 C26000 copper zinc alloy metal cube metal block paperweight doorstop weight dead weight density how heavy is brass mass weigh weighing scale balance pan kilogram material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the layer's test piece: a 100 mm cube, one litre"
+  },
+  "mass": {
+    "kg": 8.53,
+    "is": "SOURCED",
+    "src": "materials.mjs brass density 8530 kg/m3 x 0.001 m3 (the shelf row; cartridge brass C26000 is listed at 8.53 g/cm3 in the copper alloy tables, RECALLED, not re-read)"
+  },
+  "says": "A solid brass cube, 100 mm on every side (one litre, about 8.5 kg: a hefty paperweight), is set flat on the pan of a scale. The pan is a steel block standing on the concrete floor; it is the shop's load cell and feels every push on it, every substep. Nothing else touches the cube and nothing joins it to anything. Once it has settled and stopped moving, the scale reads the mean push over a short window and divides by g. A real brass cube on a real scale reads its density x one litre.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate; twice weigh's known minimum"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT YET FOUND BY THIS RECIPE'S OWN SWEEP (the builder could not run it). Taken from the weigh kind's documented minimum (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; 2400 Hz is weigh's minimum). A brass cube is 15x heavier than the pine reference, so the checker must sweep 600-9600 Hz and either confirm 2400 or raise it. Relabel OURS with the sweep that found it."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale: a steel pan standing on the floor, the load cell that feels every push. 200 mm wide, twice the cube, so the cube's faces never sit flush edge to edge with it (FORMAT.md trap: two faces exactly as wide as each other make a degenerate contact)",
+      "size": {
+        "mm": [
+          200,
+          40,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          20,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at 40 mm"
+      }
+    },
+    {
+      "name": "brass cube",
+      "material": "brass",
+      "shape": "box",
+      "why": "the material under test: one litre of brass. Brass has no grain (a cast and rolled alloy), so none is given",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the layer's 100 mm cube, one litre"
+      },
+      "at": {
+        "mm": [
+          0,
+          90,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face on the pan's top (y 40): touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "brass cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the cube has come to rest on the pan (it starts touching, at rest)"
+    },
+    "window": {
+      "s": 0.25,
+      "is": "OURS",
+      "src": "the mean push over a quarter second, as a real scale averages"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room for the settle limit to be met and the window read"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (brass material test), BEFORE any run of this recipe, from the shelf's materials row",
+    "key": {
+      "g": 8530,
+      "is": "SOURCED",
+      "src": "m = rho V = 8530 kg/m3 (materials.mjs brass, the shelf row printed at this run's start) x (0.100 m)^3 = 8.530 kg = 8530 g"
+    },
+    "how": "the mean push of the cube on the pan over the window, divided by g, once nothing moves faster than the settle limit and nothing but the cube touches the pan",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "a weighing should be tight; the pine cube reference read 0.000%. Well under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the same materials.mjs density (8530 kg/m3) the key uses, so this checks that the scale reads what sits on it (the pan, the settle, nothing else holding or pushing the cube) at every frame rate and step, NOT that brass really weighs 8530 kg/m3. The density row's own truth rests on its source in materials.mjs (it matches cartridge brass C26000 as I recall it; other brasses differ, see untested)."
+  },
+  "untested": [
+    "BENDING (the 1 m beam): the layer asks for it, but this recipe does not do it. FORMAT.md says the bend kind reads E from the material's BREAK row, and breaking.mjs has NO brass row today (the shelf lists brass E 110 GPa only in materials.mjs). Whether bend would take materials.mjs's E without a BREAK row I do not know; I have not faked it. GAP: a bend recipe for brass waits for a brass BREAK row (or for someone to confirm bend reads materials.mjs E), keyed PL^3/48EI with E 110 GPa",
+    "YIELD / BREAKING: no brass BREAK row means no yield strength and no ultimate on the shelf, so the break kind (full plastic hinge 4 Fy Zp / L) cannot be keyed. Brass yield runs from roughly 100 MPa annealed to over 400 MPa hard-drawn depending on temper (RECALLED, not a number for the shelf); a row must name its alloy AND temper with a source. Not invented here",
+    "which brass: materials.mjs says 'brass' with no alloy. 8530 kg/m3 is cartridge (70/30) brass as I recall it; free-cutting brass C36000 is about 8500 and naval brass about 8410 (RECALLED): up to 1.4% lighter. A real cube of another brass would read low by that much",
+    "compression, hardness, machining, corrosion, heat (brass grows about 19-20 um/m per K, RECALLED) and magnetism (none): not tested",
+    "the cube is ideal: no casting pores, no lead inclusions, sharp edges. A real bar-stock cube has chamfers that lose a few grams"
+  ]
+}

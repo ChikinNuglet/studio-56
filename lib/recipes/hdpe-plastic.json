@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "HDPE plastic, the material test: a 100 mm cube of high-density polyethylene set on a scale pan and weighed",
+  "words": "HDPE high density polyethylene high-density polyethylene PE-HD PEHD polyethylene plastic number 2 plastic recycling code 2 plastic block plastic cube cutting board plastic chopping board stock plastic stock plastic billet weigh weighing weight mass density how heavy scale pan material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the brief: a 0.1 m cube (the 1 m beam half is NOT built: see untested)"
+  },
+  "mass": {
+    "kg": 0.96,
+    "is": "SOURCED",
+    "src": "rho x V = 960 kg/m3 (materials.mjs 'HDPE plastic', the shelf row) x 0.001 m3"
+  },
+  "says": "A 100 mm cube of HDPE plastic (cut from block stock, like a thick cutting board) is set flat on a steel scale pan, the pan a bench block standing on the concrete floor. Nothing else touches it. After it settles, the pan's load cell is read every substep over a window, and the mean push over g is its mass. Only the weighing half of the material test is built: the shelf has no stiffness or breaking row for HDPE, so the beam half (bend by E, break at MOR) cannot be keyed and is not faked.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate; one step above weigh's known minimum"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "weigh's minimum from the pine cube reference (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it). NOT yet swept for this recipe by me: the sweep (run.mjs --sweep --pull) must confirm it holds, or raise it"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a steel plate standing on the concrete floor, read as a load cell every substep by the weigh kind. Twice as wide as the cube each way so no two faces are flush edge to edge (FORMAT.md trap: same-width flush faces make a degenerate contact)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "HDPE cube",
+      "material": "HDPE plastic",
+      "shape": "box",
+      "why": "the thing weighed: a 100 mm cube of HDPE, resting on its face in the middle of the pan, touching it at step 0 (no drop, no bounce)",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the brief: a 100 mm cube (1 L)"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face on the pan top (y 20), centred on the pan"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "HDPE cube"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle: the cube starts resting, so 1 s is ample"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over half a second of every substep"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run of this recipe, from the shelf's density row and the cube's size",
+    "key": {
+      "g": 960,
+      "is": "SOURCED",
+      "src": "m = rho x V = 960 kg/m3 (materials.mjs 'HDPE plastic', the shelf row today) x (0.100 m)^3 = 0.960 kg = 960 g. Plausibility, not used for the key: real HDPE runs about 0.94-0.97 g/cm3 (RECALLED), and 960 sits inside it"
+    },
+    "how": "the cube rests on the pan, nothing else touches the pan or the cube; the mean of the pan's push over the window, divided by g, is 960 g",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "a weighing of one resting block; the pine cube and clay ball references read 0.000%. Well under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the same materials.mjs density (960 kg/m3) the key uses, and divides by the same g it pushes with. So this checks the replay (the cube comes to rest on the pan, the pan carries all of it and nothing else, no part of it is held by anything unnamed), not whether 960 kg/m3 is the right density for HDPE"
+  },
+  "untested": [
+    "THE BEAM HALF OF THE BRIEF IS NOT BUILT. The brief says a beam of it bends by E and breaks at MOR. The shelf today has no E for 'HDPE plastic' (materials.mjs lists only its density) and no breaking.mjs BREAK row for it (no MOR, no yield, no fc). The bend and break kinds key from that row, and a recipe may not supply a strength, so any bend or break key would be invented. GAP: an HDPE BREAK row (E, flexural strength / yield, with sources) is needed first",
+    "even with a row, HDPE is a ductile, creeping thermoplastic: a flexural test of it usually does not snap; ASTM D790 stops at 5% outer-fibre strain and reports the stress there (RECALLED). Its modulus moves a lot with rate and temperature (roughly 0.8-1.5 GPa flexural at room temperature, RECALLED, not on the shelf, not used). The engine's beam welds are linear-elastic and break brittle or at a plastic hinge (steel); neither is honest HDPE. That is a second GAP: a 'yields and keeps bending' break for polymers",
+    "crushing: not relevant to a plastic per the brief (that clause is for masonry and stone) and the row is absent anyway",
+    "friction of HDPE on steel: touch.mjs probably has no 'HDPE plastic|steel' row, so the pair is the filler. The cube rests flat and is not pushed sideways, so friction should not touch the read; if the check run shows the cube creeping on the pan, that is why",
+    "whether the shelf's 960 kg/m3 is right: the key is circular on it (see notIndependent). An outside check that IS on the shelf: HDPE (960) is lighter than water (998.2), so the float kind could key a draft of 960/998.2 x height; not built here",
+    "temperature: 20 C only; HDPE's density changes a little with temperature and with its grade (crystallinity). One row stands for all grades"
+  ]
+}

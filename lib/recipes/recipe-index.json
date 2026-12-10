@@ -1,0 +1,702 @@
+[
+  {
+    "name": "glue lap joint: two pine boards, PVA, pulled apart in shear",
+    "words": "glue glued gluing pva wood glue yellow glue white glue lap joint lap overlap overlapping board boards pine plank adhesive bond bonded shear test pull pulled apart joint recipe",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/glue.json"
+  },
+  {
+    "name": "nail joint: two pine pieces, one 8d common nail, pulled straight out",
+    "words": "nail nailed nailing 8d common nail sixpenny eightpenny hammer board block pine plank wood joint withdrawal pull out pulled out pull test fastener recipe",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/nail.json"
+  },
+  {
+    "name": "peg joint: two pine pieces joined by an oak dowel in drilled holes, pulled apart",
+    "words": "peg pegged dowel dowelled doweled dowel joint dowel pin wooden pin treenail trenail trunnel oak dowel drilled hole blind hole press fit friction fit dry fit unglued pine board block wood joint withdrawal pull out pulled apart joint recipe",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/peg.json"
+  },
+  {
+    "name": "stitch seam: two cotton strips sewn with a lockstitch, pulled apart across the seam",
+    "words": "stitch stitched stitching sew sewn sewing seam seams lockstitch lock stitch 301 sewing machine thread cotton cloth fabric strip strips hem join two cloths seam strength seam test pulled apart tear apart joint recipe",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/stitch.json"
+  },
+  {
+    "name": "hinge: a door-sized pine leaf on two butt hinges, swung free under gravity, then pulled until the screws let go",
+    "words": "hinge hinged hinges butt hinge door hinge pin knuckle leaf door flap hatch trapdoor cellar door swing swinging turns pivot pivoting pendulum screws stripped screw pull out pine door oak post jamb header joint recipe",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/hinge.json"
+  },
+  {
+    "name": "hinge, hung as a real door: a pine door on two butt hinges on an oak jamb, holding its own weight, then loaded down its hinge edge until the screws give sideways",
+    "words": "hinge hinged hinges butt hinge door hinge door hanging hung door jamb doorframe door frame door sag sagging door hanging on a door screws sideways screw shear lateral load screws bent hinge pin knuckle leaf pine door oak jamb joint recipe",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/hinge-door.json"
+  },
+  {
+    "name": "pine beam bending: a 2x4 on edge, simply supported over 1 m, pushed down at midspan until it snaps",
+    "words": "beam bending bend bends bent sag sagging deflection deflect flex flexing snap snaps snapped break breaks broken rupture modulus of rupture MOR stiffness three point bend 3 point test 2x4 two by four stud joist lumber timber pine wood plank board span load midspan",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/pine-beam.json"
+  },
+  {
+    "name": "steel bar bending: a 25 mm square A36 bar, simply supported over 1 m, pushed down at midspan: yields, hinges, tears",
+    "words": "steel bar bending bend bends bent yield yields yielding plastic hinge collapse sag deflection flat bar square bar rod mild steel A36 tear tears rupture ductile three point bend 3 point test span load midspan metal iron",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/steel-bar.json"
+  },
+  {
+    "name": "hinge door, shoved: the hung pine door pulled straight off its oak wall at the latch edge until the hinge screws pull out",
+    "words": "hinge door shove shoved door pulled off its hinges door kicked hinge screws pulled out screw withdrawal door ripped off hinge failure jamb wall",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/hinge-door-shove.json"
+  },
+  {
+    "name": "nail joint pulled sideways: a pine block nailed flat onto a pine board with one 8d common nail, slid along the board until the nail gives",
+    "words": "nail sideways nail shear lateral nail load nail bent nail yield johansen eurocode single shear nailed lap joint nail slip block slides nail lateral test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/nail-shear.json"
+  },
+  {
+    "name": "printer paper, the material test: one 1 m x 1 m sheet of 80 gsm copy paper laid flat on a platform scale and weighed",
+    "words": "printer paper copy paper office paper photocopy paper printing paper A4 paper letter paper bond paper 20 lb bond 80 gsm 75 gsm sheet of paper paper sheet ream grammage gsm grams per square metre basis weight paper weight weigh weighing scale platform scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/printer-paper.json"
+  },
+  {
+    "name": "concrete (the material test): a 100 mm cube of plain concrete set on a scale pan and weighed, density x 1 litre",
+    "words": "concrete concrete cube test cube cube specimen concrete sample block of concrete lump of concrete plain concrete mass concrete unreinforced concrete portland cement concrete PCC ready mix readymix cement concrete hardened concrete density unit weight how heavy is concrete weight of concrete one litre of concrete heavy stone material weighing scale",
+    "home": "Studio 56 workbench (testing), layer: materials",
+    "generic": true,
+    "file": "lib/recipes/concrete.json"
+  },
+  {
+    "name": "lever, first class: an oak plank on the square edge of a steel block, a steel weight on its short arm lifted by a push on its long arm",
+    "words": "lever levers leverage lever arm fulcrum pivot pivot point seesaw see-saw teeter totter crowbar pry bar prybar pry prying plank on a block plank lever first class lever class 1 lever law of the lever Archimedes moment moments torque balance mechanical advantage effort load effort arm load arm force times distance oak plank oak board",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/lever.json"
+  },
+  {
+    "name": "inclined plane: a 2 m pine ramp laid at 20 deg on the concrete floor, a pine ball let go at rest near its top and timed 1500 mm down it, with a pine stop block on the floor past its foot",
+    "words": "inclined plane incline ramp slope slant sloping board gradient grade skid ramp loading ramp chute ball down a ramp rolling down a slope rolling ball ramp test galileo ramp simple machine mg sin theta friction static friction rolling without slipping pine ramp pine ball pine block stop block chock wedge",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/inclined-plane.json"
+  },
+  {
+    "name": "cotton (the material test): a 1 m x 1 m cotton sheet laid flat on a platform scale, weighed for its grams per square metre",
+    "words": "cotton cloth fabric textile cotton sheet cotton fabric muslin calico sheeting quilting cotton plain weave woven cotton unbleached cotton gsm g/m2 grams per square metre fabric weight cloth weight basis weight areal density oz per square yard yardage weigh weighing scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/cotton.json"
+  },
+  {
+    "name": "oak, weighed (the oak material test's first leg): a 100 mm oak cube set on a steel scale pan",
+    "words": "oak oak wood Quercus hardwood timber lumber oak block oak cube wood cube wooden block density how heavy is oak weight of oak weigh weighing scale pan mass kilogram litre one litre of oak material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/oak.json"
+  },
+  {
+    "name": "compression spring, squashed between two steel platens until its rate reads: a 16 mm coil of 2 mm music wire (steel spring wire), 8 active turns",
+    "words": "compression spring coil spring helical spring helix spring wire spring 16 mm spring small spring spring rate spring constant stiffness squash squashed compress compressed return spring push spring steel wire music wire piano wire spring steel",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/spring.json"
+  },
+  {
+    "name": "wood screw joint, pulled straight out: one #8 x 50 mm wood screw through a 16 mm pine board up into the side grain of a pine 4x4 resting on two steel supports, the board drawn down along the screw's line until the thread strips",
+    "words": "wood screw screw screws screwed screwing screw joint screw holding power screw pull out screw pullout pulled out screw withdrawal withdraw stripped screw strip out stripped thread thread pull-out #8 screw number 8 screw no 8 screw flat head screw countersunk screw wood screw in pine screw in a 4x4 board screwed to a post batten screwed on fixing fastener lead hole pilot hole hanging from a screw board hung under a beam pine wood timber joint recipe",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/screw.json"
+  },
+  {
+    "name": "pulley, four falls: a block and tackle of 10 mm hemp rope over four steel sheaves, two hung under an overhead steel head beam and two on the moving block, lifting the block off the floor 1 m below the head sheaves",
+    "words": "pulley pulleys block and tackle tackle hoist hoisting lift lifting rope pulley rope and pulley sheave sheaves falls four falls purchase double purchase luff tackle gun tackle mechanical advantage block hook hemp rope rigging haul hauling rope fall running block standing block head block gantry",
+    "home": "Studio 56 workbench (machines)",
+    "generic": true,
+    "file": "lib/recipes/pulley.json"
+  },
+  {
+    "name": "three-legged stool: a pine seat on three round oak legs, each leg's top pegged straight into a blind hole in the seat (the leg is the oak peg), sat on by 100 kg",
+    "words": "stool three legged stool three-legged stool milking stool tripod stool tripod seat sit sitting sat on 100 kg hundred kilo person sitting load legs leg oak legs round legs tenon round tenon socketed leg leg socket peg pegged oak peg blind hole pine seat wooden stool stool legs furniture layer things",
+    "home": "layer things (stool)",
+    "generic": true,
+    "file": "lib/recipes/stool.json"
+  },
+  {
+    "name": "seated teddy (the CONTROL): a hollow cotton velvet bear of seven stitched boxes, sitting on its own bottom on a tilt table, held together by its lockstitch seams only, tilted back until it goes over",
+    "words": "teddy teddy bear bear plush plushie soft toy stuffed toy stuffed animal cuddly toy sitting teddy seated bear toy bear velvet cotton velvet seams stitched sewn lockstitch tips over falls over flops back topple topples sit sits up stability tilt",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/teddy.json"
+  },
+  {
+    "name": "tree: a 3 m green pine sapling trunk held at its root, swaying in a steady Beaufort 8 wind",
+    "words": "tree trees sapling young tree pine tree young pine trunk tree trunk pole stem living wood green wood fresh cut wood unseasoned wood sway swaying sways bending in the wind wind load windy gale tree in the wind tree bending tree frequency natural frequency wobble cantilever pole in the ground root rooted",
+    "home": "outdoors (tested on the Studio 56 sway bench)",
+    "generic": true,
+    "file": "lib/recipes/tree.json"
+  },
+  {
+    "name": "polyester batting, the material test: a 1 m x 1 m sheet laid flat on a steel scale pan, weighed",
+    "words": "polyester batting batt batts wadding quilt batting quilt wadding quilt filling quilt middle poly batting polyester wadding fibre batting fiber batting loft sheet of batting stuffing sheet padding sheet craft batting weigh weight how heavy grams per square metre gsm basis weight fabric weight",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/polyester-batting.json"
+  },
+  {
+    "name": "plywood (the material test): a 100 mm cube of plywood weighed on a scale pan",
+    "words": "plywood ply ply wood ply board plyboard multiply multi-ply veneer board laminated wood laminated board cross-banded board sheet wood wood sheet panel wood panel sheathing subfloor shuttering board birch ply pine ply softwood plywood plywood block plywood cube weigh weight mass how heavy density kilogram gram scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/plywood.json"
+  },
+  {
+    "name": "MDF, the material test: a 100 mm cube of medium density fibreboard set on a steel scale pan and weighed",
+    "words": "MDF medium density fibreboard medium-density fiberboard fiberboard fibreboard fibre board fiber board wood fibre board wood fiber board MDF board MDF sheet MDF block MDF cube engineered wood composite wood sheet goods panel board weigh weighing weight how heavy density scale pan block cube material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/mdf.json"
+  },
+  {
+    "name": "cardboard (the material test): a 1 m x 1 m sheet of cardboard laid flat on a steel scale pan and weighed",
+    "words": "cardboard card board corrugated cardboard corrugated board box board boxboard carton board paperboard kraft board brown board cardboard sheet sheet of cardboard flattened box moving box packing board shipping box board gsm grammage basis weight weigh weighing scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/cardboard.json"
+  },
+  {
+    "name": "brick, the material test: a 100 mm cube of fired clay brick set on a scale pan and weighed",
+    "words": "brick bricks red brick clay brick fired clay brick building brick common brick solid brick masonry brickwork block cube brick cube 100 mm cube weigh weighing weight scale how heavy is a brick heavy density kg per litre mass material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/brick.json"
+  },
+  {
+    "name": "granite (the material test): a 100 mm granite cube set on a scale pan and weighed",
+    "words": "granite granite block granite cube stone rock building stone dimension stone countertop stone worktop slab kerb stone curb stone paving stone setts cobble igneous rock heavy stone weigh weighing weight how heavy density scale pan material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/granite.json"
+  },
+  {
+    "name": "fr4 (the material test): a 100 mm cube of FR-4 glass-epoxy laminate set on a scale pan and weighed",
+    "words": "fr4 FR-4 fr-4 fiberglass board fibreglass board glass epoxy glass-epoxy laminate epoxy glass laminate circuit board material pcb board pcb substrate printed circuit board blank woven glass epoxy sheet insulating board green board electrical laminate cube block weigh weight weighing scale how heavy density material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/fr4.json"
+  },
+  {
+    "name": "abs plastic (the material test): a 100 mm ABS cube set on a scale pan and weighed",
+    "words": "abs abs plastic ABS acrylonitrile butadiene styrene plastic block plastic cube hard plastic toy brick plastic 3d printing filament plastic printer plastic moulded plastic injection moulded plastic plastic case plastic housing thermoplastic weigh weighing weight scale mass density how heavy is plastic one litre of plastic",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/abs-plastic.json"
+  },
+  {
+    "name": "pvc, the material test: a 100 mm cube of rigid PVC set on a scale pan and weighed",
+    "words": "pvc PVC polyvinyl chloride vinyl rigid pvc upvc uPVC unplasticized pvc unplasticised pvc plastic block plastic cube pvc block pvc cube pipe plastic drain pipe plastic weigh weighing weight density how heavy is pvc kilo kilogram scale pan material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/pvc.json"
+  },
+  {
+    "name": "brass (the material test): a 100 mm brass cube set on a scale pan and weighed",
+    "words": "brass brass cube brass block brass bar brass stock yellow metal yellow brass cartridge brass 70/30 brass C260 C26000 copper zinc alloy metal cube metal block paperweight doorstop weight dead weight density how heavy is brass mass weigh weighing scale balance pan kilogram material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/brass.json"
+  },
+  {
+    "name": "cast iron, the material test: a 100 mm cube of cast iron weighed on a steel scale pan",
+    "words": "cast iron castiron grey iron gray iron grey cast iron iron casting iron block iron cube cast iron weight cast iron density how heavy is cast iron skillet metal pan metal ingot pig iron foundry metal heavy metal block weigh weighing scale mass density material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/cast-iron.json"
+  },
+  {
+    "name": "rubber ball dropped 1 m onto concrete: how high it bounces back (the rubber material test)",
+    "words": "rubber rubber ball solid rubber ball bouncy ball bounce bounces bouncing rebound rebound height drop dropped drop test ball on concrete ball on the floor coefficient of restitution restitution how high does a ball bounce rubber material test elastic",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/rubber.json"
+  },
+  {
+    "name": "HDPE plastic, the material test: a 100 mm cube of high-density polyethylene set on a scale pan and weighed",
+    "words": "HDPE high density polyethylene high-density polyethylene PE-HD PEHD polyethylene plastic number 2 plastic recycling code 2 plastic block plastic cube cutting board plastic chopping board stock plastic stock plastic billet weigh weighing weight mass density how heavy scale pan material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/hdpe-plastic.json"
+  },
+  {
+    "name": "polyethylene film, the material test: a 1 m x 1 m sheet of 100 micron polythene laid flat on a steel weighing pan and weighed",
+    "words": "polyethylene film polyethylene sheet polythene polythene sheet poly sheeting plastic sheet plastic sheeting plastic film LDPE film low density polyethylene builders plastic dust sheet drop cloth plastic drop sheet vapour barrier damp proof membrane pond liner thin plastic clear plastic sheet tarp liner cling film plastic wrap weigh weight grams per square metre gsm",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/polyethylene-film.json"
+  },
+  {
+    "name": "cork, the material test: a 100 mm cube of cork set on a scale and weighed (the bend and break half is a shelf GAP: cork has no E and no BREAK row)",
+    "words": "cork cork block cork cube corkwood cork bark cork oak bark Quercus suber wine cork bottle cork stopper bung cork stopper corkboard cork board pinboard notice board cork tile cork sheet cork mat coaster float light wood bark material test weigh weight density how heavy is cork",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/cork.json"
+  },
+  {
+    "name": "ice (the material test): a 100 mm cube of clear ice weighed on a steel scale pan",
+    "words": "ice ice cube ice block block of ice frozen water water ice clear ice ice Ih freezer ice weigh weighing weight mass density how heavy is ice scale kitchen scale pan one litre 1 L material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/ice.json"
+  },
+  {
+    "name": "hard maple (the material test): a 100 mm cube of hard maple weighed on a scale pan",
+    "words": "hard maple maple sugar maple rock maple Acer saccharum hardwood maple wood maple block maple cube butcher block cutting board wood chopping block bowling pin wood baseball bat wood maple flooring gym floor workbench top rolling pin wood weigh weight how heavy density mass scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/hard-maple.json"
+  },
+  {
+    "name": "slate (the material test): a 100 mm slate cube set on a scale pan and weighed",
+    "words": "slate slate stone slate rock slate tile roof slate roofing slate slate shingle slate slab slate flag flagstone slate floor tile slate hearth writing slate school slate chalk slate blackboard slate billiard slate pool table slate metamorphic rock fine grained rock split stone riven slate grey stone blue slate cube block weigh weight heavy stone density mass material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/slate.json"
+  },
+  {
+    "name": "glass cloth (the material test): a 1 m x 1 m sheet of woven glass cloth laid flat on a scale pan and weighed",
+    "words": "glass cloth glass fabric fiberglass cloth fibreglass cloth fiberglass fabric fibreglass fabric woven glass woven roving E-glass cloth 7628 style 7628 FR4 cloth circuit board cloth boat cloth surfboard cloth layup cloth composite cloth glass weave fabric sheet square metre gsm grams per square metre weigh weight scale",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/glass-cloth.json"
+  },
+  {
+    "name": "glass (the material test): a 1 m soda-lime glass bar, 50 x 19 mm, laid flat over two supports 900 mm apart and pushed down at midspan to read its stiffness",
+    "words": "glass sheet glass plate glass float glass window glass soda-lime glass soda lime glass glass bar glass strip glass shelf glass plank pane stiffness Young's modulus modulus of elasticity elastic modulus bend bending bends bent sag sagging deflection deflect flex flexing three point bend 3 point bend material test brittle clear",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/glass.json"
+  },
+  {
+    "name": "coal (the material test): a 100 mm cube of coal weighed on a scale pan",
+    "words": "coal lump of coal coal lump coal cube block of coal bituminous coal black coal hard coal pit coal sea coal fuel coal mineral coal rock coal weigh weight how heavy density kg per litre scale pan material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/coal.json"
+  },
+  {
+    "name": "denim (the material test): a 1 m x 1 m sheet of 12 oz denim laid flat on a scale pan and weighed",
+    "words": "denim jean jeans blue jeans jean cloth jean fabric dungaree dungarees cotton twill twill weave 12 oz denim heavy denim workwear cloth fabric sheet square of fabric yard of denim weigh weighing gsm grams per square metre fabric weight cloth weight how heavy is denim material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/denim.json"
+  },
+  {
+    "name": "canvas (the material test): a 1 m x 1 m sheet of canvas laid flat on a scale pan, weighed against its gsm",
+    "words": "canvas cotton canvas duck cotton duck duck cloth sailcloth tarp tarpaulin tent cloth heavy cloth heavy fabric sheet of canvas canvas sheet square metre of canvas gsm grams per square metre fabric weight cloth weight weigh weighing scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/canvas.json"
+  },
+  {
+    "name": "wool felt (the material test): a 1 m x 1 m sheet of wool felt laid flat on a weighing pan, weighed by what it pushes on the pan",
+    "words": "wool felt felt felt sheet pressed felt industrial felt craft felt hobby felt pressed wool wool sheet felted wool merino felt blanket felt pad felt square fabric cloth textile material layer weigh weight how heavy grams per square metre gsm basis weight",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/wool-felt.json"
+  },
+  {
+    "name": "leather (the material test): a 1 m x 1 m sheet of leather laid flat on a scale pan and weighed",
+    "words": "leather leather sheet leather hide hide cowhide cow hide skin tanned leather vegetable tanned veg-tan veg tan chrome tanned full grain top grain saddle leather tooling leather 5 oz leather leather panel leather piece leather square weigh weighing weight how heavy is leather grams per square metre gsm material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/leather.json"
+  },
+  {
+    "name": "silk (the material test): a 1 m x 1 m sheet of silk laid flat on a weighing pan, weighed for its gsm",
+    "words": "silk silk sheet silk cloth silk fabric habotai habutai china silk pongee lining silk scarf silk square momme silk weight gsm grams per square metre fabric weight cloth weight weigh weighing scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/silk.json"
+  },
+  {
+    "name": "cotton terry (the material test): a 1 m x 1 m sheet of terry towelling laid flat on a weighing pan, weighed for its gsm",
+    "words": "cotton terry terry cloth terrycloth terry towelling toweling towel towelling bath towel hand towel beach towel loop pile looped cotton pile fabric towel fabric washcloth flannel facecloth sheet of towel cloth weigh weight gsm grams per square metre fabric weight material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/cotton-terry.json"
+  },
+  {
+    "name": "groundwood (the material test): a 1 m x 1 m sheet of groundwood paper laid flat on a scale pan and weighed",
+    "words": "groundwood groundwood paper mechanical pulp paper mechanical paper newsprint newspaper paper newspaper sheet pulp paper wood pulp paper cheap paper uncoated paper sheet of paper paper weight gsm grammage basis weight grams per square metre weigh weighing scale paper material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/groundwood.json"
+  },
+  {
+    "name": "gloss text (the material test): a 1 m x 1 m sheet of 105 gsm coated paper laid flat on a steel weighing pan, weighed by what it pushes",
+    "words": "gloss text glossy paper gloss paper coated paper coated text gloss coated text stock magazine paper brochure paper flyer paper art paper gloss art paper C2S coated two sides 70 lb text 105 gsm 105 g/m2 grammage basis weight paper weight sheet of paper a square metre of paper weigh weighing scale pan how heavy is paper",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/gloss-text.json"
+  },
+  {
+    "name": "gloss cover, the material test: a 1 m x 1 m sheet of 216 gsm gloss cover card laid flat on a steel scale pan and weighed",
+    "words": "gloss cover gloss card cover stock coated cover glossy card glossy cardstock card stock cardstock 80 lb cover 216 gsm 216 g/m2 coated paper magazine cover brochure cover postcard stock paper sheet card sheet weigh weight grammage basis weight gsm paper weight how heavy is paper",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/gloss-cover.json"
+  },
+  {
+    "name": "paperback card (the material test): a 1 m x 1 m sheet of 250 gsm paperback cover card laid flat on a scale pan and weighed",
+    "words": "paperback card paperback cover card cover stock cover board card stock cardstock card board-weight paper heavy paper softcover cover book cover paperback book cover 250 gsm 250 g/m2 grammage basis weight sheet of card weigh weighing scale pan material test paper card",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/paperback-card.json"
+  },
+  {
+    "name": "playing card stock (the material test): a 1 m x 1 m sheet of playing card stock laid flat on a steel scale pan, weighed",
+    "words": "playing card stock card stock cardstock card board cardboard paperboard playing card playing cards deck of cards poker card bridge card casino card card blank blank card black core card 310 gsm gsm grammage sheet weight paper weight heavy paper thick paper card sheet material test weigh weighing",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/playing-card-stock.json"
+  },
+  {
+    "name": "endpaper (the material test): a 1 m x 1 m sheet of endpaper laid flat on a steel scale pan and weighed",
+    "words": "endpaper endpapers end paper end papers endsheet end sheet endleaf flyleaf fly leaf pastedown paste-down paste down book lining paper bookbinding paper binding paper book paper hardback lining 140 gsm paper heavy paper sheet of paper paper weight paper weighs grammage gsm basis weight weigh paper",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/endpaper.json"
+  },
+  {
+    "name": "greyboard (the material test): a 1 m x 1 m sheet of bookbinder's greyboard laid flat on a scale pan and weighed",
+    "words": "greyboard grey board grayboard gray board binder's board binders board book board bookbinding board book cover board pasteboard millboard backing board mounting board stiff board sheet thick cardboard sheet recycled board weigh weighing grammage gsm grams per square metre basis weight sheet weight material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/greyboard.json"
+  },
+  {
+    "name": "mull (the material test): a 1 m x 1 m sheet of bookbinding mull laid flat on a steel scale pan, weighed",
+    "words": "mull super crash scrim bookbinding mull book mull spine lining spine cloth book lining gauze cotton gauze starched gauze open weave cloth binders mull hinge cloth library binding fabric sheet square metre gsm grams per square metre fabric weight weigh weighing scale",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/mull.json"
+  },
+  {
+    "name": "marble (the material test): a 100 mm cube of marble set on a scale pan and weighed",
+    "words": "marble marble block marble cube marble slab stone natural stone white marble Carrara statuary marble calcite metamorphic limestone countertop stone worktop stone floor tile stone sculpture stone how heavy is marble marble weight marble density stone density weigh weighing scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/marble.json"
+  },
+  {
+    "name": "cotton velvet, the material test: a 1 m x 1 m sheet laid flat on a scale pan and weighed against its grams per square metre",
+    "words": "velvet cotton velvet velour plush pile fabric nap cloth textile upholstery fabric curtain fabric drape fabric heavy fabric fabric weight gsm grams per square metre ounces per yard yard of velvet metre of velvet sheet of velvet weigh weighing scale pan fabric scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/cotton-velvet.json"
+  },
+  {
+    "name": "wool carpet (the material test): a 1 m x 1 m sheet of wool carpet laid flat on a scale pan and weighed",
+    "words": "wool carpet carpet rug wool rug woollen carpet broadloom carpet tile floor covering pile carpet cut pile loop pile Axminster Wilton tufted carpet mat floor mat runner rug square heavy carpet carpet weight gsm grams per square metre pile weight weigh weighing scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/wool-carpet.json"
+  },
+  {
+    "name": "lead crystal (the material test): a 100 mm cube of lead crystal set on a steel scale pan and weighed",
+    "words": "lead crystal crystal full lead crystal leaded glass lead glass flint glass cut crystal crystal glass crystal glassware decanter tumbler whisky glass wine glass heavy glass glass cube block weigh weighing weight how heavy density mass scale kilogram litre material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/lead-crystal.json"
+  },
+  {
+    "name": "ferrite magnet (the material test): a 100 mm cube of hard ferrite set on a scale pan and weighed",
+    "words": "ferrite magnet ferrite ceramic magnet hard ferrite strontium ferrite barium ferrite fridge magnet material speaker magnet block magnet grey magnet magnet block magnet cube weigh weighing weight how heavy mass density scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/ferrite-magnet.json"
+  },
+  {
+    "name": "asphalt, weighed: a 100 mm cube of asphalt (blacktop) set on a steel scale pan on the concrete floor",
+    "words": "asphalt asphalt concrete blacktop tarmac tarmacadam macadam bitumen mix bituminous concrete road surface pavement paving driveway road asphalt cube asphalt block asphalt sample weigh weight weighing how heavy mass density scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/asphalt.json"
+  },
+  {
+    "name": "asphalt shingle, the material test: a 1 m x 1 m sheet of asphalt shingle laid flat on a weighing pan, weighed for its gsm",
+    "words": "asphalt shingle shingles roof shingle roofing shingle roofing felt tar shingle composition shingle comp shingle three tab 3-tab shingle architectural shingle laminated shingle roof covering roofing sheet granules bitumen shingle weight per square roof weight how heavy is a shingle gsm grams per square metre weigh weighing scale material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/asphalt-shingle.json"
+  },
+  {
+    "name": "aluminium (the material test): a 100 mm aluminium cube set on a scale pan and weighed",
+    "words": "aluminium aluminum alu ali metal light metal block cube billet bar stock weight weigh weighing how heavy heaviness density mass kilogram kilo scale balance pan 6061 alloy aluminium cube one litre",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/aluminium.json"
+  },
+  {
+    "name": "limestone, the material test: a 100 mm limestone cube set on a scale pan and weighed",
+    "words": "limestone lime stone rock calcite calcium carbonate building stone dimension stone ashlar stone block masonry sedimentary rock Portland stone Bath stone Indiana limestone cube block of stone stone cube heavy stone weigh weight weighing scale how heavy is limestone density of limestone material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/limestone.json"
+  },
+  {
+    "name": "water reed thatch, weighed: one square metre of laid reed coat set flat on a steel scale pan",
+    "words": "water reed thatch thatching thatched roof reed thatch Norfolk reed Phragmites reed bed reeds reed bundles bunch of reed thatch coat roof covering roofing reed weight of thatch thatch per square metre kg per m2 gsm heavy roof",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/water-reed-thatch.json"
+  },
+  {
+    "name": "wrought iron, the material test: a 100 mm cube of wrought iron weighed on a steel scale pan (the bend / break half is NOT built: the shelf has no wrought iron BREAK row and no E)",
+    "words": "wrought iron wrought puddled iron puddle iron bar iron blacksmith iron smithy iron forge iron fibrous iron slag iron old iron railing iron gate iron chain iron rivet iron cube iron block iron weight weigh weighing how heavy is iron density of wrought iron mass of iron one litre of iron 100 mm cube metal block material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/wrought-iron.json"
+  },
+  {
+    "name": "green leaf (the material test): a 1 m x 1 m sheet of fresh green leaf laid flat on a scale pan, weighed against its grams per square metre",
+    "words": "green leaf leaf leaves fresh leaf green leaves foliage lamina leaf blade leaf sheet big leaf banana leaf lily pad leaf weight leaf mass grams per square metre gsm areal density weigh weighing scale pan material test sheet",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/green-leaf.json"
+  },
+  {
+    "name": "green oak (the material test): a rough-sawn green oak beam, 50 x 100 mm on edge, simply supported over 1 m, pushed down at midspan until it snaps",
+    "words": "green oak wet oak unseasoned oak freshly sawn oak fresh cut oak green timber green wood unseasoned timber wet timber undried wood sappy oak oak beam oak joist oak plank framing oak timber framing beam snap break breaks broken bend bending modulus of rupture MOR strength of green wood three point bend 3 point test material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/green-oak.json"
+  },
+  {
+    "name": "green beech, the material test: a fresh-cut beech beam (40 x 60 mm on edge) over a 1 m span, pushed down at midspan until it snaps",
+    "words": "green beech beech fresh beech fresh-cut beech freshly felled beech unseasoned beech wet beech green wood green timber green lumber undried beech beech log beech plank beech beam beech board beech stick American beech Fagus grandifolia beechwood hardwood greenwood green woodworking bodging chair bodger breaking strength modulus of rupture MOR bending strength snap snaps snapped break breaks broken bend bends three point bend material test wood test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/green-beech.json"
+  },
+  {
+    "name": "green ash (the material test): a fresh-cut ash 2x4 on edge, simply supported over 1 m, pushed down at midspan until it snaps",
+    "words": "green ash ash wood fresh ash green wood unseasoned ash wet ash freshly cut ash white ash Fraxinus americana ash timber ash lumber ash plank ash board ash 2x4 tool handle wood axe handle hammer handle bent wood bending strength modulus of rupture MOR snap break beam bend three point bend green timber material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/green-ash.json"
+  },
+  {
+    "name": "winding drum: an oak drum on an axle, a rope wound on it lifting a steel weight off the floor, turned by a hand wheel on the same axle, read by the pull on the hand wheel's rope",
+    "words": "winding drum drum winch winch drum windlass wheel and axle hoist hoisting drum rope drum barrel capstan crank winch hand winch well winch bucket winch lifting drum wind up a rope wind a rope lift a load rope on a drum load times radius torque moment turning moment axle oak drum wooden drum rope winder reel",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/drum.json"
+  },
+  {
+    "name": "plank: a 2 m pine plank laid flat across a 1.8 m gap, pushed down at its middle, read for how far it sags",
+    "words": "plank planks board boards pine plank pine board wooden plank wood plank scaffold board walk board walkway plank across a ditch plank bridge gangplank span spanning sag sagging bend bending bendy flex flexing springy deflection stiffness three point bend floorboard shelf board lumber timber pine wood",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/plank.json"
+  },
+  {
+    "name": "box: a nailed pine box, carried by its two end boards, holding a 20 kg steel block on its bottom with every corner closed",
+    "words": "box wooden box wood box pine box nailed box crate wooden crate packing crate storage box toy box tool box apple box chest bin tray carton corner corners butt joint butt-jointed nailed corners box bottom nailed bottom holds weight carry carrying handles pine boards 1x boards nails 8d nail joint recipe",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/box.json"
+  },
+  {
+    "name": "shelf: a pine 1x10 board on two brackets 600 mm apart, loaded at midspan through its rated load (sag span/600) and on until it snaps",
+    "words": "shelf shelves shelving wall shelf bookshelf book shelf bracket shelf shelf on brackets plank on brackets board on brackets shelf board pine shelf 1x10 one by ten shelf sag sagging shelf shelf load rated load how much can a shelf hold shelf capacity books on a shelf snap break pine board",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/shelf.json"
+  },
+  {
+    "name": "windlass: a well windlass, a 1 m oak barrel turned by an oak crank wheel, winding a hemp rope that lifts a steel bucket-weight off the floor",
+    "words": "windlass well windlass winch hand winch crank winch crank crank handle drum barrel axle wheel and axle wheel-and-axle hoist hoisting lift lifting rope winding wind up well bucket draw water mechanical advantage simple machine capstan (horizontal) roller hemp rope oak barrel",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/windlass.json"
+  },
+  {
+    "name": "block and tackle: two double blocks, four sheaves, one hemp rope, a 28 kg steel load hoisted off the floor by a four-fall purchase",
+    "words": "block and tackle tackle pulley block pulleys double block double purchase four part line four fall tackle sheave sheaves rope hoist hoisting lifting tackle purchase luff tackle gun tackle rigging reeve reeving rove falls hauling part dead end mechanical advantage MA 4 lift heavy load gantry overhead block lower block moving block hook block hemp rope",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/block-and-tackle.json"
+  },
+  {
+    "name": "chair: a pegged stick chair (pine seat, four oak legs socketed into it, two oak back posts pegged between the seat and a pine crest rail), set level on the concrete floor with a 120 kg steel block on the seat",
+    "words": "chair chairs seat sit sitting sat dining chair kitchen chair side chair stick chair windsor chair pegged chair wooden chair wood chair back backrest back rest crest rail spindle back post leg legs socket socketed leg peg pegged dowel doweled tenon round tenon pine seat oak legs holds a person 120 kg load chair strength furniture",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/chair.json"
+  },
+  {
+    "name": "table: a pine kitchen table (top, four legs, four aprons, glued) standing on the floor with 150 kg of steel spread over its top",
+    "words": "table tables kitchen table dining table desk worktable work table side table farmhouse table pine table wooden table wood table table top tabletop table legs leg apron aprons skirt rail frame four legs table holding weight table load loaded table heavy load on a table table strength sturdy table furniture",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/table.json"
+  },
+  {
+    "name": "bench seat: a 1.5 m pine plank seat on four round pine stick legs pegged into its underside, three grown-ups sitting on it",
+    "words": "bench bench seat seat garden bench park bench kitchen bench picnic bench church pew pew form settle long seat plank seat stick bench windsor bench three seater three people sit sitting sat seating seated legs leg tenon socket pegged legs pine bench wooden bench wood seat",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/bench-seat.json"
+  },
+  {
+    "name": "sawhorse: a pine 2x10 top on four round pine legs pegged into blind holes, standing on the concrete floor with a 150 kg steel slab laid on it",
+    "words": "sawhorse saw horse sawhorses sawbuck saw buck trestle trestles horse work horse workhorse buck builder's horse saw bench cutting horse plank stand board stand pine sawhorse wooden sawhorse holds 150 kg load on a sawhorse legs pegged legs dowel legs four legs",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/sawhorse.json"
+  },
+  {
+    "name": "door on hinges: a pine door hung plumb on two butt hinges in an oak wall, carrying its own weight, then pulled down at its latch edge (a child swinging on the open door) until the hinges give",
+    "words": "door doors door on hinges hinged door hung door hanging a door interior door slab door pine door wooden door swinging door swing on the door hanging on the door door sag sagging door door dropped door pulled off its hinges top hinge pulled out hinge screws pulled out ripped off its hinges door jamb jamb door frame doorframe doorway wall butt hinge hinges latch edge hinge edge holds its weight layer things",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/door.json"
+  },
+  {
+    "name": "crate, bottom of a stack of three: a nailed pine slat crate with a board lid, carrying the two loaded crates above it",
+    "words": "crate crates wooden crate wood crate slatted crate slat crate pine crate nailed crate fruit crate apple crate produce crate vegetable crate packing crate shipping crate lug box wooden box storage crate stack stacked stacking stack of crates crate stack three high loaded crate full crate end board side slat bottom slat lid nails nailed",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/crate.json"
+  },
+  {
+    "name": "hammer: a 16 oz claw hammer, steel head and oak handle, laid on a scale pan and weighed (the swing that drives a nail cannot be built on today's shelf; see untested)",
+    "words": "hammer hammers claw hammer nail hammer carpenter's hammer framing hammer 16 oz hammer sixteen ounce hammer hammer head hammer handle oak handle wooden handle steel head striking tool hit a nail drive a nail knock in a nail bang hammering tool weight how heavy is a hammer",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/hammer.json"
+  },
+  {
+    "name": "saw (panel saw): a steel blade and an oak handle, laid flat on a scale pan and weighed. NOT the cutting test: cutting pine at a rate cannot be expressed on the shelf today (see untested)",
+    "words": "saw hand saw handsaw panel saw crosscut saw rip saw wood saw carpenter's saw carpentry saw blade saw handle toothed blade teeth kerf cut cutting sawing steel blade oak handle woodworking tool hand tool joinery",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/saw.json"
+  },
+  {
+    "name": "cart, parked loaded: a pine-bed hand cart on two pine wheels pegged on oak dowel axles, its handle end on a pegged prop leg, a 35 kg steel load set on its bed",
+    "words": "cart hand cart handcart pushcart push cart barrow two-wheeled cart two wheel cart dray trolley wagon market cart garden cart wheels wheel axle dowel axle bed load loaded cart carrying cart parked cart prop leg pine cart wooden cart",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/cart.json"
+  },
+  {
+    "name": "hand crank winch: a pine drum on a 500 mm crank circle, on one axle in two bearings, winding a 13 mm hemp rope that lifts an 80 mm steel block off the floor",
+    "words": "winch hand winch hand crank winch crank winch slug winch hand-cranked winch drum winch rope winch hoist hand hoist crank handle crank drum and crank wheel and axle windlass capstan lifting winch hauling winch wind up wind in reel in rope drum barrel pull rope lift weight mechanical advantage ratchet winch pawl",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/winch.json"
+  },
+  {
+    "name": "see-saw: a 3 m oak plank on a steel fulcrum, a 25 kg steel weight 1 m out on one side, pushed down 1.4 m out on the other until the weight rises",
+    "words": "see-saw seesaw see saw teeter-totter teeter totter teeterboard teeter board tilt board playground see-saw balance plank balance board lever fulcrum pivot moments taking moments balancing moments law of the lever first class lever oak plank child on a see-saw weight and effort",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/see-saw.json"
+  },
+  {
+    "name": "pillow, weighed: a 50 x 70 cm bed pillow (two cotton panels with a block of polyester fibrefill between them), set on a scale pan and weighed",
+    "words": "pillow pillows bed pillow sleeping pillow head pillow cushion bolster pillowcase pillow case pillow slip pillow cover fibrefill fiberfill fibre fill fiber fill polyester fill stuffing stuffed cotton cover ticking soft squishy squash plump fluffy loft layered layers weigh weighed weight how heavy is a pillow scale pan",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/pillow.json"
+  },
+  {
+    "name": "fence post in a gale: a pine 4x4 fence post standing 2 m out of its concrete footing, swaying in steady Beaufort 8 wind (the rails are left off: the sway test holds one beam, see untested)",
+    "words": "fence fence post fencepost post picket fence garden fence boundary fence wooden fence timber fence rail fence post and rail 4x4 four by four pine post fence in wind wind load gale storm sway swaying wobble wobbly fence post footing post in concrete cantilever stands in wind",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/fence.json"
+  },
+  {
+    "name": "chest with lid: a glued pine blanket chest, its lid on two butt hinges, holding 30 kg inside, standing on its own four walls",
+    "words": "chest chests blanket chest toy chest toy box storage chest hope chest trunk coffer kist ottoman box with lid lidded box hinged lid lid hinge storage box wooden chest pine chest boarded chest six board chest hold weight holds 30 kg contents load bottom glued bottom carcass",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/chest.json"
+  },
+  {
+    "name": "barrel head board: the centre board of a 0.9 m oak barrel's bottom head, across its croze span, carrying the water's share of a full barrel (a bend at the water's load, nothing breaks)",
+    "words": "barrel head barrel head board barrel bottom head board heading cooperage cooper croze croze span oak head board oak board water load water weight hydrostatic pressure full barrel bottom bend sag deflection stiffness three point bend",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/barrel.json"
+  },
+  {
+    "name": "bag, a canvas tote's handle: one canvas strap stitched across its end to the bag's front panel with T-24 thread, the panel held below as the 10 kg of shopping would hold it, the strap pulled up until the seam lets go",
+    "words": "bag tote tote bag canvas bag shopping bag carrier bag carry bag book bag market bag grocery bag tote handle bag handle strap handle strap seam handle stitching handle tore off handle ripped off bag broke bag strap came off sewn sewing stitch stitched seam lockstitch thread canvas duck cloth carry 10 kg carrying weight load on a handle",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/bag.json"
+  },
+  {
+    "name": "hammock (one tree line, holding a person): a 13 mm hemp hammock line, tied with a bowline under a steel hammock-stand beam, takes a grown person's whole weight as a screw jack lowers an 80 kg steel block onto its bottom bowline",
+    "words": "hammock hammocks canvas hammock rope hammock hemp hammock hammock rope hammock line hammock suspension suspension line tree line tree rope hanging bed sling bed swing bed camp hammock garden hammock porch hammock hammock stand hang a hammock hanging angle thirty degrees bowline knot rope stretch rope holds a person holds my weight dead weight hang test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/hammock.json"
+  },
+  {
+    "name": "shelf unit: a 1.8 m pine bookcase, five shelves on screwed cleats, standing on the floor with a row of books on a shelf",
+    "words": "shelf unit shelving unit bookcase book case bookshelf bookshelves shelves shelf rack shelving storage shelves standing shelf etagere display shelf pine bookcase wooden shelves cleat cleats shelf cleat screwed shelf books on a shelf layer things",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/shelf-unit.json"
+  },
+  {
+    "name": "log: a cut green pine log, sawn square, 1 m long, let go on still water to see how deep it floats",
+    "words": "log logs cut log sawn log squared log hewn log timber baulk balk cant beam log float floating log floats driftwood raft log green wood green pine fresh cut pine wet wood unseasoned wood lumber log in water buoyancy draft draught waterline how deep it floats",
+    "home": "Studio 56 water tank (testing)",
+    "generic": true,
+    "file": "lib/recipes/log.json"
+  },
+  {
+    "name": "sapling: a young green pine stem, 1.5 m, rooted at one end, bending in a steady gale and ringing back about its bent line",
+    "words": "sapling young tree seedling whip sapling tree stem trunk little tree pine sapling green pine fresh wood living wood bend bends bending sway swaying swing springs back spring back wind gale storm windy tree in the wind cantilever",
+    "home": "Studio 56 wind bench (testing)",
+    "generic": true,
+    "file": "lib/recipes/sapling.json"
+  },
+  {
+    "name": "hemp rope, the material test: a 13 mm hemp rope laid flat on a steel table, its tail in a bolted steel jaw, its head pulled by a testing machine until a weld in the 1 m gauge parts",
+    "words": "hemp rope rope hemp cord cordage line natural fibre rope natural fiber rope three strand rope laid rope twisted rope hawser lanyard tow rope 13 mm rope half inch rope rope strength breaking strength breaking load minimum breaking load MBL tensile test pull test rope snaps rope breaks rope parts rope stretch stretching elongation material test",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/hemp-rope.json"
+  },
+  {
+    "name": "nail let go, then the bare boards grip: a steel slab on a 6 mm pine plate, held a hair off a pine board by one 8d nail, pulled sideways until the nail is out",
+    "words": "nail let go nail pulled out sideways then slides friction after release grip after release stick slip slab on plate plate on board nailed plate guard nail guard bare boards",
+    "home": "Studio 56 workbench (testing)",
+    "generic": true,
+    "file": "lib/recipes/nail-pulled-slide.json"
+  }
+]

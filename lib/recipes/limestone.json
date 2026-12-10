@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "limestone, the material test: a 100 mm limestone cube set on a scale pan and weighed",
+  "words": "limestone lime stone rock calcite calcium carbonate building stone dimension stone ashlar stone block masonry sedimentary rock Portland stone Bath stone Indiana limestone cube block of stone stone cube heavy stone weigh weight weighing scale how heavy is limestone density of limestone material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A sawn limestone cube, 100 x 100 x 100 mm (one litre), is set on the steel pan of a bench scale that stands on the concrete floor. Nothing holds it but the pan under it. Once it has stopped moving, the scale reads every push on the pan for 0.2 s and turns it into grams. The cube should weigh the shelf's density times one litre. This is the only half of the material test the shelf can hold today. Limestone has a density row, but it has no E, no modulus of rupture and no crushing strength, so the bend, the break and the crush cannot be keyed (see untested and the notes).",
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's 100 mm cube; the 1 m beam is not built (no strength row on the shelf)"
+  },
+  "mass": {
+    "kg": 2.6,
+    "is": "SOURCED",
+    "src": "materials.mjs limestone 2600 kg/m3 (the shelf row as printed in 'The shelf today') x (0.1 m)^3 = 2.600 kg"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules set it"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "copied from the weigh kind's own minimum (FORMAT.md test-kind traps: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh's minimum is 2400 Hz). NOT yet confirmed by this recipe's own step sweep. The first --sweep --pull must show 2400 holds for a 2.6 kg cube (4.6x the pine cube's 571 g), or this goes up"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the bench scale's load cell pan: a steel plate standing on the floor over its whole footprint. The weigh kind reads every push on it, every substep. It is wider than the cube on every side, so the cube never sits on the plate's edge (the flush-faces trap).",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at 20 mm"
+      }
+    },
+    {
+      "name": "limestone cube",
+      "material": "limestone",
+      "shape": "box",
+      "why": "a sawn limestone test cube, 100 mm a side (one litre), the material test's standard size. Limestone has no grain field: the shelf treats it as a solid with no direction.",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face (y 20) on the pan's top face (y 20): touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "limestone cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the cube settles on the pan (it starts touching, at rest)"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s, as the sit kind reads"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room for the settle and the read"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (limestone material test), BEFORE any run of this recipe, from the shelf's density row and the cube's size",
+    "key": {
+      "g": 2600,
+      "is": "SOURCED",
+      "src": "materials.mjs limestone density 2600 kg/m3 (the row printed in 'The shelf today') x 0.1 x 0.1 x 0.1 m = 0.001 m3 -> 2.600 kg = 2600 g"
+    },
+    "how": "the cube settles on the pan; with nothing moving faster than the settle limit and nothing but the cube touching the pan, the pan's mean push over the window divided by g reads 2600 g",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "a still mass on a rigid pan has nothing to scatter; 1% is under the 5% cap"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube by the same materials.mjs density (2600 kg/m3) the key is made from. This run checks that the build is held ONLY by the pan (no hidden hold, nothing else on the scale, no sink, the read is still and repeatable at every rate and step). It does not check that 2600 kg/m3 is right for real limestone, which ranges widely by porosity (RECALLED: roughly 2.3 to 2.7 t/m3 for building limestones, not re-read)."
+  },
+  "untested": [
+    "BENDING: the shelf's limestone row has no E (materials.mjs prints none) and breaking.mjs has no limestone BREAK row, so no 1 m beam can be built or keyed. The bend kind needs E; nothing was invented to fill it. GAP.",
+    "BREAKING: no modulus of rupture or tensile strength for limestone on the shelf, so the break kind cannot key the snap. GAP.",
+    "CRUSHING at its compressive strength: no fc for limestone on the shelf, AND no test kind crushes a solid block. A pull/press can push on a part, but nothing in a solid box gives way in compression (only beam welds and peg hole bottoms break). So 'crushes at its compressive strength for masonry/stone' cannot be expressed in the format as it stands. Said plainly, not faked with a push that tests something else. GAP.",
+    "the friction and restitution between limestone and the steel pan: touch.mjs may have no limestone row (pair()'s filler is used). A still weighing barely depends on it, but it is not sourced.",
+    "porosity, water uptake, bedding planes, fossils and weathering: real limestone varies cube to cube; the shelf has one density",
+    "the scale itself: the pan is a bench (an ideal load cell), not a modelled spring scale"
+  ]
+}

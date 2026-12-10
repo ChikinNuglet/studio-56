@@ -1,0 +1,348 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "bag, a canvas tote's handle: one canvas strap stitched across its end to the bag's front panel with T-24 thread, the panel held below as the 10 kg of shopping would hold it, the strap pulled up until the seam lets go",
+  "words": "bag tote tote bag canvas bag shopping bag carrier bag carry bag book bag market bag grocery bag tote handle bag handle strap handle strap seam handle stitching handle tore off handle ripped off bag broke bag strap came off sewn sewing stitch stitched seam lockstitch thread canvas duck cloth carry 10 kg carrying weight load on a handle",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.4,
+      0.4,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "a common flat tote: 400 mm wide, 400 mm tall, a 100 mm gusset (sides and bottom)"
+  },
+  "mass": {
+    "kg": 0.182,
+    "is": "OURS",
+    "src": "the shelf's canvas at 342 g/m2 times our cut list. Front and back: 2 x 0.4 x 0.4 = 0.32 m2. Gusset: 0.1 x (0.4 + 0.4 + 0.4) = 0.12 m2. Two handles, each 600 mm cut 76 mm wide and folded to 38 mm: 0.0912 m2. Total 0.5312 m2 x 342 g/m2 = 181.7 g. The thread is left out (under a gram)"
+  },
+  "says": "This is the part of a tote that fails when you carry too much: the place where a handle is sewn to the bag. The bag's front panel (canvas, 400 x 400 mm) hangs upright with its bottom 90 mm squeezed in a testing machine's steel jaw. The jaw stands for the shopping inside, which pulls the panel down. The jaw's two plates are bolted down to one steel base, so the squeeze is carried by a real frame. A canvas handle strap (38 mm wide, 300 mm long) lies on the panel's outside face. Its lower 40 mm overlaps the panel's top edge, 100 mm left of centre. One row of 2.5 mm lockstitches in T-24 core-spun thread runs across the strap (30 mm of seam, 12 stitches), 4 mm in from each cut edge. A crosshead grips the strap's top across its width and draws it straight up at 10 mm/s, as a hand lifts the bag. The seam shares the pull out stitch by stitch until the stitches snap. Carrying 10 kg puts 98.1 N on the bag. Held by one handle, that is two sewn ends at 49.05 N each. Held by both handles, it is four ends at 24.5 N each. The key is the load at which this one sewn end lets go.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "From the round-2 studio sweep of THIS rig (bolted jaw on one base; run.mjs --sweep --pull, 60 Hz frames). Peaks were 207.0 / 217.1 / 220.9 / 221.9 / 222.4 / 222.8 N at 600 / 1200 / 2400 / 4800 / 9600 / 38400 Hz, against a key of 224.2 N (-7.67 / -3.17 / -1.49 / -1.01 / -0.78 / -0.65%). Frame rates 30/60/120/240 at 4800 Hz all read 221.9 N (0.000% spread). 600 and 1200 Hz fail the settle (the strap still moves at 16.4 and 8.2 mm/s). 2400 Hz lands at -1.49%. We keep 4800 (-1.01%, 0.40% spread at and above it) for margin; the only failure at every step in that sweep was the bolt-join form, not the physics"
+    },
+    "jointIters": {
+      "count": 384,
+      "is": "OURS",
+      "src": "FORMAT traps: a light cloth strip between stiff holds reads soft unless the solve has enough passes; the stitch reference needs 384"
+    },
+    "floor": {
+      "mm": -20,
+      "is": "OURS",
+      "src": "the concrete floor, 20 mm below the jaw base's top (the base plate stands on it)"
+    }
+  },
+  "parts": [
+    {
+      "name": "jaw base",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "group": "jaw",
+      "why": "The testing machine's grip frame: one steel base plate on the concrete, wide enough to run under both jaw plates. Both plates are bolted down to it. The 2000 N squeeze pushes the two plates apart. That push goes plate -> bolts -> this base -> bolts -> the other plate, so it is a closed loop through real pieces. Nothing pushes from nowhere, and no plate has to hold it by floor friction or its own weight",
+      "size": {
+        "mm": [
+          440,
+          20,
+          420
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          -10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor at y -20, top at y 0, under both plates (z -210..210)"
+      }
+    },
+    {
+      "name": "jaw back plate",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "group": "jaw",
+      "joinedBy": {
+        "kind": "bolt",
+        "size": "M6",
+        "count": 4,
+        "t1": 100,
+        "t2": 12,
+        "is": "OURS",
+        "why": "Four M6 class 8.8 bolts in a row along x, down the plate's middle (100 mm from its outer edge), running down (y) through the plate's whole 100 mm height (t1) into the 20 mm base, with 12 mm (2 d) of thread engaged (t2, at least 1 d). Written in the plain form of recipes/hemp-rope-pull.json (the block's own label covers count, t1 and t2). Hand check: the squeeze, 2000 N at 55 mm up, tips the plate with 110.0 N m about its outer bottom edge. Its own 677.7 N acting 100 mm in gives back 67.8 N m, so the bolts must pull at least (110.0 - 67.8) / 0.100 = 422 N in all, about 106 N a bolt, against a proof load of 580 x 20.1 = 11.7 kN. The 2000 N sideways is 500 N a bolt in shear, against 0.6 x 800 x 20.1 = 9.6 kN. Both are far under their limits"
+      },
+      "why": "the testing machine's fixed jaw, back half: a steel block bolted onto the base behind the bag panel. It is wider than the panel, because two flush faces exactly as wide make a degenerate contact (FORMAT trap)",
+      "size": {
+        "mm": [
+          440,
+          100,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          50,
+          -100.3
+        ],
+        "is": "OURS",
+        "src": "its front face at z = -0.3, on the panel's back face; its bottom at y 0, on the base's top"
+      }
+    },
+    {
+      "name": "jaw front plate",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "group": "jaw",
+      "joinedBy": {
+        "kind": "bolt",
+        "size": "M6",
+        "count": 4,
+        "t1": 100,
+        "t2": 12,
+        "is": "OURS",
+        "why": "the same four M6 8.8 bolts as the back plate, through its 100 mm height (t1) with 12 mm (2 d) of thread in the base (t2): they carry the squeeze back into the base (about 106 N pull and 500 N shear a bolt, against 11.7 kN and 9.6 kN)"
+      },
+      "why": "the jaw's front half: the same block on the panel's front face, bolted to the same base",
+      "size": {
+        "mm": [
+          440,
+          100,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          50,
+          100.3
+        ],
+        "is": "OURS",
+        "src": "its back face at z = +0.3, on the panel's front face; its bottom at y 0, on the base's top"
+      }
+    },
+    {
+      "name": "bag front panel",
+      "material": "canvas",
+      "shape": "box",
+      "why": "the bag's front: one sheet of the shelf's canvas (342 g/m2, about 10 oz/yd2 duck), hanging upright, its bottom 90 mm in the jaw",
+      "size": {
+        "mm": [
+          400,
+          400,
+          0.6
+        ],
+        "is": "GUESS",
+        "src": "400 x 400 is the tote's face (OURS); the 0.6 mm thickness is a GUESS for 10 oz cotton duck (about 0.55-0.65 mm, RECALLED, not re-read)"
+      },
+      "at": {
+        "mm": [
+          0,
+          210,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom 10 mm above the base's top (it hangs in the jaw and never rests on the base), top at y 410"
+      }
+    },
+    {
+      "name": "handle strap",
+      "material": "canvas",
+      "shape": "box",
+      "why": "one end of a tote handle: a 38 mm canvas strap (0.038 x 0.3 m x 342 g/m2 = 3.9 g) lying on the panel's outside face, its lower 40 mm overlapping the panel top, sewn there",
+      "size": {
+        "mm": [
+          38,
+          300,
+          0.6
+        ],
+        "is": "OURS",
+        "src": "38 mm (1 1/2 in) is a usual tote handle width (RECALLED). It is wide enough that the 30 mm seam row sits 4 mm in from each cut edge, as a real row does. Only 300 mm of the strap is built; the rest of the handle loop is not. The 0.6 mm thickness matches the panel (GUESS)"
+      },
+      "at": {
+        "mm": [
+          -100,
+          520,
+          0.6
+        ],
+        "is": "OURS",
+        "src": "x -119..-81: a handle end 100 mm left of the bag's centre. y 370..670: 40 mm of overlap down from the panel top at 410. z 0.3..0.9: its back face lies ON the panel's front face"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "jaw",
+      "name": "the machine's grip on the bag panel (the shopping's pull)",
+      "between": [
+        "bag front panel",
+        "jaw back plate"
+      ],
+      "front": "jaw front plate",
+      "pushes": "-z",
+      "squeeze": {
+        "N": 2000,
+        "is": "OURS",
+        "src": "A screw grip done up hard. If canvas on steel grips at mu_s 0.2 or better, the jaw holds 2 faces x 2000 N x 0.2 = 800 N, over 3x the 224 N key, so the panel should not slip. canvas|steel friction is whatever touch.mjs holds. If the run says TEST VOID: slipped in the jaw, raise this number, never the key. The squeeze is carried by the bolted base (see the plates' joinedBy), not by the plates' weight"
+      }
+    },
+    {
+      "kind": "stitch",
+      "name": "the handle seam: one row of lockstitches across the strap",
+      "between": [
+        "bag front panel",
+        "handle strap"
+      ],
+      "thread": "T-24 core-spun",
+      "from": {
+        "mm": [
+          -115,
+          390,
+          0.3
+        ],
+        "is": "OURS",
+        "src": "4 mm in from the strap's left cut edge (x -119), 20 mm down from the panel's top edge (the middle of the 40 mm overlap), on the shared face at z 0.3"
+      },
+      "to": {
+        "mm": [
+          -85,
+          390,
+          0.3
+        ],
+        "is": "OURS",
+        "src": "4 mm in from the strap's right cut edge (x -81): a 30 mm seam across the strap"
+      },
+      "normal": "+z",
+      "stitch": {
+        "mm": 2.5,
+        "is": "OURS",
+        "src": "2.5 mm stitches = 10.16 a inch, a usual lockstitch on canvas and the same length as the kept cotton stitch recipe: 30 mm / 2.5 = 12 stitches"
+      }
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "handle strap",
+    "toward": "+y",
+    "at": {
+      "mm": [
+        0,
+        140,
+        0
+      ],
+      "is": "OURS",
+      "src": "the strap's top, 10 mm under its end, on its centre line, straight above the seam's middle"
+    },
+    "grip": {
+      "mm": [
+        [
+          -12,
+          140,
+          0
+        ],
+        [
+          0,
+          140,
+          0
+        ],
+        [
+          12,
+          140,
+          0
+        ]
+      ],
+      "is": "OURS",
+      "src": "the crosshead's jaw holds the strap across its width, so a light strip cannot swing round one point (FORMAT trap)"
+    },
+    "speed": {
+      "mm/s": 10,
+      "is": "OURS",
+      "src": "a slow, steady lift: static"
+    },
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle: the strap hangs still from its seam"
+    },
+    "cell": {
+      "N/mm": 100,
+      "is": "GUESS",
+      "src": "the machine's load cell in series with a short length of real canvas strap (the cloth here is rigid, so its stretch goes in the cell). At 100 N/mm the 224 N key is reached after about 2.2 mm, about 0.22 s"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "the testing machine stands on the floor beside the jaw and pulls the strap up: its frame pushes back on the floor, not on the jaw",
+    "until": {
+      "s": 3,
+      "is": "OURS",
+      "src": "the key comes about 0.34 s after the start (1.342 s in the round-2 sweep), which leaves over 1.6 s of room"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (bag), BEFORE any run of this recipe, by hand from the shelf's thread row and A&E's seam rule as FORMAT.md gives it",
+    "load": {
+      "N": 224.2,
+      "is": "SOURCED",
+      "src": "American & Efird's lockstitch rule as the shelf uses it (sewing.mjs seamPerCm): seam strength a inch = SPI x thread single-end strength (lb) x 1.5. T-24 core-spun 2.8 lb (shelf row, SOURCED); SPI = 25.4 / 2.5 = 10.16; 10.16 x 2.8 x 1.5 = 42.672 lb a inch x 4.44822 N/lb = 189.82 N a inch = 7.4731 N a mm; x the 30 mm seam = 224.19 N (12 stitches of 18.68 N). Cross-check: the same rule with cotton tex 40 (soft) 1.8 lb on 50 mm gives 240.2 N, the kept stitch-cotton-thread key"
+    },
+    "how": "The strap hangs still from its seam. Drawn up, the pull rises through the 12 stitches, shared evenly because the pull is on the row's middle. At about 224 N the stitches go, re-share, and go: the strap comes off the bag. 10 kg carried by one handle is 49.05 N on this sewn end (98.1 N / 2 ends), so it lets go at about 4.6 x the 10 kg carry. Carried by both handles, 24.5 N an end, it is about 9 x",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "start.seam.broken",
+        "atMost": {
+          "count": 0,
+          "is": "OURS",
+          "src": "before the pull the seam holds the strap's own 3 g with no stitch lost"
+        }
+      },
+      {
+        "read": "end.seam.broken",
+        "key": {
+          "count": 12,
+          "is": "OURS",
+          "src": "30 mm / 2.5 mm = 12 stitches: when the strap is off, every one of them has gone"
+        },
+        "tolerance": {
+          "share": 0.05,
+          "is": "OURS"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the stitch joint breaks each stitch at the same seamPerCm (A&E rule x the T-24 row) the key is worked from, so this checks the REPLAY (the row sharing the pull evenly, the jaw holding, the light strip settling, the same peak at every step and rate), not A&E's number. The 10 kg margin is plain statics (98.1 N over the sewn ends) and is NOT read by the run: the runner pulls to failure, it cannot hold a dead 98.1 N and read 'still holding'"
+  },
+  "untested": [
+    "the canvas itself: there is no canvas BREAK row on the shelf, so the strap tearing across, the panel tearing round the needle holes, and the stitches pulling through the weave are not modelled. Only the thread snapping is. A real 10 oz duck tote often fails by the cloth tearing at the seam line before the thread",
+    "a real tote handle end is box-and-X stitched (four sides and two diagonals, about 4-6 rows across); this is ONE row across, the weakest honest version, so a real bag should hold more",
+    "the other three handle ends and the share between them; the bag's side and bottom seams; the gusset and the shopping pushing out on the panel. The jaw stands for all the contents as one pull",
+    "the pull angle: a hand gathers a handle's two ends inward (about 20-30 deg), which peels the seam's end stitches first; here the pull is straight along the strap",
+    "jerks: swinging a bag up or a bump while walking can double the load for an instant; the pull here is slow and steady",
+    "the canvas and the strap stretching: the cloth is rigid in this engine and the strap's give is folded into the load cell (GUESS)",
+    "wet canvas, worn thread, sunlight: the key is new, dry thread at 20 C",
+    "the jaw's 2000 N squeeze lives only in the jaw weld's slip limit: the engine never puts it on the plates as a force, so the bench meter checks the bolts against the seam pull only. The bolts were checked by hand against the squeeze instead (about 106 N pull and 500 N shear a bolt, against 11.7 kN proof and 9.6 kN shear; see joinedBy). That hand check is not run",
+    "carrying 10 kg itself: the run pulls to failure; it does not hang 10 kg and watch it hold"
+  ]
+}

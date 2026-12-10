@@ -1,0 +1,260 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "glue lap joint: two pine boards, PVA, pulled apart in shear",
+  "words": "glue glued gluing pva wood glue yellow glue white glue lap joint lap overlap overlapping board boards pine plank adhesive bond bonded shear test pull pulled apart joint recipe",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "Board A lies on the bench, its end against the bench stop, an F-clamp squeezing its back end down onto the bench. Board B lies on top, its end overlapping A by 25 mm, glued there with PVA; its other end hangs just clear of the stop (the stop is lower than the board). The testing machine grips B's far end at the height of the glue line and pulls along the boards until the joint lets go (the idea of ASTM D905: the load in the plane of the glue).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate (20 substeps at 240 Hz)"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "step sweep Dec 1 (60 Hz frames, clamp turned on over 0.2 s): 600 Hz -44%, 1200 -27%, 2400 -11.5% (outside the 10% key), 4800 -3.5%, 9600 -2.4%. The weld is a stiff beam; coarser steps let the pull run ahead of it and it reads a false early shear. 4800 is the coarsest step that lands inside the key: the honest minimum, not a tuned one."
+    }
+  },
+  "parts": [
+    {
+      "name": "bench top",
+      "kind": "bench",
+      "material": "pine",
+      "shape": "box",
+      "why": "the shop bench: the ground",
+      "size": {
+        "mm": [
+          700,
+          40,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          -20,
+          0
+        ],
+        "is": "OURS"
+      },
+      "group": "the testing bench",
+      "groupWhy": "round 3 (recipe library, the builder): the stop is screwed to the bench top and the testing machine is built on that same bench: one rigid frame (benchcheck.mjs carries the group as one piece). The stop's screws are not modelled (NOT TESTED)"
+    },
+    {
+      "name": "bench stop",
+      "kind": "bench",
+      "material": "pine",
+      "shape": "box",
+      "why": "a stop screwed to the bench: A's end bears on it",
+      "size": {
+        "mm": [
+          300,
+          15,
+          120
+        ],
+        "is": "OURS",
+        "src": "wider than the boards, as a real stop is (Dec 1: a stop exactly as wide as the board, flush, let the pair squirt out sideways at 5 kN: a degenerate edge-on-edge contact); 15 mm tall, lower than the 19 mm board, so B's free end hangs clear (Dec 1: a 19 mm stop also propped B's far end, a second load path that bent the glue line and peeled it at 8.2 kN; a shear rig leaves the free half unsupported)"
+      },
+      "at": {
+        "mm": [
+          150,
+          7.5,
+          0
+        ],
+        "is": "OURS"
+      },
+      "group": "the testing bench",
+      "groupWhy": "round 3 (recipe library, the builder): the stop is screwed to the bench top and the testing machine is built on that same bench: one rigid frame (benchcheck.mjs carries the group as one piece). The stop's screws are not modelled (NOT TESTED)",
+      "joinedBy": {
+        "kind": "screw",
+        "size": "#8 wood screw",
+        "count": 10,
+        "t1": 15,
+        "t2": 35,
+        "is": "OURS",
+        "why": "two rows of five #8 x 2 in wood screws through the 15 mm stop into the 40 mm bench top (35 mm in): what holds a stop on a bench. benchcheck.mjs groupJoint gives each 1520.6 N sideways (EC5 (8.6) mode d with the rope effect) and 4274.6 N along (Wood Handbook screw grip): 15.2 kN across, 42.7 kN along for the ten. Round 2: a group is a joint with limits (the Checker's 1 mm fin)"
+      }
+    },
+    {
+      "name": "board A",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "size": {
+        "mm": [
+          300,
+          19,
+          40
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -150,
+          9.5,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "board B",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "size": {
+        "mm": [
+          300,
+          19,
+          40
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          125,
+          28.5,
+          0
+        ],
+        "is": "OURS"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "clamp",
+      "between": [
+        "board A",
+        "bench top"
+      ],
+      "name": "F-clamp on A's back end",
+      "at": {
+        "mm": [
+          -270,
+          19,
+          0
+        ],
+        "is": "OURS",
+        "src": "on A's top face, 30 mm from its back end"
+      },
+      "pushes": "-y",
+      "squeeze": {
+        "N": 2000,
+        "is": "GUESS",
+        "src": "a hand-tightened steel F-clamp squeezes about 2 kN (makers rate the bigger ones to ~5 kN; not looked up)"
+      },
+      "stiffness": {
+        "N/mm": 500,
+        "is": "GUESS",
+        "src": "a steel F-clamp's frame and screw, ~0.5 kN per mm of jaw opening (not looked up); it sets how hard the clamp pulls back if the part lifts, not the squeeze"
+      },
+      "tighten": {
+        "s": 0.2,
+        "is": "OURS",
+        "src": "the screw is turned on over 0.2 s, inside the 0.3 s settle, before the pull"
+      }
+    },
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "between": [
+        "board A",
+        "board B"
+      ],
+      "name": "PVA lap",
+      "at": {
+        "mm": [
+          -12.5,
+          19,
+          0
+        ],
+        "is": "OURS"
+      },
+      "normal": "+y",
+      "along": "+x",
+      "face": {
+        "mm": [
+          25,
+          40
+        ],
+        "is": "OURS",
+        "src": "overlap 25 mm along the boards x the 40 mm width = 1000 mm2"
+      },
+      "stiffLength": {
+        "mm": 19,
+        "is": "GUESS",
+        "src": "how much wood beside the line takes the joint's stretch (stiffness only, never strength)"
+      }
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "board B",
+    "toward": "+x",
+    "at": {
+      "mm": [
+        150,
+        -9.5,
+        0
+      ],
+      "is": "OURS",
+      "src": "B's far end, at the height of the glue line"
+    },
+    "speed": {
+      "mm/s": 5,
+      "is": "OURS",
+      "src": "slow enough to be a static test (the load rises over ~0.2 s; nothing rings)"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS",
+      "src": "after the settle: the machine takes up nothing before then"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell, 10 kN/mm"
+    },
+    "until": {
+      "s": 4,
+      "is": "OURS"
+    },
+    "reactsOn": "bench top",
+    "reactsWhy": "round 3: a bench-top testing machine: the crosshead pulls B one way and the bench frame the other (benchcheck.mjs). Without it the stop alone took the 9 kN pull and would slide off the bench"
+  },
+  "answer": {
+    "written": "2026-12-01, by the builder, BEFORE the first run of this recipe",
+    "load": {
+      "N": 9600,
+      "is": "RECALLED",
+      "src": "shear parallel to grain of loblolly pine at 12% moisture, 9.6 MPa (USDA Wood Handbook table 5-3a, as remembered; web search Dec 1 did not reach the row) x 1000 mm2 of glue line. A good PVA joint in softwood fails in the wood beside the line (Wood Handbook ch. 10: well-bonded joints are stronger than the wood), so the wood's block-shear strength is the joint's."
+    },
+    "how": "the glue line lets go in shear at about 9.6 kN; B slides off",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS",
+      "src": "round 2 of the shelf check (Dec 3): the 5 percent cap now covers pull answers; was 0.1; its sweeps read -3.5 to -4.2 percent"
+    },
+    "independent": false,
+    "notIndependent": "the glue line's shear limit IS 9.6 MPa (BREAK.pine.splitS) and the key is 9.6 MPa x area, so a wrong 9.6 would pass too: this run checks the rig, the load path and the step, not the strength"
+  },
+  "untested": [
+    "sideways (+z) and peel (+y): the rig swings round the clamp; the glue line has limits there (tension 3.2 MPa, shear 9.6 MPa) but no key was written for them",
+    "real single-lap end peel (Volkersen / Goland-Reissner): the weld checks the whole bond face as one beam section",
+    "round 2 (the builder): the stop's ten screws are checked as one group joint (sideways + pulled, EC5 (8.28)), not as ten bodies; how the screws share the load and the stop's own bending are not modelled. The crosshead's frame pushes back on the bench top (reactsOn)"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "gloss cover, the material test: a 1 m x 1 m sheet of 216 gsm gloss cover card laid flat on a steel scale pan and weighed",
+  "words": "gloss cover gloss card cover stock coated cover glossy card glossy cardstock card stock cardstock 80 lb cover 216 gsm 216 g/m2 coated paper magazine cover brochure cover postcard stock paper sheet card sheet weigh weight grammage basis weight gsm paper weight how heavy is paper",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.0002,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m is the sheet the brief asks for; 0.2 mm thick is RECALLED (80 lb gloss cover calipers about 7.5-9 pt, 0.19-0.23 mm). The thickness does not enter the weight: a cloth-form part weighs its g/m2 x its face"
+  },
+  "mass": {
+    "kg": 0.216,
+    "is": "SOURCED",
+    "src": "materials.mjs 'gloss cover' 216 g/m2 (the shelf row, as printed in 'The shelf today') x 1.000 m2"
+  },
+  "says": "One square metre of gloss cover card (216 g/m2, 0.2 mm thick) lies flat on a steel scale pan, 1200 x 40 x 1200 mm, that stands on the concrete floor. The pan is a load cell: every push on it is read every substep. Nothing else touches the pan and nothing holds the sheet but the pan under it. Once the sheet is still, the pan's mean push over half a second, divided by g, is its weight in grams. This recipe tests only the weighing. The drape from a rod and the tear are NOT tested: the shelf has no test kind that lets a sheet drape, and no strength row for gloss cover (see untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded; the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT found by my own sweep (I could not run it here). It is the weigh kind's own minimum from weigh-pine-cube.json (FORMAT.md trap: a cube on a pan rattles 8 mm/s at 600-1200 Hz and the stillness rule refuses it). A 0.2 mm sheet may need finer steps; the checker's --sweep decides, and this number moves to whatever the sweep finds"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan, a load cell: a steel plate standing on the concrete floor over its whole footprint. 100 mm wider than the sheet on every side, so the sheet's edges are never flush with the pan's (FORMAT.md trap: two faces exactly as wide as each other, flush, make a degenerate contact)",
+      "size": {
+        "mm": [
+          1200,
+          40,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          20,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 40"
+      }
+    },
+    {
+      "name": "gloss cover sheet",
+      "material": "gloss cover",
+      "shape": "box",
+      "why": "one square metre of 80 lb gloss cover card, lying flat. A cloth-form part weighs its g/m2 x its face (the two big sides: 1000 x 1000 mm), so it weighs 216 g whatever its thickness",
+      "size": {
+        "mm": [
+          1000,
+          0.2,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m (the brief); 0.2 mm thick RECALLED (80 lb gloss cover, about 7.5-9 pt caliper)"
+      },
+      "at": {
+        "mm": [
+          0,
+          40.1,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face on the pan's top (y 40.0): touching, not inside it, centred so 100 mm of pan shows on every side"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "gloss cover sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the sheet starts at rest on the pan; half a second for the contact to settle"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last half second, as the weigh kind reads it"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row and the paper trade's definition of basis weight",
+    "key": {
+      "g": 216,
+      "is": "SOURCED",
+      "src": "materials.mjs 'gloss cover' 216 g/m2 x 1.000 m2 = 216.0 g. Cross-check, by hand, from outside the engine: 80 lb cover basis weight = 80 lb a ream of 500 sheets of the cover basic size 20 x 26 in (RECALLED trade definition) = 36.287 kg / (500 x 0.508 m x 0.6604 m = 167.74 m2) = 216.3 g/m2, so 216.3 g; the two agree within 0.15%"
+    },
+    "how": "the sheet settles flat on the pan; with nothing moving faster than the settle limit and nothing but the sheet pushing on the pan, the pan's mean push over the last 0.5 s, divided by 9.81, is 216 g (2.119 N)",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; a weighing is a sum of contact pushes and should land close"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the sheet from the same 216 g/m2 row the key reads, so this checks that the pan, the contacts and the settle REPRODUCE the sheet's mass (no lost or doubled push, nothing else on the pan), not that 216 g/m2 is right. The 80 lb basis-weight sum (216.3 g/m2) is the only number from outside the engine, and it is RECALLED, not re-read"
+  },
+  "untested": [
+    "THE DRAPE IS NOT TESTED, and cannot be in the format as it stands: a part is one rigid box, so a 1 m sheet hung over a rod would stay a flat board (or tip off the rod), never drape. No test kind on the shelf (weigh, bend, break, sit, tip, slide, turn, lift, drop, roll, sway, float, rate, windlass, tackle, clay-*, hang) models a flexible sheet; 'hang' takes only a beam rope along y with a dead weight. A drape test needs a cloth body (a mesh of pieces with bending stiffness) and a sourced bending stiffness for gloss cover (Taber or Gurley): both are GAPS",
+    "THE TEAR IS NOT TESTED: breaking.mjs has NO row for gloss cover (no tensile strength, no tear index), so a pull has nothing sourced to break at, and I will not invent one. A real number would come from a TAPPI T494 tensile or T414 Elmendorf tear sheet for 80 lb coated cover: a shelf GAP. A pull on a jaw-held strip with no break row would only test the jaw's friction, which is not this material",
+    "grain direction (machine vs cross direction), moisture (paper's weight moves with the room's humidity; the row is taken as conditioned), the coating's own weight share: all inside the one 216 g/m2 row",
+    "the 0.2 mm thickness is RECALLED and does not enter the weight; a thin box under 0.5 mm may also be touchy in contact (the sink rule is 0.5 mm, deeper than the sheet is thick): if the sheet sinks or rattles at coarse steps, the minimum step must rise",
+    "the declared minimum step (2400 Hz) is the weigh kind's, not swept for this sheet"
+  ]
+}

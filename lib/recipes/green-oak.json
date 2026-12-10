@@ -1,0 +1,142 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "green oak (the material test): a rough-sawn green oak beam, 50 x 100 mm on edge, simply supported over 1 m, pushed down at midspan until it snaps",
+  "words": "green oak wet oak unseasoned oak freshly sawn oak fresh cut oak green timber green wood unseasoned timber wet timber undried wood sappy oak oak beam oak joist oak plank framing oak timber framing beam snap break breaks broken bend bending modulus of rupture MOR strength of green wood three point bend 3 point test material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A beam of green (unseasoned, wet) oak, rough-sawn 50 mm wide and 100 mm deep, is laid on edge. It is 1111.1 mm long and rests on the break kind's three-point rig: a 4 mm steel knife on a steel block at one end, and a free steel rocker link on a block at the other, 1000 mm apart. Both blocks stand on the concrete floor, and nothing else holds the beam. A testing machine's crosshead stands on the floor and pushes down on the middle of the beam's top face at 10 mm/s until the beam snaps. The beam is ten 111.11 mm pieces welded by green oak's shelf numbers (breaking.mjs BREAK 'green oak': E 8.6 GPa, ft = MOR 57 MPa). It bends by PL^3/48EI and snaps at the midspan weld when the bending stress M/Ze passes the modulus of rupture.",
+  "size": {
+    "m": [
+      1.1111,
+      0.1,
+      0.05
+    ],
+    "is": "OURS",
+    "src": "the beam as built: 1111.1 x 100 x 50 mm. The brief's 'real size' is a 1 m beam: the span is 1000 mm and each end overhangs its support by 55.6 mm"
+  },
+  "mass": {
+    "kg": 5.556,
+    "is": "SOURCED",
+    "src": "materials.mjs 'green oak' density 1000 kg/m3 (the shelf row) x 1.1111 x 0.100 x 0.050 m = 5.5555 kg. A 100 mm cube of it would be 1.000 kg"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, the studio rule"
+    },
+    "substepHz": {
+      "Hz": 38400,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate. Raised from 19200 after the round-1 sweep: at 19200 Hz the audit failed 'a bench part does not hold' at all four frame rates"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default, as pine-beam.json"
+    },
+    "minSubstepHz": {
+      "Hz": 38400,
+      "is": "OURS",
+      "src": "From the round-1 sweep of THIS recipe (checker, Dec 4), at 60 Hz frames. Read / audit at each step: 9600 Hz 19022 N, audit FAILS (bench does not hold); 19200 Hz 19016 N, FAILS (bench); 38400 Hz 19024 N, CLEAN, sink 0.010 mm; 153600 Hz 19027 N, CLEAN, sink 0 mm. Below 9600 Hz the snap is not read at all. 38400 is the coarsest step that came out clean. NOT YET SHOWN: 38400 Hz at 30/120/240 Hz frames. Sink grew with frame rate at 19200 (0.056 mm at 30 Hz to 0.152 mm at 240 Hz), so 240 Hz frames at 38400 is the run to watch. If it fails, the cause is the kind's loose 4 mm knife (see notes), not this number"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "green oak beam",
+      "material": "green oak",
+      "shape": "box",
+      "grain": "x",
+      "why": "green oak as it comes off the saw: rough-sawn, wet, grain along its length. It is loaded on edge, which is how a joist or a framing beam carries load",
+      "beam": {
+        "segments": {
+          "count": 10,
+          "is": "OURS",
+          "src": "111.11 mm pieces, as pine-beam.json: a weld sits at midspan, where the moment peaks, and each support sits under the MIDDLE of an end piece, not under a weld"
+        },
+        "along": "x"
+      },
+      "size": {
+        "mm": [
+          1111.1,
+          100,
+          50
+        ],
+        "is": "OURS",
+        "src": "a rough-sawn green 2x4: full 2 x 4 in nominal, 50 x 100 mm, because green framing oak is sold sawn to its full size and dried in place. 1111.1 mm = 10 x 111.11, so it overhangs each support by 55.6 mm"
+      },
+      "at": {
+        "mm": [
+          0,
+          160,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred over midspan, its bottom at y 110 mm: the top of the break kind's knife and link (round 1 landed on the rig here, as the loader accepted it)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "break",
+    "on": "green oak beam",
+    "span": {
+      "mm": 1000,
+      "is": "OURS",
+      "src": "a 1 m span, the brief's 1 m beam. Span/depth is 10, so bending governs, not shear"
+    },
+    "speed": {
+      "mm/s": 10,
+      "is": "OURS",
+      "src": "a static test. It snaps at about 11 mm of sag plus about 1.9 mm in the cell, about 1.3 s after the start. First mode, simply supported: (pi/2)/L^2 x sqrt(EI/m') = 1.571 x sqrt(35833 N m2 / 5.0 kg/m) = 133 Hz (round 1 said 'roughly 200': wrong, checker's hand figure). At 10 mm/s that is still far faster than the load"
+    },
+    "start": {
+      "s": 0.3,
+      "is": "OURS",
+      "src": "after the settle, as pine-beam.json"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame and load cell, as pine-beam.json"
+    },
+    "until": {
+      "s": 3,
+      "is": "OURS",
+      "src": "the snap came at 1.67-1.70 s in round 1, so this leaves room"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (green-oak material recipe), BEFORE any run of this recipe, by hand from the shelf rows printed in 'The shelf today'",
+    "key": {
+      "N": 18976,
+      "is": "SOURCED",
+      "src": "P = 4 (MOR Ze - M_self) / L. MOR = breaking.mjs BREAK 'green oak' ft 57 MPa (the row's own number; the break kind reads ft as MOR for wood). Ze = b h^2/6 = 0.050 x 0.100^2 / 6 = 8.3333e-5 m3, so MOR Ze = 4750.0 N m. The beam's own weight: w = 5.5555 kg x 9.81 / 1.1111 m = 49.05 N/m. Its midspan moment over the 1000 mm span, with 55.6 mm overhangs: w L^2/8 - w a^2/2 = 6.131 - 0.076 = 6.06 N m. L = 1.000 m. P = 4 (4750.0 - 6.06) / 1.000 = 18975.8 N. Without the self-weight correction it is 19000 N (+0.13%)"
+    },
+    "how": "The read is the peak push on the crosshead when the midspan weld snaps in tension (the bottom fibre passing MOR). Before that, the beam sags by about PL^3/48EI = 11.0 mm at the peak (E 8.6 GPa, I = 4.1667e-6 m4), with no other break. Round 1 read +0.19% to +0.44% ABOVE the key, not below as the self-weight subtraction predicted. The likely cause (the checker's reasoning, not a reading): the beam's ends turn about PL^2/16EI = 0.035 rad at the snap, so each 4 mm support carries the beam on its inner corner, about 2 mm in. That makes the real span about 996 mm, and P = 4M/L about +0.4%. The key keeps the nominal 1000 mm span; this offset is inside the band and is said here, not tuned away",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS",
+      "src": "the studio cap (TOL_CAP)"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the beam's welds are made from the same shelf row (E 8.6 GPa, ft 57 MPa) and the same section the key uses. The run checks that ten welded pieces on a free rig REPRODUCE P = 4 MOR Ze / L at every rate and step (the cut, the solver, the supports carrying what the crosshead pushes). It does NOT check that 57 MPa is green oak's real modulus of rupture. That number is only as good as the shelf row's source"
+  },
+  "untested": [
+    "the stiffness: E 8.6 GPa is not keyed here, and the answer's checks are frozen, so no sag check can be added to this recipe. The sag (PL^3/48EI = 0.581 mm per kN on this beam) needs a `bend` recipe, a sibling to this one, not yet written",
+    "the weight: the brief's 100 mm cube on a scale (key 1000 kg/m3 x 1 L = 1.000 kg) is not run here. It is a `weigh` recipe and only bookkeeping on the shelf density",
+    "which bench part gave way at 19200 Hz: the audit says only '(benches)'. The checker suspects the break kind's loose 4 mm pin knife riding on its inner corner under about 9.5 kN, the lift-lever trap in FORMAT.md. A finer step may only land that push a hair inside the edge, so a clean run at 38400 Hz is not proof the support is sound",
+    "horizontal shear along the grain: 1.5 V/A = 2.85 MPa at the snap, against the shelf's fs 19 MPa (real green oak is nearer 8-9 MPa, RECALLED). Not reached either way, and not modelled as its own crack",
+    "crushing across the grain under the crosshead and over the 4 mm knife and link: the stress there is about ten times green oak's fc90 (about 4.6 MPa green white oak, RECALLED), and fc90 is not on the 'green oak' shelf row. A real test uses a curved load block and the beam would dent deep. Not modelled",
+    "the wetness itself: drying, shrinkage, checking, and the strength gain as it seasons (Wood Handbook: dry oak is much stronger), and moisture content. The beam is one wet state, frozen",
+    "knots, grain slope, sapwood vs heartwood, white vs red oak: the key is small clear wood. A real green framing beam scatters well below it",
+    "the beam's width (z) direction: held only by contact friction on the supports",
+    "the shelf row mixes sources. ft 57 and E 8.6 match green WHITE oak in the Wood Handbook as I remember it (RECALLED), while the shelf's dry 'oak' row is northern RED oak. The checker found that fs and fc on all four green woods are ft/3 and ft/1.8 exactly: a rule, not read values. I keyed only ft, from the row, and flag the rest to the shelf team"
+  ]
+}

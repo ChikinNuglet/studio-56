@@ -2,7 +2,7 @@
 
 words: cloth paper card wire copper steel jelly playdough droop sag squash stiff stiffness real test forms fabric
 
-Do the shelf's four forms (playdough, fabric, wire, solid) behave like the real thing at real size? Run the workshop's `lib/stock/real-test.mjs`.
+Do the shelf's four forms (playdough, fabric, wire, solid) behave like the real thing at real size? Run `node lib/stock/real-test.mjs`.
 Real targets come from published values and the standard beam and self-weight formulas. Typical values; real samples vary.
 
 **Held out level by one end, how far the free end droops (share of its length)**

@@ -1,0 +1,196 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "pillow, weighed: a 50 x 70 cm bed pillow (two cotton panels with a block of polyester fibrefill between them), set on a scale pan and weighed",
+  "words": "pillow pillows bed pillow sleeping pillow head pillow cushion bolster pillowcase pillow case pillow slip pillow cover fibrefill fiberfill fibre fill fiber fill polyester fill stuffing stuffed cotton cover ticking soft squishy squash plump fluffy loft layered layers weigh weighed weight how heavy is a pillow scale pan",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.5,
+      0.1206,
+      0.7
+    ],
+    "is": "OURS",
+    "src": "a 50 x 70 cm pillow (the European pillowcase size, RECALLED), measured flat as a case is; 120 mm of loft plus two 0.3 mm cotton plies"
+  },
+  "mass": {
+    "kg": 0.54062,
+    "is": "SOURCED",
+    "src": "from the shelf rows x our sizes: materials.mjs cotton 130 g/m2 x 0.5 x 0.7 m x 2 panels = 91.0 g; materials.mjs polyester fibrefill 17 kg/m3 x 0.38 x 0.12 x 0.58 m = 449.616 g; total 540.616 g"
+  },
+  "says": "A bed pillow built in layers on a steel scale pan: a cotton bottom panel (500 x 700 mm, one ply), a block of polyester fibrefill (380 x 120 x 580 mm) lying on it, and a cotton top panel (500 x 700 mm) lying on the fill. Each panel is 120 mm wider and longer than the fill because a real case panel goes over the top AND half way down each side of the loft to the seam (380 + 2 x 60 = 500, 580 + 2 x 60 = 700). Nothing holds any layer but the one under it; the pan is the shop's load cell. The test WEIGHS it. It does NOT squash it under a head and watch it recover, because no test kind on the shelf can (see untested and the notes): this recipe is the honest half of the pillow, not the half it is for.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT for this recipe. weigh's own minimum is 2400 Hz (weigh-pine-cube: a cube on a pan rattles 8 mm/s at 600-1200 Hz); a 45.5 g ply under 450 g of fill is lighter and thinner than that cube, so the declared minimum is set one step finer. The first --sweep run decides it: if 2400 holds, lower it and say so; if 4800 does not hold, this line is wrong and the recipe fails, as it should"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints, only contacts"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan (a load cell: weigh reads every push on it every substep), a steel plate standing on the floor, 100 mm wider and longer than the pillow so no edge of the stack is flush with it",
+      "size": {
+        "mm": [
+          600,
+          20,
+          800
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor, top at 20 mm"
+      }
+    },
+    {
+      "name": "bottom panel",
+      "material": "cotton",
+      "shape": "box",
+      "why": "the underside of the pillow's cover, one ply of cotton; a cloth part weighs its g/m2 x its face (0.5 x 0.7 m), not its thickness",
+      "size": {
+        "mm": [
+          500,
+          0.3,
+          700
+        ],
+        "is": "GUESS",
+        "src": "500 x 700 OURS (the case's flat size); 0.3 mm a GUESS for a plain-weave cotton ply (not on the shelf; it does not change the weight)"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.15,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying on the pan (pan top 20 mm)"
+      }
+    },
+    {
+      "name": "fibrefill",
+      "material": "polyester fibrefill",
+      "shape": "box",
+      "why": "the stuffing: loose polyester fibre at the shelf's density, as one block (the engine has no soft fill; it is a rigid box here and cannot squash)",
+      "size": {
+        "mm": [
+          380,
+          120,
+          580
+        ],
+        "is": "OURS",
+        "src": "the loft inside a 500 x 700 case: 120 mm high, and 60 mm in from each panel edge (each panel's edge runs 60 mm down the side to the seam)"
+      },
+      "at": {
+        "mm": [
+          0,
+          80.3,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying on the bottom panel (its top 20.3 mm)"
+      }
+    },
+    {
+      "name": "top panel",
+      "material": "cotton",
+      "shape": "box",
+      "why": "the top of the cover, one ply of cotton, lying on the fill; where a head would go",
+      "size": {
+        "mm": [
+          500,
+          0.3,
+          700
+        ],
+        "is": "GUESS",
+        "src": "as the bottom panel"
+      },
+      "at": {
+        "mm": [
+          0,
+          140.45,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying on the fill (its top 140.3 mm)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "bottom panel",
+      "fibrefill",
+      "top panel"
+    ],
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "the stack starts touching and still; a second to settle"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS"
+    },
+    "until": {
+      "s": 3,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run, by hand from the shelf rows printed in this run's brief",
+    "key": {
+      "g": 540.62,
+      "is": "SOURCED",
+      "src": "materials.mjs rows (shelf today): cotton 130 g/m2, polyester fibrefill 17 kg/m3. Panels: 130 x 0.500 x 0.700 = 45.50 g each, 91.00 g both. Fill: 17 x 0.380 x 0.120 x 0.580 = 17 x 0.026448 = 0.449616 kg = 449.616 g. Pillow: 540.616 g"
+    },
+    "how": "the pan's mean push over the last 0.5 s, divided by g, once nothing moves faster than the settle limit and only the pillow's own layers touch the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "well under the 5% cap; the cube weighed 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs each part by the same shelf density and g/m2 the key uses, so this checks that the layered stack settles, carries its whole weight through the pan and nothing else, and does not lose or gain a layer (a ply slipping off, the fill sinking through the cloth onto the pan is still weighed, but a layer falling off the pan is not) - not that 17 kg/m3 is the right density for a stuffed pillow"
+  },
+  "untested": [
+    "THE TEST THE PILLOW IS FOR: squashing under a head and springing back. Not run. No test kind on the shelf compresses a soft body and lets it recover: the rigid world has no soft solid (the fibrefill is a rigid box and would read as a stone under a press), the MPM kinds (clay-press, clay-drop, clay-words) take only the plasticine rows (mpm.mjs CLAY) and refuse anything but modelling clay, and rate is a music-wire coil only. A pull/press on this build would test nothing a pillow does. GAP: it needs a sourced load-deflection and recovery row for polyester fibrefill (a compression-set style test: squash to a share, hold, release, read the loft that comes back) and a soft-solid kind or an MPM row for fibre",
+    "the cover's seams: the two panels are not sewn (they do not touch: the fill is between them). A stitch joint needs a shared face; a real case's seam at mid-loft is not built",
+    "the shape: a real pillow is a rounded bag; here the panels are flat sheets whose 60 mm edges stick out over air instead of running down the sides. The weight is right, the outline is not",
+    "the fill density: 17 kg/m3 is the shelf's loose fibrefill; a stuffed pillow may be packed denser (a real 50 x 70 pillow carries 500-800 g of fill, RECALLED; this one 450 g)",
+    "the cotton's thickness (0.3 mm, GUESS); a cloth part's weight does not depend on it",
+    "a head's weight (about 4.5-5 kg for an adult, RECALLED) on it: not run, for the reason in the first line",
+    "washing, wear, clumping of the fill, the cotton tearing"
+  ]
+}

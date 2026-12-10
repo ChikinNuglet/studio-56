@@ -1,0 +1,147 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "gloss text (the material test): a 1 m x 1 m sheet of 105 gsm coated paper laid flat on a steel weighing pan, weighed by what it pushes",
+  "words": "gloss text glossy paper gloss paper coated paper coated text gloss coated text stock magazine paper brochure paper flyer paper art paper gloss art paper C2S coated two sides 70 lb text 105 gsm 105 g/m2 grammage basis weight paper weight sheet of paper a square metre of paper weigh weighing scale pan how heavy is paper",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      9e-05,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m (the brief); 0.09 mm thick is a GUESS: 105 g/m2 over a coated sheet's ~1.15 g/cm3 (coated papers are denser than uncoated, RECALLED), not read off a mill sheet"
+  },
+  "mass": {
+    "kg": 0.105,
+    "is": "SOURCED",
+    "src": "materials.mjs gloss text row, 105 g/m2 (the shelf today) x 1.000 m2"
+  },
+  "says": "A single sheet of gloss text, 1000 x 1000 mm and 0.09 mm thick, lies flat on a steel weighing pan (1200 x 50 x 1200 mm, a bench part standing on the concrete floor, wider than the sheet on every side so no two faces are flush). Nothing else touches the pan and nothing holds the sheet: it rests under 9.81 m/s2. After it settles, the pan's every-substep push is averaged over a window and divided by g. That is the sheet's grammage times its area, which is what a paper is sold by. The brief's other two questions (drape from a rod, tear at a sourced strength) cannot be asked honestly with the shelf as it stands: see untested and the notes.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, the studio rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "weigh's own minimum (FORMAT.md: a weighing at 600-1200 Hz rattles and the stillness rule refuses it; weigh-pine-cube holds at 2400). NOT yet swept for this sheet: the first --sweep --pull must confirm it or raise it, and this label then becomes OURS with that sweep named"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing pan: a steel plate standing on the floor, read as a load cell every substep by the weigh kind. 200 mm wider than the sheet each way (two faces exactly as wide, flush, make a degenerate contact)",
+      "size": {
+        "mm": [
+          1200,
+          50,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          25,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 50"
+      }
+    },
+    {
+      "name": "gloss text sheet",
+      "material": "gloss text",
+      "shape": "box",
+      "why": "one sheet of 105 gsm coated text paper, a square metre. A cloth-form part weighs its g/m2 x its face, so its weight is 105 g whatever its thickness",
+      "size": {
+        "mm": [
+          1000,
+          0.09,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1000 x 1000 mm from the brief (OURS); the 0.09 mm caliper is a GUESS (105 g/m2 / ~1.15 g/cm3, RECALLED density of coated paper)"
+      },
+      "at": {
+        "mm": [
+          0,
+          50.045,
+          0
+        ],
+        "is": "OURS",
+        "src": "lying flat, its bottom face ON the pan's top (y 50), centred, 100 mm in from the pan's edge on every side"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "gloss text sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "a sheet set down flat has almost nothing to settle; 0.5 s lets the contact come to rest"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over 0.2 s, as weigh-pine-cube"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "room for the stillness rule to be met and the window read"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (gloss text material test), BEFORE the first run, from the shelf row alone",
+    "key": {
+      "g": 105,
+      "is": "SOURCED",
+      "src": "materials.mjs gloss text: 105 g/m2 (shelf today) x 1.000 m x 1.000 m = 105.0 g. 105 g/m2 is a standard coated text grammage (about 70 lb US text, RECALLED)"
+    },
+    "how": "the sheet rests flat on the pan; once nothing moves faster than the settle limit and nothing but the sheet touches the pan, the pan's mean push over the last 0.2 s divided by g reads 105 g",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% cap; the weigh references read 0.000%, so 2% leaves room only for contact jitter on a thin, light sheet"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the sheet its mass from the SAME 105 g/m2 x face the key uses, so this does not test that 105 g/m2 is right for real gloss text. It tests the replay: that a 0.09 mm, 105 g, 1 m wide sheet settles on a pan without sinking, rattling or tunnelling at every frame rate and step, that the pan alone carries it, and that the pan's push sums to its weight"
+  },
+  "untested": [
+    "DRAPE: the brief asks for the sheet hung from a real rod, draping under gravity with no pin. The rigid world builds a cloth part as ONE rigid box: it cannot fold, sag or drape, and there is no drape test kind on the shelf (hang takes only a beam of welded pieces along y with a BREAK row, and gloss text has none). Not run; not faked as a pull",
+    "TEAR: the brief asks for a pull to tear at its sourced strength. The shelf has no BREAK row, tensile index or tear (Elmendorf) row for gloss text, and a strength may not be invented. A pull in a jaw would only test the jaw's slip. Not run: a sourced tensile row (e.g. ISO 1924-2 / TAPPI T494 tensile index for a coated woodfree 105 g/m2, both directions, machine and cross) is the gap",
+    "machine vs cross direction: real paper is ~2x stronger and stiffer along the machine direction; the sheet here has no grain at all",
+    "moisture: grammage is defined on a sheet conditioned at 23 C / 50% RH (ISO 187, RECALLED); the studio is 20 C and the sheet's mass does not change with humidity",
+    "the caliper (0.09 mm) is a GUESS and changes nothing read here (a cloth part's weight is gsm x face); it matters only for contact",
+    "the coating cracking at a fold, stiffness in bending, curl: not modelled"
+  ]
+}

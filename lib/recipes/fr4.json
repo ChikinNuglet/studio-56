@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "fr4 (the material test): a 100 mm cube of FR-4 glass-epoxy laminate set on a scale pan and weighed",
+  "words": "fr4 FR-4 fr-4 fiberglass board fibreglass board glass epoxy glass-epoxy laminate epoxy glass laminate circuit board material pcb board pcb substrate printed circuit board blank woven glass epoxy sheet insulating board green board electrical laminate cube block weigh weight weighing scale how heavy density material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's cube: 100 mm on a side, one litre"
+  },
+  "mass": {
+    "kg": 1.85,
+    "is": "SOURCED",
+    "src": "materials.mjs fr4 row, 1850 kg/m3 (the shelf as generated at this run's start) x 0.001 m3"
+  },
+  "says": "A 100 mm cube of FR-4 (woven glass cloth in flame-retardant epoxy, the board printed circuits are etched on) is set down on the pan of a scale, a steel plate standing on the concrete floor whose every push is read as a load cell. Nothing else touches the pan or the cube. Once the cube has settled, the scale reads the mean push over a short window and divides by g. The cube should weigh its density times one litre. Only the weighing half of the material test is built here: the bending and breaking half cannot be keyed, because the shelf has no E and no BREAK row for fr4 (see untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "carried from weigh's own minimum (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh-pine-cube.json holds at 2400). NOT yet re-swept for this cube: the first --sweep run must confirm it, and if it does not hold, this number changes to the coarsest step that does"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this build"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale: a steel pan standing on the floor over its whole footprint, read as a load cell every substep (the weigh kind's pan). It is wider than the cube on every side so no two faces are flush and equally wide (FORMAT.md trap)",
+      "size": {
+        "mm": [
+          300,
+          20,
+          300
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "fr4 cube",
+      "material": "fr4",
+      "shape": "box",
+      "why": "the material under test: one litre of FR-4. Real FR-4 is a laminate; a 100 mm block is a stack of sheets bonded or a thick plate machined down. Weight does not care which",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan's top (y 20): centre 50 mm above it, in the middle of the pan"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "fr4 cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the cube has settled on the pan (it starts touching, at rest)"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s, as weigh-pine-cube"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12, by the builder, BEFORE any run of this recipe, from the shelf row printed at this run's start",
+    "key": {
+      "g": 1850,
+      "is": "SOURCED",
+      "src": "m = rho x V = 1850 kg/m3 (materials.mjs fr4 row, as printed in 'The shelf today') x (0.100 m)^3 = 1.850 kg = 1850.0 g"
+    },
+    "how": "the cube settles on the pan; the pan's load cell reads its weight, every substep; the mean push over the read window divided by g is 1850 g. A ballast block, a prop or anything else pushing on the pan fails the event (weigh's round-2 rule: every body pushing on the pan must be in build)",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "inside the 5% cap; weigh-pine-cube read 0.000%, so 2% is room for the pan's ring, not for a wrong density"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the same materials.mjs fr4 density the key uses (1850 kg/m3). This run checks that the scale, the settle and the step reproduce rho x V with nothing else holding the cube; it does not check that 1850 kg/m3 is what real FR-4 weighs"
+  },
+  "untested": [
+    "BENDING: the shelf has no E for fr4 (materials.mjs lists none, breaking.mjs has no fr4 row), so the 1 m beam's sag by PL^3/48EI cannot be keyed from the shelf. Not built, not faked",
+    "BREAKING: no MOR (flexural strength) for fr4 on the shelf, so the beam's snap cannot be keyed. FR-4 is brittle in bending, it does not yield like a metal or crush like stone; break would be the right test once a row exists. GAP",
+    "FR-4 is a laminate and not the same in every direction: stiffer and stronger along the glass warp than the fill, far weaker through its thickness (layers can split apart). The engine's solid is one isotropic block",
+    "copper cladding, moisture uptake, heat (its glass transition near the soldering temperature): none modelled; the cube is bare dry laminate at 20 C",
+    "the density row's own label in materials.mjs was not visible in the generated shelf list; the key inherits whatever that row is (SOURCED, RECALLED or GUESS)"
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "lever, first class: an oak plank on the square edge of a steel block, a steel weight on its short arm lifted by a push on its long arm",
+  "words": "lever levers leverage lever arm fulcrum pivot pivot point seesaw see-saw teeter totter crowbar pry bar prybar pry prying plank on a block plank lever first class lever class 1 lever law of the lever Archimedes moment moments torque balance mechanical advantage effort load effort arm load arm force times distance oak plank oak board",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1.5,
+      0.025,
+      0.14
+    ],
+    "is": "OURS",
+    "src": "the lever itself: a 1.5 m oak plank, 25 mm thick, 140 mm wide"
+  },
+  "mass": {
+    "kg": 3.94,
+    "is": "RECALLED",
+    "src": "1.5 x 0.025 x 0.14 m = 0.00525 m3 x oak at about 750 kg/m3 (white oak, remembered, NOT re-read from materials.mjs). The engine uses whatever materials.mjs says. The key does not depend on it: the plank's centre sits on the pivot"
+  },
+  "says": "A 1.5 m oak plank (25 x 140 mm, grain along it) lies flat across two steel blocks that stand on the concrete floor. The fulcrum is a 100 mm steel block whose +x top edge is the pivot, and the plank is centred exactly on that edge, so its own weight turns it neither way. The other block is a rest under the plank's -x end. A low, wide 9.42 kg steel weight (200 x 50 x 120 mm) sits on the plank with its centre 300 mm on the -x side of the pivot, so at rest the plank leans on the rest. A testing machine's crosshead is brought onto the plank's top 600 mm on the +x side of the pivot and pushes straight down at 5 mm/s. The plank turns about the block's edge and the weight rises. The push is read when the weight has risen 2 mm, which is also when the plank has left the rest. The law of the lever says that push is W x 300 / 600, half the weight. Nothing is pinned and nothing is bolted. The fulcrum is one box standing on the floor, and its edge is the knife.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 9600,
+      "is": "GUESS",
+      "src": "NOT SWEPT. This builder could not run run.mjs in this seat. 9600 is a guess between weigh's 2400 (a part resting on a part) and slide's 19200 (friction-held). The weight is friction-held on a plank tilting only 0.38 deg, far from slipping. The checker's sweep must replace this number or the recipe must not be kept"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this build"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "fulcrum block",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the fulcrum. One steel block standing on the floor; its +x top edge (x = 0) is the pivot. A square edge is a real knife, and one heavy box on a real footprint needs no bolt. The lift reference failed because a 4 mm knife stood loose on a second bench and its corner load tipped it. Here the lever's push lands on this block's own footprint edge, and its own 70.7 kg (as benchcheck counts a bench's weight) keeps the resultant inside the footprint",
+      "size": {
+        "mm": [
+          100,
+          300,
+          300
+        ],
+        "is": "OURS",
+        "src": "100 mm along the plank: narrow enough that the plank plus weight lean onto the rest (their joint centre is about 150 mm on the -x side). 300 mm across: wider than the plank's 140 mm (two flush faces of equal width are a degenerate contact)"
+      },
+      "at": {
+        "mm": [
+          -50,
+          150,
+          0
+        ],
+        "is": "OURS",
+        "src": "the +x face at x = 0, the top at 300 mm, standing on the floor"
+      }
+    },
+    {
+      "name": "rest block",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the rest under the plank's -x end, the way a lever lies on the ground before you lean on it. The plank lifts off it before the read. Without a rest, the plank and weight would sit on the fulcrum's -x edge, not balance on its +x edge",
+      "size": {
+        "mm": [
+          60,
+          300,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -710,
+          150,
+          0
+        ],
+        "is": "OURS",
+        "src": "under the plank's last 70 mm at the -x end, the top at 300 mm, level with the fulcrum"
+      }
+    },
+    {
+      "name": "oak plank",
+      "material": "oak",
+      "shape": "box",
+      "grain": "x",
+      "why": "the lever: a 1.5 m oak plank, flat",
+      "size": {
+        "mm": [
+          1500,
+          25,
+          140
+        ],
+        "is": "OURS",
+        "src": "the brief's real size, 1.5 m; a 1 in x 5.5 in board, roughly"
+      },
+      "at": {
+        "mm": [
+          0,
+          312.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred ON the pivot edge (x = 0), so its own weight has no arm about the pivot; lying on both blocks' tops (300 mm)"
+      }
+    },
+    {
+      "name": "steel weight",
+      "material": "steel",
+      "shape": "box",
+      "why": "the load: a low, wide steel block. A tall weight on a narrow bar rocks; this one is 50 mm tall on a 140 mm plank",
+      "size": {
+        "mm": [
+          200,
+          50,
+          120
+        ],
+        "is": "OURS",
+        "src": "0.0012 m3 of steel, 9.42 kg at 7850 kg/m3"
+      },
+      "at": {
+        "mm": [
+          -300,
+          350,
+          0
+        ],
+        "is": "OURS",
+        "src": "its centre 300 mm on the -x side of the pivot (the load arm), sitting on the plank's top (325 mm)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "lift",
+    "lever": "oak plank",
+    "weight": "steel weight",
+    "effort": {
+      "mm": [
+        600,
+        12.5,
+        0
+      ],
+      "is": "OURS",
+      "src": "plank-local: on its top face, 600 mm on the +x side of the pivot (the effort arm), on its centre line"
+    },
+    "speed": {
+      "mm/s": 5,
+      "is": "OURS",
+      "src": "slow: the effort point travels 4 mm to the read in 0.8 s, and the lever turns at a steady rate (no angular acceleration in the read)"
+    },
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle; lift brings the crosshead onto the point where it is at start (load.touch)"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell, as in the kept recipes"
+    },
+    "until": {
+      "s": 2.5,
+      "is": "OURS",
+      "src": "the read comes about 0.8 s after start; the rest is room"
+    },
+    "rise": {
+      "mm": 2,
+      "is": "OURS",
+      "src": "small, so the arms barely change with the tilt (0.38 deg). The plank's -x end has risen 5 mm by then, so it is off the rest"
+    }
+  },
+  "answer": {
+    "written": "2026-12-03, the builder (lever), BEFORE any run. No run has been made: this builder could not run run.mjs",
+    "key": {
+      "N": 46.205,
+      "is": "RECALLED",
+      "src": "the law of the lever about the pivot edge: F b = W a. W = 0.2 x 0.05 x 0.12 m = 0.0012 m3 x 7850 kg/m3 (steel, RECALLED as materials.mjs's value, not re-read) x 9.81 = 92.410 N. a = 300 mm, b = 600 mm, F = 92.410 x 300 / 600 = 46.205 N. The plank's own weight acts on the pivot line: no arm. At the 2 mm rise (0.38 deg) the weight's arm shrinks by 50 sin(theta) = 0.33 mm and the effort arm grows by 25 sin(theta) = 0.17 mm, so the push reads about 0.14% under the key (inside the band; not corrected)"
+    },
+    "how": "the crosshead's push, the mean of the last 20 ms, when the steel weight has risen 2 mm. Before that the plank lies on the fulcrum's top and the rest; once the push passes W a / b it turns about the fulcrum's +x edge, leaves the rest and lifts the weight at a steady push",
+    "tolerance": {
+      "share": 0.03,
+      "is": "OURS",
+      "src": "under the 5% cap; the geometric drift is about 0.14%"
+    },
+    "independent": false,
+    "notIndependent": "the arms (300 and 600 mm) are statics and independent of the engine. The weight W comes from the same steel density the engine uses (materials.mjs), so the key checks that the replay balances moments about a box edge (contact, friction, the turn). It does not check what steel weighs"
+  },
+  "untested": [
+    "CLASS 2 AND CLASS 3 ARE NOT IN THIS RECIPE. With a weight as the load, a class 2 lever (wheelbarrow: fulcrum at the end, load in the middle) and a class 3 lever (tweezers, a forearm: effort in the middle) both need the effort to push UP. The lift kind's crosshead only pushes down. A 'pull' load toward +y exists, but its runner reads the peak when a joint breaks, not a balance, and nothing breaks in a lever. Putting the fulcrum overhead does not help: with gravity as the load, a downward effort can only make class 1. The format as it stands cannot express them. They need lift to accept an upward effort (toward +y, a pull through the cell). Two more recipes are waiting on that",
+    "LIFT MAY NOT PASS YET: the brief says lift can't pass (no steel bolts on the shelf). This recipe avoids the loose-knife fault (one fulcrum block standing on the floor, its own edge the knife, no bench on a bench). If the lift kind itself is gated, this recipe waits for bolts like the reference",
+    "the plank is one rigid body: oak's stiffness, its bending under the weight (a few tenths of a mm) and its breaking are not tested",
+    "crushing of the oak across the grain under the steel edge (about 140 N on a line 140 mm long) is not modelled",
+    "the weight sliding off at larger tilts: friction steel on oak is never tested here (0.38 deg)",
+    "the pivot's own slip along the plank: held only by contact friction",
+    "the plank's width (z) direction: held only by contact friction"
+  ]
+}

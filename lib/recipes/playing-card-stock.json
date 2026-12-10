@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "playing card stock (the material test): a 1 m x 1 m sheet of playing card stock laid flat on a steel scale pan, weighed",
+  "words": "playing card stock card stock cardstock card board cardboard paperboard playing card playing cards deck of cards poker card bridge card casino card card blank blank card black core card 310 gsm gsm grammage sheet weight paper weight heavy paper thick paper card sheet material test weigh weighing",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "One sheet of playing card stock, 1000 x 1000 mm, about 0.3 mm thick, is laid flat on the steel pan of a floor scale. The pan stands on the concrete floor and is wider than the sheet on every side, so the whole sheet rests on it and nothing else touches it. Nothing holds the sheet down: it lies there under gravity. Once it is still, the pan reads every push on it every substep, and the mean push over the read window divided by g is the sheet's mass. The answer is the shelf's grammage times the sheet's area. This recipe ONLY weighs. The drape over a rod and the tear are not here, because the shelf cannot test them today (see untested and the notes).",
+  "size": {
+    "m": [
+      1,
+      0.0003,
+      1
+    ],
+    "is": "OURS",
+    "src": "the brief's 1 m x 1 m sheet; thickness 0.3 mm RECALLED (playing cards run about 0.28-0.32 mm), not used by the weight (a fabric-form part weighs gsm x face)"
+  },
+  "mass": {
+    "kg": 0.31,
+    "is": "SOURCED",
+    "src": "materials.mjs 'playing card stock' 310 g/m2 (shelf row, as printed in 'The shelf today') x 1.000 m2"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT yet found by a sweep of THIS recipe: taken from the weigh kind's documented minimum (FORMAT.md weigh trap: a cube on a pan jitters at 600-1200 Hz, so weigh's minimum is 2400 Hz). The checker's --sweep must confirm it holds for a 0.3 mm sheet, or raise it"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the steel pan of a floor scale (a load cell under a plate), standing directly on the concrete floor over its whole footprint. It is 100 mm wider than the sheet on every side, so no edge of the card hangs over its edge (the flush-edge trap)",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "card sheet",
+      "material": "playing card stock",
+      "shape": "box",
+      "why": "the sheet under test, laid flat. It is a fabric-form material, so it weighs its g/m2 x its face (1000 x 1000 mm), whatever its thickness. In the rigid engine it is one stiff plate: it lies flat and cannot drape",
+      "size": {
+        "mm": [
+          1000,
+          0.3,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m from the brief; 0.3 mm thick RECALLED (typical playing card caliper 0.28-0.32 mm)"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.15,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face exactly on the pan top (y 20): touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "card sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the sheet starts resting, so the settle is short; 0.5 s of free settle before reading"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over half a second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room past the window"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE the first run, from the shelf row and the sheet's area",
+    "key": {
+      "g": 310,
+      "is": "SOURCED",
+      "src": "materials.mjs 'playing card stock' 310 g/m2 (the shelf row printed in 'The shelf today'; its own citation is in materials.mjs and was not re-read by me) x 1.000 m x 1.000 m = 310.0 g"
+    },
+    "how": "the sheet lies still on the pan, and the pan's mean push over the window divided by 9.81 reads 310 g. The event, per the weigh kind: everything has settled under the speed limit, and only the sheet pushes on the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "well inside the 5% cap; the cube and the clay ball weighed at 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the sheet its mass from the same 310 g/m2 x face the key uses. This checks that the sheet rests on the pan alone and the pan reads all of its weight at every step and rate (no prop, no sink, no jitter). It does not check that playing card stock really is 310 g/m2."
+  },
+  "untested": [
+    "DRAPE: the brief asks for the sheet hung from a real rod, draping under 9.81 with no pin. NOT TESTED: the shelf has no drape or bending-stiffness test kind for a sheet. 'hang' takes only a beam part along y (a rope), and a fabric-form part is ONE rigid box in this engine, so laid over a rod it would balance as a stiff plate, not drape. Card stock also has no bending-stiffness row (Taber stiffness or E) on the shelf. A STUDIO GAP, written here instead of faked",
+    "TEAR: the brief asks for the sheet pulled until it tears at its sourced strength. NOT TESTED: there is no BREAK row for 'playing card stock' (no tensile strength, e.g. a TAPPI T494 or ISO 1924 value), so no number exists to tear it at, and no joint kind tears a sheet through its own body (glue lines, stitches and jaws are joints; the 'jaw' only slips). Gripping it in a jaw and pulling would test friction in the jaw, not the card. A STUDIO GAP: it needs a sourced tensile row (N per 15 mm width, MD and CD) before any tear recipe can be keyed",
+    "the sheet's real thickness, stiffness, curl and moisture (paperboard weight moves with humidity; the key is the shelf's nominal grammage at whatever condition its source states)",
+    "friction between card and steel: whatever touch.mjs pairs for it, possibly the filler. It is not read, since nothing slides in a weighing",
+    "the sheet is one rigid plate: it cannot sag into the pan, wrinkle or flutter"
+  ]
+}

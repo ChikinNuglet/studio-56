@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "brick, the material test: a 100 mm cube of fired clay brick set on a scale pan and weighed",
+  "words": "brick bricks red brick clay brick fired clay brick building brick common brick solid brick masonry brickwork block cube brick cube 100 mm cube weigh weighing weight scale how heavy is a brick heavy density kg per litre mass material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "a 100 mm cube sawn from solid fired clay brick; a whole brick is about 215 x 65 x 102.5 mm (RECALLED), so the cube is a cut test piece, not a brick as laid"
+  },
+  "mass": {
+    "kg": 1.9,
+    "is": "SOURCED",
+    "src": "materials.mjs brick 1900 kg/m3 (shelf row) x 0.001 m3"
+  },
+  "says": "A 100 mm cube of solid fired clay brick (1.900 kg by the shelf's density) is set down on a steel scale pan. The pan is a bench part that stands on the concrete floor and reads every push on it every substep. Nothing else touches the pan or the cube, and no joint holds the cube. Once the cube is still, the mean push on the pan over the read window, divided by g, is its weight in grams. Bending, breaking and crushing a brick beam are NOT run here: see untested and the notes.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded; the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "taken from weigh's own minimum (FORMAT.md trap: a cube on a pan rattles 8 mm/s at 600-1200 Hz, so the stillness rule refuses it; weigh-pine-cube.json). NOT swept for this recipe: this seat had no runner. The brick cube is 3.3 x the pine cube's mass, so the sweep must confirm 2400 Hz or raise it. Never lower it without a sweep"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a steel plate standing on the floor that reads every push on it every substep (the weigh kind's load cell). It is much wider than the cube so their edges are never flush (FORMAT.md trap: two faces exactly as wide as each other)",
+      "size": {
+        "mm": [
+          300,
+          20,
+          300
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom on the floor (y 0), its top at y 20"
+      }
+    },
+    {
+      "name": "brick cube",
+      "material": "brick",
+      "shape": "box",
+      "why": "the test piece: a 100 mm cube of solid fired clay brick, set squarely on the middle of the pan",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the 100 mm cube the materials layer weighs (1 L)"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan's top (y 20: touching, not inside), centred"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "brick cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the cube has settled on the pan (it starts touching and still)"
+    },
+    "window": {
+      "s": 0.25,
+      "is": "OURS",
+      "src": "the read: the mean push over the last quarter second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS",
+      "src": "room for the settle and the window at every frame rate"
+    }
+  },
+  "answer": {
+    "written": "Dec 4 2026, the builder, BEFORE any run of this recipe, from the shelf's density row; no run was made from this seat",
+    "key": {
+      "g": 1900,
+      "is": "SOURCED",
+      "src": "materials.mjs brick 1900 kg/m3 (the shelf row given at this run's start) x (0.100 m)^3 = 1.900 kg = 1900 g. A common fired clay brick is roughly 1800-2000 kg/m3 (RECALLED), so 1900 is a plausible middle, not one measured brick"
+    },
+    "how": "the cube settles on the pan; once nothing moves faster than the settle limit and only the cube pushes on the pan, the pan's mean push over the window / g is 1900 g",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine cube reference reads 0.000%, so 2% leaves room for the heavier cube's settle without hiding a missing share of the load"
+    },
+    "independent": false,
+    "notIndependent": "the engine gives the cube its mass from the same materials.mjs density (1900 kg/m3) the key uses, so this checks that the pan carries the WHOLE cube and nothing else (no hidden hold, no ballast, no jitter, gravity applied once), not that 1900 kg/m3 is the right density for a brick"
+  },
+  "untested": [
+    "BENDING of a brick beam by E (breaking.mjs brick E 14 GPa): not run here. It could be written as a bend test (hand key in the notes), but a 1 m solid fired brick beam is not a thing anyone makes (a brick is 215 mm long, and long brick spans are brickwork with mortar joints, a different material), and whether the brick BREAK row carries the beam fields bend needs (apparentE, shear stiffness, as the concrete row was given) is unknown to this seat",
+    "BREAKING at the modulus of rupture (breaking.mjs brick ft 3.4 MPa): not run. The one brittle masonry break reference on the shelf, test-kinds/break-concrete-beam.json, does NOT pass yet (after the snap the halves fold and jam, welds break in a cascade and gain energy); a brick beam would meet the same engine gap",
+    "CRUSHING at compressive strength (breaking.mjs brick fc 20 MPa, 200 kN on this cube's 0.01 m2 face): NOT EXPRESSIBLE today. No test kind crushes a solid block, and a press on a lone box part only pushes on a rigid body that never fails. Writing a pull/press that 'passes' would test nothing about crushing, so it is not written (a GAP for the studio)",
+    "the density of one real brick: bricks vary with clay, firing and voids (perforated and frogged bricks weigh far less than a solid cube); the key is the shelf's single row",
+    "water: a brick soaks up water (absorption, RECALLED as several % by mass); this is a dry cube"
+  ]
+}

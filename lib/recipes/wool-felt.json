@@ -1,0 +1,145 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "wool felt (the material test): a 1 m x 1 m sheet of wool felt laid flat on a weighing pan, weighed by what it pushes on the pan",
+  "words": "wool felt felt felt sheet pressed felt industrial felt craft felt hobby felt pressed wool wool sheet felted wool merino felt blanket felt pad felt square fabric cloth textile material layer weigh weight how heavy grams per square metre gsm basis weight",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.003,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m by the brief; 3 mm thick is a GUESS (see the sheet's part)"
+  },
+  "mass": {
+    "kg": 0.84,
+    "is": "SOURCED",
+    "src": "materials.mjs 'wool felt' 840 g/m2 (the shelf row as printed in 'The shelf today') x 1.000 m2"
+  },
+  "says": "One square metre of wool felt (1000 x 3 x 1000 mm) lies flat on a steel weighing pan 1200 x 1200 mm, a bench part standing on the concrete floor that reads every push on it every substep. Nothing else touches the sheet, nothing holds it, nothing is joined to it. Once nothing moves faster than the settle limit, the mean push on the pan over the read window, divided by g, is the sheet's weight. This is ONLY the weighing third of the brief: the drape from a rod and the tear cannot be expressed on today's shelf (see 'untested' and the notes).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "NOT yet swept for this recipe: taken from the weigh kind's own trap (FORMAT.md: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh's minimum 2400 Hz). The run.mjs --sweep must confirm it holds here; if it does not, raise it and say so."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan: a steel plate standing on the floor over its full footprint, 100 mm wider than the sheet on every side so no edge of the felt lies flush with an edge of the pan (the flush-faces trap)",
+      "size": {
+        "mm": [
+          1200,
+          40,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          20,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 40"
+      }
+    },
+    {
+      "name": "wool felt sheet",
+      "material": "wool felt",
+      "shape": "box",
+      "why": "one square metre of wool felt laid flat; a cloth part weighs its g/m2 x its face (materials.mjs fabric form), so its 3 mm thickness does not set its weight",
+      "size": {
+        "mm": [
+          1000,
+          3,
+          1000
+        ],
+        "is": "GUESS",
+        "src": "1000 x 1000 mm by the brief (OURS); 3 mm thick is a GUESS: 840 g/m2 over 3 mm is 280 kg/m3, inside the 0.2-0.4 g/cm3 I remember for pressed wool felts (RECALLED, not re-read). Thickness changes only the contact box, not the weight."
+      },
+      "at": {
+        "mm": [
+          0,
+          41.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "centred on the pan, its bottom face on the pan's top (y 40): touching, not inside"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "wool felt sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle: the sheet starts resting, so this is margin"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over half a second"
+    },
+    "until": {
+      "s": 2,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row and the area alone",
+    "key": {
+      "g": 840,
+      "is": "SOURCED",
+      "src": "materials.mjs 'wool felt' 840 g/m2 x (1.000 m x 1.000 m) = 840 g; the gsm is the shelf row as printed in 'The shelf today' (its own src line is in materials.mjs; I did not re-read it)"
+    },
+    "how": "the sheet settles flat on the pan; once nothing moves faster than the settle limit, the mean push on the pan over the window divided by g reads 840 g, and nothing but the sheet pushes on the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the weigh references read 0.000%, so 2% leaves room for the felt's settle jitter only"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR. The engine gives the sheet its mass from the same 840 g/m2 x area the key uses, so this does not test that wool felt really weighs 840 g/m2. It tests that the replay carries it honestly: the sheet comes to rest wholly on the pan, the pan's every-substep push sums to its weight, nothing else (no hidden prop, no joint, no floor touch) shares it, at every frame rate and step."
+  },
+  "untested": [
+    "THE DRAPE (brief part 2: 'hung from a real rod it drapes under 9.81 without a pin'): NOT TESTED and cannot be. A cloth part in recipe.mjs is one rigid box; no shelf test kind bends cloth under its own weight. 'hang' hangs a beam rope along y carrying a weight, not a sheet over a rod. A drape needs a cloth solver or a sheet of many linked pieces with felt's bending stiffness, and the shelf has neither felt's bending stiffness nor a kind that reads a drape (no drape coefficient, no hang height). A STUDIO GAP, not faked.",
+    "THE TEAR (brief part 3: 'pulled, it tears at its sourced strength'): NOT TESTED. breaking.mjs has no wool felt row (no tensile strength, no tear strength), and no fabric has a break of its own: cloth breaks today only through stitches (sewing.mjs). The rules forbid inventing a strength. Pressed wool felt grades are published with tensile strengths (SAE J314 F-grades, RECALLED, numbers not re-read), so a sourced row could be added to breaking.mjs and a jaw-to-jaw pull built on it; that is a shelf job, not a recipe field. A STUDIO GAP.",
+    "the felt's thickness (3 mm, GUESS) and density; its weight does not depend on it in the engine",
+    "moisture: wool takes up water readily, and real felt's weight moves with the room's humidity; the gsm row is taken as it stands",
+    "compression of the felt on the pan, its friction, its stretch: none are read"
+  ]
+}

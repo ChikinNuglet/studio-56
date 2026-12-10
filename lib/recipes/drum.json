@@ -1,0 +1,239 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "winding drum: an oak drum on an axle, a rope wound on it lifting a steel weight off the floor, turned by a hand wheel on the same axle, read by the pull on the hand wheel's rope",
+  "words": "winding drum drum winch winch drum windlass wheel and axle hoist hoisting drum rope drum barrel capstan crank winch hand winch well winch bucket winch lifting drum wind up a rope wind a rope lift a load rope on a drum load times radius torque moment turning moment axle oak drum wooden drum rope winder reel",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.15,
+      0.15,
+      0.2
+    ],
+    "is": "OURS",
+    "src": "the drum alone: 150 mm across (the real size asked for), 200 mm long on its axle. With the hand wheel the turning part is 0.40 x 0.40 x 0.24 m"
+  },
+  "mass": {
+    "kg": 2.545,
+    "is": "OURS",
+    "src": "the drum alone: oak 720 kg/m3 (materials.mjs) x pi x 0.075^2 x 0.200 m = 2.5447 kg. The hand wheel adds 3.619 kg (pi x 0.2^2 x 0.04 x 720)"
+  },
+  "says": "An oak drum (150 mm across, 200 mm long) and an oak hand wheel (400 mm across, 40 mm thick) are glued face to face on one axle line along z, 1000 mm above the concrete floor. The windlass kind carries the axle on two steel shaft stubs in two bench posts. A 13 mm hemp rope is wound on the drum and goes down its -x side to a 100 mm steel cube (7.85 kg) resting on the floor. A second 13 mm hemp rope is wound the other way on the hand wheel and goes down its +x side to a pull ring. A testing machine draws the ring down at 20 mm/s. The wheel turns, the drum winds its rope in, and the weight comes up off the floor. The read is the hauling rope's pull once the weight has risen 50 mm. Turning moments balance about the axle: hauling pull x the wheel's rope radius = the load x the drum's rope radius. That is the drum's whole job: a load on a rope wound round it costs a moment of load x drum radius.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "NOT YET SWEPT: a starting claim, the builder could not run the sweep from this seat. run.mjs --sweep --pull must confirm it holds or raise it. If it fails below or at 4800, raise it to the coarsest step that holds and say so here. Do not tune the key."
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default. The 50 g-scale pull ring between a stiff cell and a rope is the light-body trap: if the read moves with the step, raise this and show it converged"
+    }
+  },
+  "parts": [
+    {
+      "name": "drum",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "z",
+      "why": "the winding drum: the thing this recipe is for. An oak barrel on the axle line, the lifting rope wound on it",
+      "size": {
+        "mm": [
+          150,
+          150,
+          200
+        ],
+        "is": "OURS",
+        "src": "150 mm across (the asked real size 0.15 m), 200 mm long"
+      },
+      "at": {
+        "mm": [
+          0,
+          1000,
+          0
+        ],
+        "is": "OURS",
+        "src": "axle line along z at x 0, 1000 mm up: room under it for the 100 mm weight to rise 50 mm with lots of rope between"
+      }
+    },
+    {
+      "name": "hand wheel",
+      "material": "oak",
+      "shape": "rod",
+      "axis": "z",
+      "why": "the hand wheel (a crank's stand-in) on the same axle: its rope is how the turning moment goes in, read by the testing machine",
+      "size": {
+        "mm": [
+          400,
+          400,
+          40
+        ],
+        "is": "OURS",
+        "src": "400 mm across, 40 mm thick, the same wheel size as the kept windlass reference"
+      },
+      "at": {
+        "mm": [
+          0,
+          1000,
+          120
+        ],
+        "is": "OURS",
+        "src": "its -z face on the drum's +z face (z 100): touching, glued, never overlapping"
+      }
+    },
+    {
+      "name": "weight",
+      "material": "steel",
+      "shape": "box",
+      "why": "the load: a 100 mm steel cube resting on the concrete floor under the drum's rope, lifted off it by the drum",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "7850 kg/m3 (materials.mjs steel) x 0.001 m3 = 7.85 kg"
+      },
+      "at": {
+        "mm": [
+          -81.5,
+          50,
+          0
+        ],
+        "is": "OURS",
+        "src": "centre under the load rope: the drum's rope runs down at x = -(75 + 13/2) = -81.5 mm (rope centreline), z 0 (the drum's middle). Bottom on the floor (y 0). If the kind's loader names a different x, use the x it names and say so"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "glue",
+      "glue": "PVA",
+      "between": [
+        "drum",
+        "hand wheel"
+      ],
+      "at": {
+        "mm": [
+          0,
+          1000,
+          100
+        ],
+        "is": "OURS",
+        "src": "the glue line where the drum's +z end meets the wheel's -z face"
+      },
+      "normal": "+z",
+      "along": "+x",
+      "face": {
+        "mm": [
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "a 100 x 100 mm square glued at the hub only: less than the drum's 150 mm round end, on the safe side. It carries about 30.4 N x 0.2065 m = 6.3 N m of twist"
+      },
+      "stiffLength": {
+        "mm": 20,
+        "is": "OURS",
+        "src": "at most the thinner glued part across the line (the wheel, 40 mm); half of it"
+      }
+    }
+  ],
+  "test": {
+    "kind": "windlass",
+    "drum": "drum",
+    "wheel": "hand wheel",
+    "turns": [
+      "drum",
+      "hand wheel"
+    ],
+    "weight": "weight",
+    "loadSide": "-x",
+    "rope": {
+      "material": "hemp rope",
+      "d": {
+        "mm": 13,
+        "is": "OURS",
+        "src": "a graded row of breaking.mjs (hemp rope (13mm), FAO Fisherman's Workbook). It breaks at 73.4 MPa x pi 13^2/4 = 9.74 kN, 126x the 77 N load"
+      }
+    },
+    "ringY": {
+      "mm": 500,
+      "is": "OURS",
+      "src": "the pull ring 300 mm under the wheel's bottom (y 800). It travels about 127 mm down for the 50 mm rise and stays 370 mm above the floor"
+    },
+    "shaft": {
+      "mm": 20,
+      "is": "OURS",
+      "src": "steel shaft stubs 20 mm across into the kind's two bench posts. Stub shear (EC3 0.6 fu A) is about 75 kN, far over the 107 N they carry"
+    },
+    "speed": {
+      "mm/s": 20,
+      "is": "OURS",
+      "src": "slow: the weight rises at 20 x 0.3947 = 7.9 mm/s, so the pull is static (the weight's kinetic energy is about 0.2 mJ)"
+    },
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle: the weight sits on the floor, ropes hanging"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell, as the kept recipes"
+    },
+    "until": {
+      "s": 12,
+      "is": "OURS",
+      "src": "take up the slack + 127 mm of haul at 20 mm/s = about 6.5 s after start, with room"
+    },
+    "rise": {
+      "mm": 50,
+      "is": "OURS",
+      "src": "read once the weight is 50 mm off its rest: clear of the floor, still swinging free"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (winding drum), BEFORE any run of this recipe, by hand from statics and shelf rows",
+    "read": "windlass",
+    "key": {
+      "N": 30.393,
+      "is": "SOURCED",
+      "src": "moments about the axle, frictionless bearings (the kind's bearings are frictionless), lifting at steady speed: F x R_w = W x R_d. Each rope acts at its centreline, so a radius is the barrel's radius + half the rope (the kept windlass reference reads 6.9692 N, which this rule matches to 0.02%: 39.43 N x 36.5/206.5). W = 7.85 kg (steel 7850 kg/m3, materials.mjs, x 0.001 m3) x 9.81 = 77.0085 N. R_d = 75 + 6.5 = 81.5 mm. R_w = 200 + 6.5 = 206.5 mm. F = 77.0085 x 81.5 / 206.5 = 77.0085 x 0.394673 = 30.393 N"
+    },
+    "how": "the weight lifts off the floor as the hauling rope's pull reaches W x R_d / R_w. Lifting at steady speed, the pull holds there: the drum's moment, load x drum radius (6.276 N m), is matched by the wheel's, pull x wheel radius",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the key and the engine share the weight's density and size, the radii, and the rope-at-its-centreline rule (rope() runs each rope on the barrel's radius + half its thickness, the same rule the key uses). So the run checks that the axle, glue, bearings and ropes REPLAY the moment balance (no lost or stray moment, no hidden hold). It does not check that a real hemp rope bears at its centreline or that real bearings are frictionless."
+  },
+  "untested": [
+    "bearing friction: the kind's bearings are frictionless, a real oak drum on a steel axle loses some percent (not modelled, not keyed)",
+    "the rope's own bending stiffness and its rub as it winds on: a real 13 mm hemp rope wound on a 150 mm drum (D/d 11.5) costs extra pull and wears. The rope here is ideal",
+    "layers: the rope winds one turn over another on a real drum and its radius grows. Here the radius stays the barrel's (50 mm of rise is a tenth of a turn)",
+    "the drum's own strength: twist, crushing under the rope, splitting along the grain. None is reached at 6.3 N m and none is modelled",
+    "the glue line is not loaded near its limit, so this does not test the glue",
+    "the axle itself is the kind's shaft stubs. A wooden axle in a bored drum (a peg in two holes) is not what is built here",
+    "lowering, overhauling (the weight running the drum backwards) and a pawl or brake: not run"
+  ]
+}

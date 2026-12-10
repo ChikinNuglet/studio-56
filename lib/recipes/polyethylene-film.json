@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "polyethylene film, the material test: a 1 m x 1 m sheet of 100 micron polythene laid flat on a steel weighing pan and weighed",
+  "words": "polyethylene film polyethylene sheet polythene polythene sheet poly sheeting plastic sheet plastic sheeting plastic film LDPE film low density polyethylene builders plastic dust sheet drop cloth plastic drop sheet vapour barrier damp proof membrane pond liner thin plastic clear plastic sheet tarp liner cling film plastic wrap weigh weight grams per square metre gsm",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1,
+      0.0001,
+      1
+    ],
+    "is": "OURS",
+    "src": "the brief's 1 m x 1 m sheet; 0.1 mm (100 micron) is our choice of gauge, a common builders' polythene (RECALLED as a usual gauge, not re-read)"
+  },
+  "mass": {
+    "kg": 0.0924,
+    "is": "SOURCED",
+    "src": "materials.mjs 'polyethylene film' density 924 kg/m3 (the shelf row as printed in 'The shelf today') x 1 m x 1 m x 0.0001 m = 0.0924 kg = 92.4 g/m2"
+  },
+  "says": "A flat square of polyethylene film, 1000 x 1000 mm and 0.1 mm thick, is laid on a steel weighing pan wider than it on every side. The pan is the shop's load cell: a 10 mm steel plate standing on the concrete floor, which reads every push on it every substep. Nothing else touches the sheet. Once it is still, the mean push over half a second, divided by g, is its mass. This is the only part of the brief the shelf can test today: the drape and the tear are not tested (see untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "GUESS",
+      "src": "NOT yet found by this recipe's own sweep (I have not run it). It is weigh's documented minimum (FORMAT.md 'Traps': a cube on a pan rattles 8 mm/s at 600-1200 Hz and the stillness rule refuses it). The first --sweep --pull must confirm it holds, or raise it"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; there are no joints in this recipe"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing pan: a steel plate standing on the concrete floor over its whole footprint, 50 mm wider than the sheet on every side so no edge of the sheet lies flush with an edge of the pan (the flush-faces trap) and nothing of the sheet hangs off it",
+      "size": {
+        "mm": [
+          1100,
+          10,
+          1100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          5,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 10"
+      }
+    },
+    {
+      "name": "polyethylene sheet",
+      "material": "polyethylene film",
+      "shape": "box",
+      "why": "the 1 m x 1 m sheet under test, laid flat; one rigid box (the shelf has no bending cloth body for film, so it cannot drape here)",
+      "size": {
+        "mm": [
+          1000,
+          0.1,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1 m x 1 m (the brief), 100 micron gauge (our choice, RECALLED as a usual builders' polythene)"
+      },
+      "at": {
+        "mm": [
+          0,
+          10.05,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan's top (y 10): touching, not inside"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "polyethylene sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the sheet starts at rest on the pan; half a second to settle"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over the last half second"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row only",
+    "key": {
+      "g": 92.4,
+      "is": "SOURCED",
+      "src": "m = rho x L x W x t = 924 kg/m3 (materials.mjs 'polyethylene film', the shelf row) x 1.000 m x 1.000 m x 0.0001 m = 0.0924 kg = 92.4 g. The same number is the sheet's gsm: 924 x 0.0001 m = 92.4 g/m2"
+    },
+    "how": "the sheet lies still on the pan; the pan's mean push over the read window divided by g reads 92.4 g, with nothing else touching the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; weigh-pine-cube read 0.000%, so 2% leaves room for the thin sheet's contacts and nothing more"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the sheet from the same materials.mjs density and the same box size the key uses, so the key is circular for the NUMBER. What the run does test: that a 0.1 mm, 1 m2 sheet comes to rest on a real pan without sinking through it or rattling, that the pan alone carries it (nothing else pushes on the pan in the window), and that its whole weight arrives at the pan through the contacts and the floor guard"
+  },
+  "untested": [
+    "THE DRAPE (the brief: 'hung from a real rod it drapes under 9.81 without a pin'). NOT TESTED, and no pull is faked in its place: the shelf has no drape test kind, and a fabric part is one rigid box in the rigid world. Laid over a rod, it would balance or tip like a plank, not hang down in folds. That would be a plank test labelled as a drape. GAP: a bending sheet body (a cloth mesh, or a hang-kind 'film' along y) and a drape read (drape coefficient, or the hang-down length) keyed from a bending stiffness E t^3 / 12 with the shelf's E 0.228 GPa.",
+    "THE TEAR (the brief: 'pulled, it tears at its sourced strength'). NOT TESTED: the shelf has no BREAK row for polyethylene film (the BREAK list stops at glass ... green pine and hemp rope), and no tear or tensile row anywhere. A pull with no strength row cannot break honestly, and I will not write a strength into a recipe to make it pass. GAP: a sourced BREAK row for LDPE film (tensile strength at break, machine and cross direction, ASTM D882 style, with its density and gauge) in breaking.mjs, then a jaw-gripped strip pulled (the `jaw` kind, as hemp-rope-pull) keyed F = ft x width x thickness.",
+    "The shelf row lists polyethylene film as form 'fabric' but with a density in kg/m3, where every other fabric has g/m2. I key it by volume (rho x thickness). If the loader weighs every fabric as gsm x face and reads 924 as g/m2, it will weigh this sheet at 924 g (10x) and FAIL against 92.4. That is a shelf question, not a recipe fix (see notes).",
+    "Gauge: only 100 micron is weighed. Any other gauge scales by thickness; not run.",
+    "Stretch, creep, puncture, static cling, wind lift, UV and temperature: none modelled.",
+    "The sheet's friction on steel: whatever touch.mjs pairs it with; it is not read (nothing pushes the sheet sideways)."
+  ]
+}

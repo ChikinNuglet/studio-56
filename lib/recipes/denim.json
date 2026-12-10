@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "denim (the material test): a 1 m x 1 m sheet of 12 oz denim laid flat on a scale pan and weighed",
+  "words": "denim jean jeans blue jeans jean cloth jean fabric dungaree dungarees cotton twill twill weave 12 oz denim heavy denim workwear cloth fabric sheet square of fabric yard of denim weigh weighing gsm grams per square metre fabric weight cloth weight how heavy is denim material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A square metre of denim (1000 x 1000 mm, 0.8 mm thick) is laid flat and still on a steel scale pan that stands on the concrete floor. Nothing holds it but the pan under it. Once it has settled, the pan's every-substep push is averaged over a short window and divided by g: that is the sheet's weight, which is denim's gsm times one square metre. This is only the first of the three things the brief asks for. The drape from a rod and the tear are NOT in this recipe because the shelf cannot express them honestly yet (see the notes and 'untested').",
+  "size": {
+    "m": [
+      1,
+      0.0008,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m as the brief asks; 0.8 mm thick is a GUESS (12 oz denim is roughly 0.7-0.9 mm, RECALLED, not re-read)"
+  },
+  "mass": {
+    "kg": 0.407,
+    "is": "SOURCED",
+    "src": "materials.mjs denim row, 407 g/m2, x 1.000 m2; 407 g/m2 is 12 oz/yd2 (1 oz/yd2 = 28.3495 g / 0.836127 m2 = 33.906 g/m2, by definition of the units; 12 x 33.906 = 406.9)"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio's rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "NOT YET SWEPT for this sheet: taken from the weigh kind's documented minimum (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; 2400 Hz is weigh's minimum). The first --sweep --pull must confirm or raise it; if a 0.8 mm sheet rattles at 2400, raise it, do not widen the tolerance"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this build"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan (a load cell: the weigh kind reads every push on it, every substep). A steel plate standing on the floor over its whole footprint, 100 mm wider than the sheet on every side so the sheet is never flush with its edge (FORMAT.md trap: two faces exactly as wide, flush, make a degenerate contact)",
+      "size": {
+        "mm": [
+          1200,
+          50,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          25,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 50"
+      }
+    },
+    {
+      "name": "denim sheet",
+      "material": "denim",
+      "shape": "box",
+      "why": "one square metre of 12 oz denim, laid flat. A cloth part weighs its g/m2 x its face (recipe.mjs, the builder's cloth rule), so the box's thickness changes nothing in the weight",
+      "size": {
+        "mm": [
+          1000,
+          0.8,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1000 x 1000 mm as the brief asks (OURS); 0.8 mm thick is a GUESS for 12 oz denim"
+      },
+      "at": {
+        "mm": [
+          0,
+          50.4,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan's top (y 50), centred, touching and not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "pan",
+    "build": [
+      "denim sheet"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "it starts resting on the pan; half a second to settle"
+    },
+    "window": {
+      "s": 0.2,
+      "is": "OURS",
+      "src": "the mean push over the last 0.2 s, as the reference weigh-pine-cube uses its window"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (denim, materials layer), BEFORE any run of this recipe, from the shelf row printed in 'The shelf today'",
+    "key": {
+      "g": 407,
+      "is": "SOURCED",
+      "src": "materials.mjs denim, 407 g/m2 (the shelf row) x the sheet's face 1.000 m x 1.000 m = 1.000 m2 -> 407.0 g. Cross-check: 407 g/m2 is a 12 oz/yd2 denim (12 x 33.906 g/m2 = 406.9), the common 'heavyweight jeans' weight"
+    },
+    "how": "the sheet settles flat on the pan; the pan's mean push over the last 0.2 s, divided by g, is 407 g. Failure looks like: the read is missing (the sheet never came still: rattling at a coarse step, or something other than the sheet touched the pan), or it reads 814 g (the face counted twice), or anything else off by more than 2%",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the reference cube and the cotton weighs read 0.000%, so 2% leaves room only for a thin sheet's settle jitter"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine gives the sheet its mass from the same 407 g/m2 row the key uses, and the pan divides by the same g it was pushed with. This checks that the cloth's mass, the contact with the pan and the pan's meter add up (nothing else carries the sheet, nothing sinks, nothing rattles), not that 407 is right for any particular bolt of denim"
+  },
+  "untested": [
+    "THE DRAPE (asked for, not done): 'hung from a real rod it drapes under 9.81' needs cloth that bends. The studio's cloth parts are rigid boxes (a stitch strip is one rigid body), and the hang kind hangs only a beam part along y (a rope) from a tie to a dead weight. There is no drape kind and no bending stiffness for cloth on the shelf (no denim flexural rigidity, no Cusick drape coefficient). Not expressible in the format as it stands: a GAP, not faked",
+    "THE TEAR (asked for, not done): 'pulled, it tears at its sourced strength' needs a breaking row for denim (tensile strength per width, warp and weft, e.g. an ASTM D5034 grab or D5035 strip value). 'The shelf today' has NO denim (or any cloth) BREAK row; the only cloth strengths on the shelf are threads (sewing.mjs). A pull on a denim strip in the jaw would read whatever holds it (a seam's thread, or nothing), never denim's own strength. I will not invent one: a GAP until a sourced denim row is put in breaking.mjs",
+    "a denim SEAM pull (stitch kind with T-24 or cotton tex 40) would run today, but it tests the thread, not the denim, so it is not offered as the tear",
+    "the weave, the twill's bias, stretch (elastane blends), shrink, washing, wet weight: none modelled",
+    "the thickness (0.8 mm, GUESS) is not tested at all: a cloth part's weight ignores it",
+    "a real bolt of denim varies by a few percent in gsm; the key is the shelf's nominal 12 oz"
+  ]
+}

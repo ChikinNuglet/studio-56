@@ -1,0 +1,277 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "hammock (one tree line, holding a person): a 13 mm hemp hammock line, tied with a bowline under a steel hammock-stand beam, takes a grown person's whole weight as a screw jack lowers an 80 kg steel block onto its bottom bowline",
+  "words": "hammock hammocks canvas hammock rope hammock hemp hammock hammock rope hammock line hammock suspension suspension line tree line tree rope hanging bed sling bed swing bed camp hammock garden hammock porch hammock hammock stand hang a hammock hanging angle thirty degrees bowline knot rope stretch rope holds a person holds my weight dead weight hang test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      2.5,
+      0.01,
+      1.4
+    ],
+    "is": "GUESS",
+    "src": "a two-person-wide canvas hammock laid flat, 2.5 m ring to ring (the brief's real size), bed 1.4 m wide; the tested line is one of its two 1.2 m tree lines"
+  },
+  "mass": {
+    "kg": 1.6,
+    "is": "GUESS",
+    "src": "canvas 342 g/m2 (materials.mjs) x 2.0 x 1.4 m bed = 0.96 kg, + hems about 0.14 kg, + two 1.2 m lines of 13 mm hemp at 1100 kg/m3 (materials.mjs) = 0.35 kg, + gathered ends and rings about 0.15 kg (GUESS)"
+  },
+  "says": "This is one of a hammock's two tree lines, carrying what it carries in use. A hammock hung at the usual 30 degrees puts W / (2 sin 30) = W on EACH end line, so every line holds the whole person. One line is therefore hung straight down and given the whole person. The line is a 13 mm hemp rope (FAO hemp row 'hemp rope (13mm)', 1200 mm, cut into 6 pieces of 200 mm welded by its own E and area). It hangs by a bowline from the underside of a steel hammock-stand beam, which rests on two steel posts standing on the concrete floor. An 80 kg steel block stands in for the person. It starts resting on a screw jack, with 2 mm of slack in the bowline that ties the rope's foot to it. The jack lowers 15 mm at 1 mm/s and leaves the block hanging on the rope alone. The run reads how far the block sank, which is the rope's stretch, F L / E A. The hang event also requires that the knots and the rope held, that the bottom tie carries the block's whole weight, and that nothing else touches or holds it.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rules say"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate. Round 2: lowered 9600 -> 4800 to fit the sweep in the wall clock. At 4800 Hz (60 Hz frames, round-1 sweep) it read 10.463199 mm, audit clean, PASS. At 9600 Hz the four frame rates read 10.463147 mm each (0.000% spread): the weight touches no contact while it hangs (the jack ram is a press, not a contact), so the frame rate does not move it"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "round-1 --sweep --pull at 60 Hz frames, jointIters 96. 600 Hz: +8.22%, rope piece line0 buzzing at 16.35 mm/s (FAIL). 1200 Hz: 0.016% but line0 at 8.175 mm/s > 5 (FAIL on stillness). 2400 / 4800 / 9600 / 19200 Hz: 10.463196 / 10.463199 / 10.463147 / 10.463102 mm, all PASS, audit clean, sink 0 (0.0009% spread). The buzz halves as the step halves (16.35 -> 8.175), so at 2400 it is about 4.1 mm/s, under the 5 mm/s limit. Declared 2400, the coarsest that passed, so the sweep's 8x run is 19,200 Hz, which finished inside the wall clock last round (9600 declared put a 76,800 Hz run in the sweep: spawnSync ETIMEDOUT)"
+    },
+    "jointIters": {
+      "count": 96,
+      "is": "OURS",
+      "src": "raised from 24 for the 2700:1 mass ratio (block to rope piece). Converged across STEPS at 96 passes: 0.0009% over 2400-19200 Hz. The 96-vs-384 PASS comparison promised in round 1 has NOT been run yet (owed: see notes)"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "stand post A",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "one leg of a hammock stand (a tree, in the woods), standing on the floor",
+      "size": {
+        "mm": [
+          100,
+          1633.2,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -450,
+          816.6,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor, top at 1633.2 mm, clear of the 300 mm block and its jack"
+      }
+    },
+    {
+      "name": "stand post B",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the other leg: the beam rests on two posts so the line's pull lands between them and cannot tip either one",
+      "size": {
+        "mm": [
+          100,
+          1633.2,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          450,
+          816.6,
+          0
+        ],
+        "is": "OURS"
+      }
+    },
+    {
+      "name": "stand beam",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the hammock stand's top beam, resting on both posts (footprints overlap 100 mm at each end); the line's top bowline hangs from a hook on its underside at the middle",
+      "size": {
+        "mm": [
+          1000,
+          100,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          1683.2,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom face at 1633.2 mm, on the post tops"
+      }
+    },
+    {
+      "name": "hammock line",
+      "material": "hemp rope",
+      "grade": "13mm",
+      "shape": "box",
+      "why": "one hammock tree line: 13 mm hemp (the FAO Fisherman's Workbook row on the shelf, 'hemp rope (13mm)'), boxed as the square with the circle's area, as the shelf requires",
+      "beam": {
+        "segments": {
+          "count": 6,
+          "is": "OURS",
+          "src": "200 mm pieces (an even count, as the loader requires). Few pieces, so the chain under a heavy end mass has few links to converge. The gauge is 5 x 200 = 1000 mm centre to centre"
+        },
+        "along": "y",
+        "grade": "13mm"
+      },
+      "size": {
+        "mm": [
+          11.521,
+          1200,
+          11.521
+        ],
+        "is": "OURS",
+        "src": "side = 13 x sqrt(pi) / 2 = 11.5210 mm (area 132.733 mm2 = pi 13^2 / 4); 1.2 m, a usual tree-line length (OURS)"
+      },
+      "at": {
+        "mm": [
+          0,
+          1023.2,
+          0
+        ],
+        "is": "OURS",
+        "src": "top face at 1623.2 mm, 10 mm under the beam; bottom at 423.2 mm, 10 mm over the block"
+      }
+    },
+    {
+      "name": "the person (80 kg steel block)",
+      "material": "steel",
+      "shape": "box",
+      "why": "a dead weight standing in for a grown person lying in the hammock: a low, wide block so it hangs plumb and does not rock",
+      "size": {
+        "mm": [
+          300,
+          113.2,
+          300
+        ],
+        "is": "OURS",
+        "src": "7850 kg/m3 (materials.mjs steel) x 0.3 x 0.1132 x 0.3 m = 79.976 kg; 80 kg is a round grown adult (GUESS)"
+      },
+      "at": {
+        "mm": [
+          0,
+          356.6,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom at 300 mm (the jack's ram under it, the jack base top 100 mm lower), top at 413.2 mm, centred under the line"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "hang",
+    "rope": "hammock line",
+    "from": "stand beam",
+    "weight": "the person (80 kg steel block)",
+    "top": {
+      "tie": "bowline"
+    },
+    "bottom": {
+      "tie": "bowline",
+      "slack": {
+        "mm": 2,
+        "is": "OURS",
+        "src": "a little give in the foot knot, so the rope carries nothing until the jack lets the block down"
+      }
+    },
+    "jack": {
+      "speed": {
+        "mm/s": 1,
+        "is": "OURS",
+        "src": "slow on purpose. The jack is stiff, so the block leaves it moving at the jack's speed, and nothing damps the bob afterwards. k = EA / L = 74,994 N/m and m = 79.976 kg give omega = sqrt(937.7) = 30.6 rad/s, f = 4.87 Hz, bob amplitude v / omega = 1 / 30.6 = 0.033 mm, peak bob speed about 1 mm/s. A fast jack would fail the stillness clause. Unchanged from round 1, where it read still at 2400-19200 Hz"
+      },
+      "travel": {
+        "mm": 15,
+        "is": "OURS",
+        "src": "round 2: cut from 18 to save wall time. The jack must lower 12.54 mm before it stops pushing: slack 2 + stretch 10.46 + ram preset 784.6 N / 10,000 N/mm = 0.078 mm. 15 mm leaves the ram 2.46 mm clear of the block, more than a 5%-soft read would eat (0.52 mm)"
+      },
+      "stroke": {
+        "mm": 100,
+        "is": "OURS",
+        "src": "more than the travel"
+      },
+      "cell": {
+        "N/mm": 10000,
+        "is": "GUESS",
+        "src": "a bench screw jack's frame + load cell, as the testing machine's"
+      }
+    },
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the settle; the block starts at rest on the preset ram"
+    },
+    "until": {
+      "s": 17,
+      "is": "OURS",
+      "src": "round 2: cut from 20 s. The lowering ends at 0.5 + 15 / 1 = 15.5 s, then 1.5 s of hanging, as in round 1"
+    },
+    "window": {
+      "s": 1,
+      "is": "OURS",
+      "src": "16 to 17 s, 0.5 s after the lowering ends, the same gap as round 1. It spans about 4.9 bobs of the block on the line (f = sqrt(EA / L / m) / 2 pi = 4.87 Hz), so the mean is steady"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (hammock), BEFORE any run of this recipe, by hand from the shelf rows printed in the brief",
+    "key": {
+      "mm": 10.462,
+      "is": "GUESS",
+      "src": "stretch = W L / (E A). W = 79.976 kg x 9.81 = 784.56 N (the whole person: at a 30 deg hang each end line carries W / (2 sin 30) = W; the 30 deg is common hanging advice, RECALLED). L = 1000 mm (the gauge: 5 welds of 200 mm, centre of top piece to centre of bottom piece). E = 0.565 GPa (shelf BREAK row 'hemp rope (13mm)', itself ft / 0.13, a GUESS). A = 11.521^2 = 132.733 mm2. EA = 74,994 N. 784.56 / 74,994 m = 10.462 mm. The rope's own weight (0.18 kg) is already hanging on it at the start, so it drops out of the read. Labelled GUESS because E is a GUESS on the shelf"
+    },
+    "how": "The block rides the jack down 2 mm until the foot bowline goes taut. The line then takes its weight over the next 10.5 mm of jack travel. The jack runs on and leaves it, and the block hangs 10.46 mm lower than the taut-slack point and stays there. Holding: the line breaks at the FAO load 73.4 MPa x 132.73 mm2 = 9,743 N, and each bowline at 0.62 of that = 6,040 N, 7.7 times the person. None of them may break during the run (an event clause)",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "test.gaugeStretch_mm",
+        "key": {
+          "mm": 10.462,
+          "is": "GUESS",
+          "src": "the same W L / E A, read on the rope's own centre-to-centre growth rather than the block's drop: the two must agree, or the ties are giving"
+        },
+        "tolerance": {
+          "share": 0.05,
+          "is": "OURS"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "The rope's welds are built from the same E and area the key uses (breaking.mjs beamRigid with the 13 mm row). So the stretch read checks the REPLAY: the load moving from jack to line, a six-piece chain converging under an 80 kg end mass, the knots holding, and nothing else carrying the block. It does not check hemp's real stiffness (E = ft / 0.13 is a GUESS). The 7.7x holding margin also comes from shelf rows (FAO R, and a bowline share of 0.62 measured on nylon), not from this run."
+  },
+  "untested": [
+    "THE CANVAS BED IS NOT IN THIS RUN. The shelf has no BREAK row for canvas (tearing, seam pull-out), and cloth parts are rigid boxes, so a bed cannot sag into its curve. This recipe tests the hammock's line, not its body. A canvas bed that holds a person is a GAP (the checker points to US federal spec CCC-C-419, cotton duck, for grab breaking-strength minimums: not yet read, not on the shelf)",
+    "the hem where the line meets the bed: a T-24 lockstitch hem would hold 2.8 lb x 1.5 x 4.448 = 18.68 N a stitch (A&E rule, shelf thread row), about 466 stitches x 18.68 = 8.7 kN across a 1400 mm hem at 3 mm stitches. That is a separate stitch recipe on canvas, and it is not run here (light cloth in a rig is a logged trap)",
+    "the 30 deg hang angle: the run hangs the line plumb with the whole person on it. That each end carries W at 30 deg is statics on paper, not replayed. Hung flatter (15 deg), each line carries 1.93 W, still 3.98 times under the bowline's 6,040 N",
+    "a person flopping in: the block is let down slowly; dropping in would put a dynamic factor on the line that is not modelled",
+    "the other line (identical, symmetric) and the gathered ends and rings",
+    "the tree end: the bowline hangs from a hook on a steel beam, not round bark; abrasion, the knot's bite on a trunk, and a tree strap are not modelled",
+    "hemp creep under a sleeping person all night, wet rope (FAO is the DRY strength), sun rot: none modelled",
+    "the bowline's 0.62 share is from nylon kernmantle (Simon et al. 2020), not hemp",
+    "swinging the hammock sideways: the block hangs still; a rocking swing is not run",
+    "joint-pass convergence (96 vs 384 passes) is shown only through the step sweep (0.0009% over 2400-19200 Hz at 96), not by a separate pass comparison"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "glass cloth (the material test): a 1 m x 1 m sheet of woven glass cloth laid flat on a scale pan and weighed",
+  "words": "glass cloth glass fabric fiberglass cloth fibreglass cloth fiberglass fabric fibreglass fabric woven glass woven roving E-glass cloth 7628 style 7628 FR4 cloth circuit board cloth boat cloth surfboard cloth layup cloth composite cloth glass weave fabric sheet square metre gsm grams per square metre weigh weight scale",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "One square metre of woven glass cloth (1000 x 1000 mm, 0.17 mm thick) lies flat on a steel scale pan (1200 x 1200 mm, wider than the cloth on every side so no two edges sit flush). The pan stands on the concrete floor and is the load cell: every push on it is read every substep. Nothing else touches the cloth, nothing joins it to anything. Once it is still, the mean push over half a second, divided by g, is its weight: the shelf's 203 g/m2 times its one square metre. This is the only one of the brief's three questions the shelf and the runner can ask honestly today: the drape over a rod and the tear are written down as gaps in `untested`, not faked.",
+  "size": {
+    "m": [
+      1,
+      0.00017,
+      1
+    ],
+    "is": "OURS",
+    "src": "1 m x 1 m (the brief); 0.17 mm thick is style 7628 E-glass cloth's nominal thickness (RECALLED, not re-read; the cloth's weight does not use it: a cloth part weighs gsm x its face)"
+  },
+  "mass": {
+    "kg": 0.203,
+    "is": "SOURCED",
+    "src": "materials.mjs 'glass cloth' 203 g/m2 (as printed in 'The shelf today') x 1.000 m2"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded as the studio rule says"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "weigh's minimum from FORMAT.md (a weighing at 600-1200 Hz rattles and the stillness rule refuses it). NOT yet swept for THIS recipe by me: the sweep must show 2400 holds, or this number goes up and the reason is written here"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default (there are no joints in this build)"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the weighing scale's pan, a load cell: a steel plate standing on the floor over its whole footprint. 100 mm wider than the cloth on every side (the flush-edge trap: two faces exactly as wide as each other make a degenerate contact)",
+      "size": {
+        "mm": [
+          1200,
+          20,
+          1200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at 20 mm"
+      }
+    },
+    {
+      "name": "glass cloth sheet",
+      "material": "glass cloth",
+      "shape": "box",
+      "why": "one square metre of the cloth, laid flat. A cloth part weighs its g/m2 x its face (materials.mjs fabric form), so its weight is 203 g whatever thickness the box is given",
+      "size": {
+        "mm": [
+          1000,
+          0.17,
+          1000
+        ],
+        "is": "OURS",
+        "src": "1000 x 1000 mm (the brief); 0.17 mm thick, style 7628 nominal (RECALLED)"
+      },
+      "at": {
+        "mm": [
+          0,
+          20.085,
+          0
+        ],
+        "is": "OURS",
+        "src": "its bottom face exactly on the pan's top (20 mm): resting, not dropped, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "glass cloth sheet"
+    ],
+    "start": {
+      "s": 1.5,
+      "is": "OURS",
+      "src": "after the settle (the sheet starts resting; 1.5 s is room for any contact jitter to die)"
+    },
+    "window": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "the mean push over half a second"
+    },
+    "until": {
+      "s": 2.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "Dec 2026, the builder, BEFORE any run of this recipe: I have not run it in this seat",
+    "key": {
+      "g": 203,
+      "is": "SOURCED",
+      "src": "m = gsm x area = 203 g/m2 (materials.mjs 'glass cloth', the shelf row as printed today) x (1.000 m x 1.000 m) = 203.0 g. For a reader: 203 g/m2 is also the commonly listed weight of style 7628 E-glass cloth, 6 oz/yd2 (RECALLED, not re-read; it is not what the key uses)"
+    },
+    "how": "the sheet lies still on the pan; the pan reads every push on it every substep; the mean push over the last 0.5 s divided by 9.81 m/s2 is 203.0 g, with nothing but the sheet pushing on the pan",
+    "tolerance": {
+      "share": 0.01,
+      "is": "OURS",
+      "src": "well under the 5% cap: a weighing of a still body has no physics to scatter (weigh-pine-cube and the cotton weighings read 0.000%); a wider miss would be a contact or settle fault worth seeing"
+    },
+    "independent": false,
+    "notIndependent": "CIRCULAR: the engine makes the sheet's mass from the same 203 g/m2 row the key uses. This checks that the cloth part is built at the shelf's weight, comes to rest on a real support, and is read through real contacts (the pan carries all of it and nothing else holds it), not that 203 g/m2 is the true weight of any particular glass cloth."
+  },
+  "untested": [
+    "THE DRAPE (brief: 'hung from a real rod it drapes under 9.81 without a pin'): NOT RUN. No test kind reads a drape (no drape coefficient, no fold, no hang-over-a-rod read), the rigid engine makes a cloth part one flat box that cannot bend, and `hang` takes only a beam part along y (a rope), not a sheet. A drape test needs a cloth that bends (many pieces or a cloth solver), a rod as a bench part the cloth rests over by friction only, and a sourced drape number to key against (e.g. a drape coefficient by the cusick drape test, BS 5058 / ISO 9073-9, RECALLED as the method names). GAP on the studio's list.",
+    "THE TEAR (brief: 'pulled, it tears at its sourced strength'): NOT RUN. The shelf has NO strength row for glass cloth: 'glass' in BREAK is the solid (ft 45 MPa, a pane), which would be wrong for woven fibre, and there is no warp/fill breaking strength per width anywhere on the shelf. A cloth part in the rigid engine has no tensile limit of its own, so a pull on it held in a `jaw` could only end in a jaw slip (TEST VOID) or never end: it would test the jaw, not the cloth. I will not invent a strength. To close it: a sourced row of breaking strength per width, warp and fill (the strip or grab test, ASTM D5035 / IPC-4412 for 7628, RECALLED as the place to look, numbers NOT recalled here), plus a way for a cloth part to break (a cloth beam row as the hemp rope has).",
+    "the weave, warp versus fill, the finish (silane), the stiffness of the sheet and its friction on steel (touch.mjs has no glass cloth row; nothing slides here so it is not used)",
+    "the itch: real glass cloth sheds fibre where it is cut. Not modelled, and not on the shelf"
+  ]
+}

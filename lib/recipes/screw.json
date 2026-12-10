@@ -1,0 +1,249 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "wood screw joint, pulled straight out: one #8 x 50 mm wood screw through a 16 mm pine board up into the side grain of a pine 4x4 resting on two steel supports, the board drawn down along the screw's line until the thread strips",
+  "words": "wood screw screw screws screwed screwing screw joint screw holding power screw pull out screw pullout pulled out screw withdrawal withdraw stripped screw strip out stripped thread thread pull-out #8 screw number 8 screw no 8 screw flat head screw countersunk screw wood screw in pine screw in a 4x4 board screwed to a post batten screwed on fixing fastener lead hole pilot hole hanging from a screw board hung under a beam pine wood timber joint recipe",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "says": "A pine 4x4 offcut (300 x 89 x 89 mm, grain along its length) rests across two steel supports that stand on the concrete floor, 200 mm apart between their inner faces. Nothing else holds it. A 16 mm pine board (160 x 16 x 70 mm, grain along x) hangs under the middle of the block on one #8 x 50 mm wood screw, driven up through the board into the block's side grain: 34 mm in the block, all 33.3 mm of thread in the block, tip 55 mm short of the top face. A testing machine grips the board's bottom 40 mm either side of the screw and draws it straight down, along the screw's line, until the thread strips out of the pine. The pull presses the block DOWN onto the supports, so each support only pushes and never has to hold anything up. This is the upside-down version of an ASTM D1761-style withdrawal fixture. The sideways (EC5) half is not in this file: see the notes and the untested list.",
+  "size": {
+    "m": [
+      0.3,
+      0.105,
+      0.089
+    ],
+    "is": "OURS",
+    "src": "the joint as built: the 300 x 89 x 89 mm block with the 16 mm board under it"
+  },
+  "mass": {
+    "kg": 1.464,
+    "is": "GUESS",
+    "src": "block 0.3 x 0.089 x 0.089 x 571 = 1.357 kg + board 0.16 x 0.016 x 0.07 x 571 = 0.102 kg (materials.mjs pine) + the screw about 5 g (GUESS); the weakest label wins"
+  },
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 9600,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate. The board (0.102 kg) on a 10 kN/mm cell rings at about sqrt(1e7/0.102)/2pi = 1.58 kHz: 6 substeps a cycle at 9600 Hz"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "Round 3 sweep of the round-2 (clamped) rig, read by the checker: the peak is flat from 1200 Hz up (3942.7-3943.3 N), and the extra give before the strip falls 0.75 mm (1200) -> 0.17 (2400) -> 0.045 (4800) -> 0 (9600+). 600 Hz never broke (a non-event) and 1200 Hz did not settle. 4800 is the coarsest step where the give has converged. The rig is now hung upside down with no clamps, so this sweep must confirm 4800 again. If it does not hold, the fix is to raise it, not to tune anything else."
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default. The runner sweeps steps, not passes; a hand check at 96 and 384 is still owed (notes)"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "left support",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "one of the withdrawal fixture's two steel supports, standing on the floor. The block's left end rests on it. The pull pushes the block DOWN onto it, so it only ever pushes up, as a standing bench can. It is 10 mm longer outboard than the block's end and 200 mm deep against the block's 89, so no two equal faces sit flush.",
+      "size": {
+        "mm": [
+          60,
+          100,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -130,
+          50,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 100; x from -160 to -100, so the block (to x -150) bears on 50 x 89 mm of it"
+      }
+    },
+    {
+      "name": "right support",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the mirror of the left support",
+      "size": {
+        "mm": [
+          60,
+          100,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          130,
+          50,
+          0
+        ],
+        "is": "OURS",
+        "src": "x from 100 to 160, top at y 100"
+      }
+    },
+    {
+      "name": "block",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "a pine 4x4 offcut, the holding piece, lying across the two supports. Grain along its length, so a screw driven up into its bottom face goes into SIDE grain. The screw is 150 mm from each end (EC5 asks 15 d = 63 mm) and 44.5 mm from each side face (7 d = 29.4 mm). Its tip stops at y 134, 55 mm below the block's top face, so it does not come out the far side. Bearing on each support at the strip: (3942 + 13.3) / 2 over 50 x 89 mm = 0.44 MPa, far below pine's fc90 of 5.4 MPa (BREAK row).",
+      "size": {
+        "mm": [
+          300,
+          89,
+          89
+        ],
+        "is": "RECALLED",
+        "src": "a dressed 4x4 is 3.5 x 3.5 in = 89 x 89 mm (American Softwood Lumber Standard PS 20, from memory); 300 mm long is OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          144.5,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the supports: bottom face y 100, top face y 189"
+      }
+    },
+    {
+      "name": "board",
+      "material": "pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the head piece (the shelf screw takes wood only), hanging under the block's middle. At 16 mm thick, 50 - 16 = 34 mm of screw is in the block and the whole 33.33 mm of thread lies there; a head piece thicker than 16.67 mm is refused. It sits 80 mm from the screw to each end (15 d = 63 mm) and 35 mm to each edge (7 d = 29.4 mm). It is 70 mm wide against the block's 89 mm, so the faces are not flush and equal. Its ends at x -80 / +80 clear the supports' inner faces (x -100 / +100) by 20 mm, and its bottom at y 84 is 84 mm above the floor.",
+      "size": {
+        "mm": [
+          160,
+          16,
+          70
+        ],
+        "is": "OURS",
+        "src": "16 mm as recipes/screw-pull.json"
+      },
+      "at": {
+        "mm": [
+          0,
+          92,
+          0
+        ],
+        "is": "OURS",
+        "src": "its top face on the block's bottom face (y 100), centred under the screw"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "kind": "screw",
+      "name": "one #8 x 50 mm wood screw",
+      "size": "#8 wood screw",
+      "between": [
+        "board",
+        "block"
+      ],
+      "at": {
+        "mm": [
+          0,
+          100,
+          0
+        ],
+        "is": "OURS",
+        "src": "where it crosses into the block: the middle of the block's bottom face, on the board's top face (the two faces touch here)"
+      },
+      "driven": "+y",
+      "why": "the shelf's screw (fasteners.screwRigid). Along its line: Wood Handbook eq 8-10a, 108.25 G^2 D L over the threaded 33.33 mm, side grain. Sideways: the EC5 (8.6) timber-to-timber load. Combined by EC5 (8.28)."
+    }
+  ],
+  "load": {
+    "kind": "pull",
+    "on": "board",
+    "toward": "-y",
+    "at": {
+      "mm": [
+        0,
+        -8,
+        0
+      ],
+      "is": "OURS",
+      "src": "the board's bottom face, right under the screw"
+    },
+    "grip": {
+      "mm": [
+        [
+          -40,
+          -8,
+          0
+        ],
+        [
+          40,
+          -8,
+          0
+        ]
+      ],
+      "is": "OURS",
+      "src": "the machine's fork holds the board's bottom 40 mm either side of the screw, symmetric, so the pull's line IS the screw's line and the board cannot swing round one point"
+    },
+    "speed": {
+      "mm/s": 2,
+      "is": "OURS",
+      "src": "slow for the sim, so the 1.6 kHz board-on-cell mode is not excited. ASTM D1761 draws at about 2.5 mm/min (RECALLED); no rate effect is modelled"
+    },
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the block has settled on its supports and the board hangs still on the screw"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell"
+    },
+    "reactsOn": "floor",
+    "reactsWhy": "the testing machine stands on the floor under the hanging board and draws it down. Its frame's base takes the reaction on the floor, as in pine-beam.json. The block's push goes down through the supports into the floor, so no bench is ever pulled up",
+    "until": {
+      "s": 3,
+      "is": "OURS",
+      "src": "the rise to ~3.94 kN on a 10 kN/mm cell is about 0.39 mm (0.2 s at 2 mm/s); the shelf screw strips at once, so 2 s of pull is ample"
+    }
+  },
+  "answer": {
+    "written": "2026-12-03, round 2, the builder, BEFORE any run; re-keyed in round 4 under the checker's KEY FIX A (the round-2 key was for a strap the shelf cannot build), before this rig's first run",
+    "load": {
+      "N": 3942.8,
+      "is": "SOURCED",
+      "src": "Wood Handbook eq 8-10a, p = 108.25 G^2 D L (FPL-GTR-190 p 8-10, re-read in the PDF per recipes/screw-pull.json / fasteners.mjs). G 0.51, D 4.2 mm, L = 2/3 x 50 = 33.33 mm threaded (SCREW_THREAD, ASME B18.6.1): 108.25 x 0.2601 x 4.2 x 33.333 = 3941.8 N, plus the board's weight 0.1023 kg x 9.81 = 1.00 N: 3942.8 N (KEY FIX A, the checker)"
+    },
+    "how": "the peak on the crosshead when the screw's thread strips out of the pine at its grip (3941.8 N) and the board comes away. In this rig the board HANGS, so its 1.00 N weight helps the pull instead of adding to it: the crosshead should read 3941.8 - 1.0 = 3940.8 N, which is -0.05% from the frozen key and well inside the tolerance. The sign is stated here before the run, not adjusted afterwards.",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "independent": false,
+    "notIndependent": "the screw kind's grip IS this same eq 8-10a (fasteners.mjs, G 0.51, D 4.2, L = 2/3 of the screw). So the pull checks the replay: the thread length counted, the board's weight on the cell, the block held only by its two supports, nothing else holding it, and the strip happening at once. It does not check the Handbook's number. The shelf's D 4.2 mm is 0.8% fatter than ASME's #8 shank (4.166 mm), as the checker noted."
+  },
+  "untested": [
+    "SIDEWAYS (EC5): not in this file (one load per recipe), and a STUDIO GAP: the shelf printed to builders has no Johansen (8.6) number for the #8 and no screw f_u, and EC5's values are characteristic (rho_k, 5th percentile), not mean peaks. No sourced sideways key can be written from the shelf rows given.",
+    "the screw SNAPPING in tension: no sourced screw f_u on the shelf. At ~3.94 kN on a ~6.25 mm2 root the steel carries ~630 MPa, which a real #8 may not hold. A real #8 x 2 in in pine may snap before it strips. This is a real doubt about the build, not a sim gap.",
+    "the screw head pulling through the 16 mm pine board: not modelled (the board is a rigid box). Real 16 mm pine under a #8 head may let go this way first.",
+    "the drive preload: a real screw run down tight clamps the board with some hundreds of newtons; here it starts unloaded",
+    "the block is a rigid box on two supports 200 mm apart: its bending (small for an 89 mm deep 4x4), splitting along the grain and crushing at the supports (0.44 MPa against fc90 5.4) are not modelled",
+    "the lead-hole size, thread form, moisture and knots: the shelf grip is clear side grain at mean density",
+    "rate: real withdrawal tests run about 50 times slower than 2 mm/s; wood's rate effect is not modelled",
+    "jointIters: the runner sweeps steps, not passes; 24 vs 96 vs 384 at the declared minimum is a hand check still owed"
+  ]
+}

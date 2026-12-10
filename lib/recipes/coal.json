@@ -1,0 +1,146 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "coal (the material test): a 100 mm cube of coal weighed on a scale pan",
+  "words": "coal lump of coal coal lump coal cube block of coal bituminous coal black coal hard coal pit coal sea coal fuel coal mineral coal rock coal weigh weight how heavy density kg per litre scale pan material test",
+  "home": "Studio 56 workbench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the material test's 100 mm cube (one litre)"
+  },
+  "mass": {
+    "kg": 1.28,
+    "is": "SOURCED",
+    "src": "materials.mjs coal 1280 kg/m3 (shelf today) x 0.001 m3"
+  },
+  "says": "A 100 mm cube of coal (one litre) is set on a steel scale pan that stands on the concrete floor. The pan is a load cell: every push on it is read every substep. Nothing else touches the cube or the pan. Once the cube has stopped moving, the mean push over the last quarter second, divided by g, is its weight in grams. The bend and the crush halves of the material test are NOT built: the shelf has no coal BREAK row (no E, no modulus of rupture, no crushing strength), and a strength may not be invented (see untested).",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, the studio's rule"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 2400,
+      "is": "OURS",
+      "src": "the weigh kind's own minimum (FORMAT.md trap: a cube on a pan at 600-1200 Hz rattles 8 mm/s and the stillness rule refuses it; weigh-pine-cube.json holds at 2400). Taken from the kind's reference, NOT yet re-found by a sweep of this recipe: the sweep must confirm it"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default; no joints in this build"
+    }
+  },
+  "parts": [
+    {
+      "name": "scale pan",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the scale's pan and load cell as one steel plate standing on the floor over its whole footprint; twice as wide as the cube each way, so the cube's edges never sit flush with the pan's (the flush-faces trap)",
+      "size": {
+        "mm": [
+          200,
+          20,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          10,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), top at y 20"
+      }
+    },
+    {
+      "name": "coal cube",
+      "material": "coal",
+      "shape": "box",
+      "why": "the material test's one-litre cube; coal has no grain row on the shelf and none is given",
+      "size": {
+        "mm": [
+          100,
+          100,
+          100
+        ],
+        "is": "OURS",
+        "src": "the material test's 100 mm cube"
+      },
+      "at": {
+        "mm": [
+          0,
+          70,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on the pan: bottom at y 20 on the pan top, centred over it; touching, not overlapping"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "weigh",
+    "scale": "scale pan",
+    "build": [
+      "coal cube"
+    ],
+    "start": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "after the cube has settled on the pan (it starts touching, at rest)"
+    },
+    "window": {
+      "s": 0.25,
+      "is": "OURS",
+      "src": "the read is the mean push over this last stretch"
+    },
+    "until": {
+      "s": 1.5,
+      "is": "OURS"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder, BEFORE any run of this recipe, from the shelf row printed in 'The shelf today'",
+    "key": {
+      "g": 1280,
+      "is": "SOURCED",
+      "src": "m = rho V = 1280 kg/m3 (materials.mjs coal, shelf today) x (0.100 m)^3 = 1.280 kg = 1280.0 g"
+    },
+    "how": "the cube comes to rest on the pan; the pan's mean push over the last 0.25 s divided by 9.81 m/s2 is 1280 g; only the cube pushes on the pan",
+    "tolerance": {
+      "share": 0.02,
+      "is": "OURS",
+      "src": "under the 5% cap; the pine cube's reference reads 0.000%"
+    },
+    "independent": false,
+    "notIndependent": "the engine weighs the cube with the same materials.mjs density the key uses (1280 kg/m3), so this checks that the scale, the settle and the pan read back the weight a coal cube is given (nothing else holding or pushing it), not that 1280 kg/m3 is the right density for coal. Real coal spans roughly 1100-1800 kg/m3 by rank and ash (RECALLED, not re-read): the shelf row is one value in that band, and which coal it means is in materials.mjs's own source line, not here."
+  },
+  "untested": [
+    "BENDING: the material test's beam (1 m on two supports, sag by E) is NOT built. The shelf has no coal BREAK row and the materials row lists no E for coal: a bend recipe would need an E that does not exist on the shelf. GAP for the shelf: a sourced coal E (in-situ bituminous coal is often quoted around 1-5 GPa, RECALLED, NOT usable as a key).",
+    "BREAKING: no modulus of rupture for coal on the shelf, so the break test (peak when a weld snaps in tension) cannot be keyed. Not faked.",
+    "CRUSHING: coal is a brittle rock, so its real test is crushing at its compressive strength (UCS); there is no coal fc on the shelf and no crush test kind on the shelf list (bend/break read bending; a press on a part with no BREAK row breaks nothing). The runner cannot express it as it stands: said plainly, not faked with a pull.",
+    "friction between coal and steel: touch.mjs may have no coal|steel pair (a fallback); the weigh read does not depend on it, the cube only rests on a level pan",
+    "cleats, bedding planes, moisture and ash: a real lump of coal is layered and cracks along them; the shelf cube is one uniform block",
+    "the declared minimum step (2400 Hz) is copied from the weigh kind's reference, not yet found by this recipe's own sweep"
+  ]
+}

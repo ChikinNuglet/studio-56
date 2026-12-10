@@ -1,0 +1,175 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "sapling: a young green pine stem, 1.5 m, rooted at one end, bending in a steady gale and ringing back about its bent line",
+  "words": "sapling young tree seedling whip sapling tree stem trunk little tree pine sapling green pine fresh wood living wood bend bends bending sway swaying swing springs back spring back wind gale storm windy tree in the wind cantilever",
+  "home": "Studio 56 wind bench (testing)",
+  "generic": true,
+  "size": {
+    "m": [
+      1.5,
+      0.02,
+      0.02
+    ],
+    "is": "OURS",
+    "src": "1.5 m stem, 20 x 20 mm square stand-in for a ~20 mm stem; laid along x in the rig, upright in life"
+  },
+  "mass": {
+    "kg": 0.51,
+    "is": "OURS",
+    "src": "850 kg/m3 (green pine, materials.mjs) x 1.5 x 0.02 x 0.02 m = 0.510 kg"
+  },
+  "says": "A green pine sapling stem, 1500 mm long and 20 x 20 mm (a square stand-in for a round stem of about that size, no taper, no needles), is let into a concrete root block that stands on the floor: its -x end on the block's +x face, a clamped end, the way the sway kind builds every stem. It is cut into 16 welded pieces (an even count, so a weld sits at the middle). The sway kind can only lay a stem along x, so the sapling lies on its side 300 mm above the floor and gravity sags it about 16 mm in y. The wind blows along +z, square to that sag: a steady Beaufort 8 from the wind bench, pushing every piece every substep. The stem bends downwind to a mean tip deflection and rings about it at its own first mode; the ringing back toward its line each cycle is the spring in green wood. The ring is read early, from 0.5 s to 2.56 s (ten cycles), while it is still large, because the wind's own drag damps it out. Read: the frequency of that ringing (keyed from the shelf's green pine E and density alone), and as a check the mean tip deflection.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded, as the studio rule"
+    },
+    "substepHz": {
+      "Hz": 19200,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 19200,
+      "is": "GUESS",
+      "src": "NOT YET SWEPT for this recipe. Kept at the sway reference's 19,200 (sway-pine-strip.json: a welded cantilever reads 398 mm at 600 Hz, 18.0 at 4,800, 14.84 at 9,600, 14.82 at 19,200 against 14.90). The checker's sweep of the builder's same-size stem had the tip steady from 2,400 to 153,600 Hz. It also had its frequency fall 8.3% only at 153,600 Hz, which the checker guessed comes from counting a dying ring late in a long window. Deliberately NOT lowered: lowering it would just stop the 8x run (checker, round 1). If 19,200 does not hold, raise it and say so"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default, as the sway reference"
+    }
+  },
+  "parts": [
+    {
+      "name": "root block",
+      "kind": "bench",
+      "material": "concrete",
+      "shape": "box",
+      "why": "the ground the sapling's roots grip, as one concrete block standing on the floor over its whole footprint. A clamped end: real soil lets a root ball turn a little (not modelled, see untested)",
+      "size": {
+        "mm": [
+          200,
+          400,
+          200
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -100,
+          200,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0), +x face at x 0"
+      }
+    },
+    {
+      "name": "stem",
+      "material": "green pine",
+      "shape": "box",
+      "grain": "x",
+      "why": "the sapling's stem, green (fresh-cut, living-moisture) pine, grain along its length",
+      "beam": {
+        "segments": {
+          "count": 16,
+          "is": "OURS",
+          "src": "93.75 mm pieces; even, so a weld sits at the middle (the loader refused 15 in round 1)"
+        },
+        "along": "x"
+      },
+      "size": {
+        "mm": [
+          1500,
+          20,
+          20
+        ],
+        "is": "OURS",
+        "src": "1.5 m sapling stem, 20 mm square (a young pine whip of 1.5 m is roughly 15 to 25 mm at the base: GUESS from common nursery sizes, not sourced)"
+      },
+      "at": {
+        "mm": [
+          750,
+          300,
+          0
+        ],
+        "is": "OURS",
+        "src": "its -x end on the root block's +x face (x 0), centred on the face, 290 mm clear of the floor (gravity sag ~16 mm, its start-up ring at most ~32 mm, sway ~12 mm: never near it)"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "sway",
+    "part": "stem",
+    "root": "root block",
+    "wind": {
+      "beaufort": {
+        "count": 8,
+        "is": "OURS",
+        "src": "a gale, the same mark as the sway reference so its wind is the one already tied out"
+      },
+      "dir": "+z",
+      "terrain": "open"
+    },
+    "settle": {
+      "s": 0.5,
+      "is": "OURS",
+      "src": "short ON PURPOSE (was 2 s). The wind comes on at full push at t 0, so the stem rings about its new mean from the start; that mean is the static deflection, reached at once. The ring dies under the wind's own drag: zeta ~ rho Cd U b / (2 m' omega) ~ 1.2 x 2 x 10 x 0.02 / (2 x 0.34 x 30.5) ~ 0.023 (GUESS, the checker's numbers), so the amplitude falls as exp(-0.6 t): ~12 mm at 0, ~8.9 mm at 0.5 s, ~3.5 mm at 2 s, ~0.3 mm at 6 s. 0.5 s (2.4 cycles) lets the start pass while the ring stays large. The higher modes decay at the same rate (zeta x omega is the same for every mode under drag) and start at about 3% of mode 1: too small to add crossings"
+    },
+    "until": {
+      "s": 2.56,
+      "is": "OURS",
+      "src": "a window of 10 / 4.8507 Hz = 2.06 s after the settle: ten whole cycles, so the decaying ring biases the mean little (an incomplete cycle would shift it ~1%). The amplitude stays ~2.6 mm or more to the end (hand decay above), never the ~0.3 mm the old 6 s window counted"
+    }
+  },
+  "answer": {
+    "written": "2026-12-04, the builder (sapling), BEFORE the first run, by hand from the shelf rows printed in 'The shelf today'",
+    "read": "sway.freq_Hz",
+    "key": {
+      "Hz": 4.8507,
+      "is": "SOURCED",
+      "src": "first cantilever mode f1 = (1.875104^2 / (2 pi L^2)) sqrt(E I / m'), Euler-Bernoulli clamped-free (beam theory, RECALLED constant 1.875104, the same the sway reference keyed 7.4975 Hz with). Shelf rows: green pine E 9.7 GPa (breaking.mjs / materials.mjs), density 850 kg/m3 (materials.mjs). L 1.5 m, I = a^4/12 = 0.02^4/12 = 1.3333e-8 m4, EI = 129.333 N m2, m' = 850 x 0.0004 = 0.340 kg/m; EI/m' = 380.39, sqrt 19.5036; 3.516015 / (6.283185 x 2.25) = 0.248708; f1 = 4.8507 Hz"
+    },
+    "how": "the stem bends downwind to a steady mean and rings about it at its first mode, springing back toward its line each cycle; the kind counts the up-crossings of the mean after the settle",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "sway.tip_mm",
+        "key": {
+          "mm": 11.955,
+          "is": "FITTED",
+          "src": "w L^4 / 8 E I with the wind's push per metre scaled from the kept sway reference, NOT from wind.mjs (its rows are not in the shelf listing, so not keyed from memory): the reference's key 14.899 mm on a 40 mm face, 1000 mm, pine E 12.3 GPa, I 3.3333e-9 m4 gives w = 14.899e-3 x 8 x 41.0 / 1 = 4.8869 N/m, i.e. 122.17 Pa x face width. Same Beaufort 8 here on a 20 mm face: w = 2.4434 N/m; tip = 2.4434 x 1.5^4 / (8 x 129.333) = 11.955 mm. Holds only if wind.mjs gives the same pressure x Cd at this height and on a square section as on the reference's thin strip"
+        },
+        "tolerance": {
+          "share": 0.05,
+          "is": "OURS"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the frequency key uses the same E and density the stem's welds and pieces are built from, and the sway kind itself checks the crossing against the same f1 (within 15%): the run checks that the welded chain REPLAYS a cantilever's first mode at every step and rate, not that green pine's 9.7 GPa is right. The tip check borrows its wind push from the sway reference's own key, which came from wind.mjs: it checks this stem against that strip, not wind against nature"
+  },
+  "untested": [
+    "SPRINGING BACK WHEN THE WIND STOPS: the sway kind's wind is steady and never turns off, so the return to straight after the gust is not run. What is run is the stem ringing back toward its bent mean each cycle (its spring at its own frequency). With no set taken (peak stress ~2 MPa wind + ~2.8 MPa own weight against green pine ft 50 MPa) it would come back straight, but that is beam theory, not a replay",
+    "STANDING UP: the kind lays every sway stem along x, so the sapling lies on its side and its own weight bends it ~16 mm in y instead of pressing down its length. That is small and square to the wind, so the z read is untouched in a linear beam, but an upright sapling is not what is built (the upright Greenhill softening, ~1.1%, is not run)",
+    "THE LATE RING: the read is taken from 0.5 to 2.56 s, while the ring is large. How the counter behaves once the drag has damped the ring to a fraction of a millimetre (the checker's 153,600 Hz -8% on a 1-6 s window) is not run here",
+    "the stem is a square 20 x 20 mm box, not round, and has no taper (a real stem thins to a tip): a round stem of the same area is about 4.5% less stiff",
+    "needles, side shoots and the leader catch far more wind than a bare stem: the drag is the stem's only",
+    "the root as a clamped end in concrete: real soil and a root ball turn and give, which lowers the frequency and raises the sway",
+    "gusts, turbulence and the tree's own wake: the wind is steady",
+    "breaking or uprooting in a storm: the stem is far from its strength here; no break is keyed",
+    "wind on the other faces (+x along the stem, or y): only +z is run"
+  ]
+}

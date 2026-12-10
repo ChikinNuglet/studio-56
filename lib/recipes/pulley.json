@@ -1,0 +1,335 @@
+{
+  "format": "studio56-recipe/1",
+  "version": 1,
+  "name": "pulley, four falls: a block and tackle of 10 mm hemp rope over four steel sheaves, two hung under an overhead steel head beam and two on the moving block, lifting the block off the floor 1 m below the head sheaves",
+  "words": "pulley pulleys block and tackle tackle hoist hoisting lift lifting rope pulley rope and pulley sheave sheaves falls four falls purchase double purchase luff tackle gun tackle mechanical advantage block hook hemp rope rigging haul hauling rope fall running block standing block head block gantry",
+  "home": "Studio 56 workbench (machines)",
+  "generic": true,
+  "size": {
+    "m": [
+      1.2,
+      1.25,
+      0.1
+    ],
+    "is": "OURS",
+    "src": "the gantry the tackle hangs in: two 1.15 m posts and a 1.2 m head beam whose top is 1.25 m off the floor. The tackle itself spans 0.4 m across its falls, with 1.0 m from the block's sheave centres up to the head sheave centres"
+  },
+  "mass": {
+    "kg": 15.072,
+    "is": "SOURCED",
+    "src": "the moving block lifted: steel 7850 kg/m3 (materials.mjs) x 0.300 x 0.080 x 0.080 m. The steel gantry is benches (about 260 kg real, weightless in the sim)"
+  },
+  "says": "A steel gantry stands on the concrete floor: two posts with a head beam lying across their tops. Two steel sheaves (100 mm, on 12 mm pins) hang just under the head beam in a strap, which is lumped into the beam. A 15.07 kg steel block rests on the floor with two more sheaves at its top face. Its sheave centres are 1 m below the head sheaves. One 10 mm hemp rope is tied to the head beam's underside. It runs down under block sheave C, up over head sheave A, down under block sheave D, and up over head sheave B. From B it hangs to a pull ring, so four falls hold the block. A testing machine on the floor draws the ring down at 80 mm/s, and the block lifts off the floor at a quarter of that. The read is the hauling rope's tension once the block has risen 100 mm.",
+  "world": {
+    "gravity": {
+      "m/s2": 9.81,
+      "is": "SOURCED",
+      "src": "standard gravity 9.80665 m/s2 (CGPM 1901), rounded"
+    },
+    "substepHz": {
+      "Hz": 4800,
+      "is": "OURS",
+      "src": "the physics substep size, the same at every frame rate"
+    },
+    "minSubstepHz": {
+      "Hz": 4800,
+      "is": "GUESS",
+      "src": "STILL NOT SWEPT. Round 1's runs died before any step ran (the block fell in the free settle). No run is possible in this seat. It must be replaced by the coarsest step that holds in run.mjs --sweep --pull (600-9600 Hz) before this recipe is kept"
+    },
+    "jointIters": {
+      "count": 24,
+      "is": "OURS",
+      "src": "breaking.mjs default"
+    },
+    "floor": {
+      "mm": 0,
+      "is": "OURS",
+      "src": "the concrete floor"
+    }
+  },
+  "parts": [
+    {
+      "name": "left post",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the gantry's left leg, standing on the floor",
+      "size": {
+        "mm": [
+          100,
+          1150,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -500,
+          575,
+          0
+        ],
+        "is": "OURS",
+        "src": "x -550..-450, y 0..1150: well clear of the block (x -200..100) and the ring (x 200)"
+      }
+    },
+    {
+      "name": "right post",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the gantry's right leg, standing on the floor",
+      "size": {
+        "mm": [
+          100,
+          1150,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          500,
+          575,
+          0
+        ],
+        "is": "OURS",
+        "src": "x 450..550: 250 mm clear of the hauling fall at x 200"
+      }
+    },
+    {
+      "name": "head beam",
+      "kind": "bench",
+      "material": "steel",
+      "shape": "box",
+      "why": "the head (standing) block: a steel beam lying across both post tops, with the footprints overlapping at each end. The load hangs between the posts and presses the beam down onto them, so nothing can tip it. The two head sheaves hang 20 mm under it, in a steel strap that is lumped into the beam (there is no strap or shackle body on the shelf)",
+      "size": {
+        "mm": [
+          1200,
+          100,
+          100
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          0,
+          1200,
+          0
+        ],
+        "is": "OURS",
+        "src": "resting on both posts: bottom 1150, top 1250"
+      }
+    },
+    {
+      "name": "moving block",
+      "material": "steel",
+      "shape": "box",
+      "why": "the running block, its hook and the load as one steel body. There is no hook body on the shelf (no steel eye or bolt into a free part), so the hook is lumped in, and the untested list says so. Its sheave pins sit at its top face, 40 mm above its middle, so it hangs stable below them (the reference tackle's trap: pins at the middle let it tip and drag). It STARTS AT REST ON THE FLOOR: the crosshead does nothing before start, so a block hung in mid-air falls during the settle (round 1, the checker)",
+      "size": {
+        "mm": [
+          300,
+          80,
+          80
+        ],
+        "is": "OURS"
+      },
+      "at": {
+        "mm": [
+          -50,
+          40,
+          0
+        ],
+        "is": "OURS",
+        "src": "bottom on the floor (y 0). Its centre x is under the middle of its four falls (x -200, -100, 0, +100: mean -50). Sheave pins at world y 80: 1000 mm under the head sheave centres (1080), the 1 m drop"
+      }
+    }
+  ],
+  "joints": [],
+  "test": {
+    "kind": "tackle",
+    "weight": "moving block",
+    "sheaves": [
+      {
+        "name": "A",
+        "on": "head beam",
+        "at": {
+          "mm": [
+            -50,
+            -120,
+            0
+          ],
+          "is": "OURS",
+          "src": "world x -50, y 1080: hung under the beam (top of the sheave 1130, 20 mm below the beam's 1150 underside), not inside it"
+        },
+        "r": {
+          "mm": 50,
+          "is": "OURS",
+          "src": "100 mm tread = 10 rope diameters (RECALLED as a usual minimum for fibre rope; not a shelf row)"
+        },
+        "pin": {
+          "mm": 12,
+          "is": "OURS"
+        }
+      },
+      {
+        "name": "B",
+        "on": "head beam",
+        "at": {
+          "mm": [
+            150,
+            -120,
+            0
+          ],
+          "is": "OURS",
+          "src": "world x 150, y 1080; its +x side drops the hauling fall at x 200"
+        },
+        "r": {
+          "mm": 50,
+          "is": "OURS"
+        },
+        "pin": {
+          "mm": 12,
+          "is": "OURS"
+        }
+      },
+      {
+        "name": "C",
+        "on": "moving block",
+        "at": {
+          "mm": [
+            -100,
+            40,
+            0
+          ],
+          "is": "OURS",
+          "src": "world x -150, y 80; not in one vertical line with A (the kind's side trap)"
+        },
+        "r": {
+          "mm": 50,
+          "is": "OURS"
+        },
+        "pin": {
+          "mm": 12,
+          "is": "OURS"
+        }
+      },
+      {
+        "name": "D",
+        "on": "moving block",
+        "at": {
+          "mm": [
+            100,
+            40,
+            0
+          ],
+          "is": "OURS",
+          "src": "world x 50, y 80"
+        },
+        "r": {
+          "mm": 50,
+          "is": "OURS"
+        },
+        "pin": {
+          "mm": 12,
+          "is": "OURS"
+        }
+      }
+    ],
+    "dead": {
+      "on": "head beam",
+      "at": {
+        "mm": [
+          -200,
+          -50,
+          0
+        ],
+        "is": "OURS",
+        "src": "the beam's underside at world x -200, y 1150, straight above C's -x side"
+      }
+    },
+    "reeve": [
+      "C",
+      "A",
+      "D",
+      "B"
+    ],
+    "haulSide": "+x",
+    "rope": {
+      "material": "hemp rope",
+      "d": {
+        "mm": 10,
+        "is": "OURS",
+        "src": "a table diameter of the FAO hemp row (hemp rope (10mm)); breaks at about 6.2 kN, 168 x the hauling load"
+      }
+    },
+    "ringY": {
+      "mm": 800,
+      "is": "OURS",
+      "src": "280 mm under head sheave B's centre (well below the wheel). After the 8 s of haul until allows (640 mm) the ring is at 160 mm, still clear of the floor; at the read (400 mm of haul) it is at 400 mm"
+    },
+    "speed": {
+      "mm/s": 80,
+      "is": "OURS",
+      "src": "the haul; the block rises at 20 mm/s, slow enough that the read is static (no acceleration once moving)"
+    },
+    "start": {
+      "s": 1,
+      "is": "OURS",
+      "src": "after the settle; the block sits on the floor through it"
+    },
+    "cell": {
+      "N/mm": 10000,
+      "is": "GUESS",
+      "src": "a bench testing machine's frame + load cell"
+    },
+    "until": {
+      "s": 9,
+      "is": "OURS",
+      "src": "start 1 s + (100 mm rise x 4 falls) / 80 mm/s = 6 s at the read; 3 s of room for the take-up and the lift-off"
+    },
+    "rise": {
+      "mm": 100,
+      "is": "OURS",
+      "src": "read well into the steady lift, far from the lift-off jolt; the full 1 m drop is not hauled (untested)"
+    }
+  },
+  "answer": {
+    "written": "2026 Dec, the builder (round 2), BEFORE any run of this recipe",
+    "key": {
+      "N": 36.964,
+      "is": "SOURCED",
+      "src": "F = W / n. W = 7850 kg/m3 (materials.mjs steel) x 0.300 x 0.080 x 0.080 m = 15.072 kg x 9.81 = 147.856 N; n = 4 falls on the moving block (dead end on the head, then C, A, D, B: dead-C, C-A, A-D, D-B touch the block, B-ring does not). 147.856 / 4 = 36.964 N. Virtual work: the haul moves 4 x the rise"
+    },
+    "how": "the hauling rope's tension (mean of 20 ms) when the block has risen 100 mm, the crosshead and the ring's weight agreeing within 2%",
+    "tolerance": {
+      "share": 0.05,
+      "is": "OURS"
+    },
+    "checks": [
+      {
+        "read": "test.fallsOnTheWeight",
+        "key": {
+          "count": 4,
+          "is": "OURS",
+          "src": "the reeving above, counted by hand"
+        },
+        "tolerance": {
+          "share": 0.01,
+          "is": "OURS"
+        }
+      }
+    ],
+    "independent": false,
+    "notIndependent": "the key uses the shelf's steel density, which also weighs the block in the sim. The shelf rope carries ONE tension everywhere (no sheave friction), which is the same frictionless assumption F = W/n rests on. So this run checks the reeving, the 4:1 travel, that nothing but the rope holds the block (the touch watch), and that the solver lands on W/4 at every step and rate. It does NOT check any real tackle's friction loss"
+  },
+  "untested": [
+    "SHEAVE FRICTION, the 'minus friction' half of the brief (STUDIO GAP, confirmed by the checker): the shelf rope has one tension through every sheave, the bearings are frictionless, and there is no sourced sheave-efficiency row (a hemp tackle's ~0.9 a sheave is only RECALLED). A real 4-fall tackle needs more than W/4 to lift. Not modelled, not keyed",
+    "1 fall and 2 falls: one recipe holds one reeving. They are sibling files (see the notes), not run here",
+    "the hook as its own part: lumped into the moving block (no steel eye or hook joint on the shelf)",
+    "the head sheaves' strap or shackle: lumped into the head beam (a bench); the sheaves hang 20 mm under it with nothing drawn between. The block's sheaves sit half inside the block's steel (its cheeks are lumped in); the rope is a joint, not a contact, so it passes through",
+    "rope stretch, rope weight and the bending loss of hemp over a 10 d sheave (the shelf rope is inextensible and weightless)",
+    "the sheave pins bending: only the pin's double shear (EC3) and the rope's FAO break are limits",
+    "the full 1 m of travel: read at 100 mm of rise",
+    "lowering (the block running back down, overhauling), and the rope jumping a sheave"
+  ]
+}
